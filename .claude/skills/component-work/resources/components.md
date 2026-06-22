@@ -113,8 +113,16 @@ Vibe Dictionary 텍소노미 v0.4 기반 분류. 번호는 텍소노미 카테�
 
 ---
 
+## Templates — AFTERIMAGE PRESS
+
+> 실제 구현된 브랜드 페이지 템플릿. 범용 컴포넌트 라이브러리가 아니라 AFTERIMAGE PRESS 경험에 한정한다.
+
+- AfterimagePressPage: 기관 소개, Issue, Archive, Fragments, Journal, About을 한 판면으로 구성한 반응형 에디토리얼 페이지 (`components/templates/AfterimagePressPage.jsx`)
+- afterimageContent: 아카이브 레코드, 이미지 프래그먼트, 저널 항목의 로컬 구조화 데이터 (`components/templates/afterimageContent.js`)
+- Reveal behavior: `index.css`의 CSS view timeline 기반 opacity/mask 리빌. `prefers-reduced-motion`에서 비활성화
+
 ## Common (유틸리티)
 
-- Indicator: 범용 인디케이터 (`common/ui/Indicator.jsx`)
-- Placeholder: 스토리 예제용 FPO 플레이스홀더 시스템. Box/Image/Media/Text/Line/Paragraph/Card 서브컴포넌트 (`common/ui/Placeholder.jsx`)
-- FilterBar: 필터 바 (`components/templates/FilterBar.jsx`)
+- Indicator: 범용 인디케이터 (`common/ui/Indicator.jsx`) — 미구현 (문서만 존재)
+- Placeholder: 스토리 예제용 FPO 플레이스홀더 시스템 (`common/ui/Placeholder.jsx`) — 미구현 (문서만 존재)
+- FilterBar: 필터 바 (`components/templates/FilterBar.jsx`) — 미구현 (문서만 존재)

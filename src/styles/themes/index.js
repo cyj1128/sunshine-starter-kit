@@ -6,10 +6,12 @@
  */
 
 import defaultTheme from './default.js';
+import afterimageTheme from './afterimage.js';
 
 /** 사용 가능한 테마 목록 */
 export const themes = {
   default: defaultTheme,
+  afterimage: afterimageTheme,
 };
 
 /** 테마 메타데이터 */
@@ -17,6 +19,11 @@ export const themeMeta = {
   default: {
     name: 'Default',
     description: '프로젝트 기본 테마',
+    mode: 'light',
+  },
+  afterimage: {
+    name: 'Afterimage',
+    description: 'AFTERIMAGE PRESS 에디토리얼 아카이브 테마',
     mode: 'light',
   },
 };
@@ -38,5 +45,5 @@ export const getTheme = (themeName) => {
  */
 export const getThemeNames = () => Object.keys(themes);
 
-export { defaultTheme };
+export { afterimageTheme, defaultTheme };
 export default themes;
