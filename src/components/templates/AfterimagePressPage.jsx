@@ -345,6 +345,7 @@ function AfterimagePressPage() {
   const initialChapterIndexRef = useRef(activeChapterIndex);
   const turnBookRef = useRef(null);
   const turnApiRef = useRef(null);
+  const isTurnAnimatingRef = useRef(false);
 
   useEffect(() => {
     const bookElement = turnBookRef.current;
@@ -446,7 +447,13 @@ function AfterimagePressPage() {
           pagesElement.style.display = 'flex';
           pagesElement.style.justifyContent = 'center';
           pagesElement.style.alignItems = 'flex-start';
+          pagesElement.style.setProperty('--afterimage-book-width', `${width}px`);
+          pagesElement.style.setProperty('--afterimage-book-height', `${height}px`);
+          pagesElement.style.setProperty('--afterimage-corner-size', `${Math.round(clamp(Math.min(width, height) * 0.13, 76, 128))}px`);
         }
+
+        bookElement.style.overflow = 'hidden';
+        bookElement.style.pointerEvents = 'none';
 
         bookElement.querySelectorAll('.afterimage-page-content').forEach((contentShell) => {
           const pageInset = Math.round(clamp(height * 0.052, 28, 52));
@@ -484,6 +491,7 @@ function AfterimagePressPage() {
                 const chapterIndex = getChapterIndexFromTurnPage(page);
                 const chapterId = chapterIds[chapterIndex];
 
+                isTurnAnimatingRef.current = true;
                 setActiveChapterIndex(chapterIndex);
                 setBookMotionState('flipping');
                 window.history.replaceState(null, '', chapterId === 'top' ? window.location.pathname : `#${chapterId}`);
@@ -494,6 +502,7 @@ function AfterimagePressPage() {
 
                 setActiveChapterIndex(chapterIndex);
                 setBookMotionState('read');
+                isTurnAnimatingRef.current = false;
                 window.history.replaceState(null, '', chapterId === 'top' ? window.location.pathname : `#${chapterId}`);
 
                 if (page === 2 || page === 3) {
@@ -503,6 +512,7 @@ function AfterimagePressPage() {
                 $(bookElement).turn('center');
               },
               end: () => {
+                isTurnAnimatingRef.current = false;
                 setBookMotionState('read');
               },
             },
@@ -569,6 +579,64 @@ function AfterimagePressPage() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     return true;
+  };
+
+  const showPageCorner = (corner) => {
+    if (!turnApiRef.current || isTurnAnimatingRef.current) {
+      return;
+    }
+
+    const { $, bookElement } = turnApiRef.current;
+
+    try {
+      $(bookElement).turn('peel', corner);
+      setBookMotionState('fold_corner');
+    } catch {
+      setBookMotionState('read');
+    }
+  };
+
+  const hidePageCorner = () => {
+    if (!turnApiRef.current || isTurnAnimatingRef.current) {
+      return;
+    }
+
+    const { $, bookElement } = turnApiRef.current;
+
+    try {
+      $(bookElement).turn('peel', false);
+    } catch {
+      // Ignore stale turn.js state during hot reload.
+    }
+
+    setBookMotionState('read');
+  };
+
+  const turnPageFromCorner = (direction) => {
+    if (!turnApiRef.current || isTurnAnimatingRef.current) {
+      return;
+    }
+
+    const { $, bookElement } = turnApiRef.current;
+    const $book = $(bookElement);
+
+    try {
+      const currentPage = $book.turn('page');
+      const totalPages = $book.turn('pages');
+
+      if ((direction === 'previous' && currentPage <= 2) || (direction === 'next' && currentPage >= totalPages - 1)) {
+        hidePageCorner();
+        return;
+      }
+
+      isTurnAnimatingRef.current = true;
+      setTooltip(null);
+      setBookMotionState('flipping');
+      $book.turn(direction);
+    } catch {
+      isTurnAnimatingRef.current = false;
+      setBookMotionState('read');
+    }
   };
 
   const handleChapterClick = (event) => {
@@ -803,8 +871,12 @@ function AfterimagePressPage() {
               minHeight: 0,
               borderRadius: { xs: '1px', md: '5px' },
               bgcolor: '#050505',
-              perspective: { xs: '1600px', md: '2600px' },
-              transformStyle: 'preserve-3d',
+              '& [data-turnjs-book="true"]': {
+                overflow: 'hidden !important',
+                pointerEvents: 'none',
+                WebkitClipPath: 'inset(0 round 5px)',
+                clipPath: 'inset(0 round 5px)',
+              },
               '& [data-flip-page]': {
                 position: 'relative',
                 minWidth: 0,
@@ -860,7 +932,8 @@ function AfterimagePressPage() {
               position: 'relative',
               display: 'grid',
               zIndex: 2,
-              overflow: 'visible',
+              overflow: 'hidden',
+              pointerEvents: 'none',
             }}
           >
         <Box id="top" data-book-spread="true" data-active={activeChapterIndex === 0 ? 'true' : undefined} component="section" aria-labelledby="hero-title" sx={getSpreadLayerSx(0)}>
@@ -1364,7 +1437,53 @@ function AfterimagePressPage() {
             </Box>
           </Box>
           </Box>
-        </Box>
+          <Box
+            data-book-corner-controls="true"
+            aria-hidden="true"
+            sx={{
+              position: 'absolute',
+              zIndex: 30,
+              top: 0,
+              left: '50%',
+              width: 'var(--afterimage-book-width, 100%)',
+              height: 'var(--afterimage-book-height, 100%)',
+              transform: 'translateX(-50%)',
+              pointerEvents: 'none',
+              '& [data-turn-corner]': {
+                position: 'absolute',
+                width: 'var(--afterimage-corner-size, 112px)',
+                height: 'var(--afterimage-corner-size, 112px)',
+                pointerEvents: 'auto',
+                cursor: 'pointer',
+                touchAction: 'manipulation',
+              },
+            }}
+          >
+            {[
+              ['tl', 'previous', { top: 0, left: 0 }],
+              ['bl', 'previous', { bottom: 0, left: 0 }],
+              ['tr', 'next', { top: 0, right: 0 }],
+              ['br', 'next', { bottom: 0, right: 0 }],
+            ].map(([corner, direction, positionSx]) => (
+              <Box
+                key={corner}
+                data-turn-corner={corner}
+                onPointerEnter={() => showPageCorner(corner)}
+                onPointerLeave={hidePageCorner}
+                onPointerDown={(event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                }}
+                onClick={(event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  turnPageFromCorner(direction);
+                }}
+                sx={positionSx}
+              />
+            ))}
+          </Box>
+      </Box>
       </Box>
       </Box>
       <Box
