@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=IBM+Plex+Sans:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Special+Elite&display=swap');
 
 *,
 *::before,
@@ -33,7 +33,12 @@ img {
 }
 
 section[id] {
-  scroll-margin-top: 5.75rem;
+  scroll-margin-top: 0;
+}
+
+[data-ko] {
+  position: relative;
+  cursor: help;
 }
 
 @keyframes afterimage-rise {
@@ -81,4 +86,9 @@ section[id] {
   .afterimage-image-reveal {
     animation: none !important;
   }
+}
+
+/* 앞표지(p1)에 turn.js가 붙이는 그라디언트 오버레이 제거 */
+.page-wrapper:has(.afterimage-turn-cover) > div:last-child {
+  display: none !important;
 }
