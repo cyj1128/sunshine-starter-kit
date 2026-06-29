@@ -523,6 +523,26 @@ function AfterimagePressPage() {
       resizeHandler = resizeBook;
       resizeBook();
       window.addEventListener('resize', resizeHandler);
+
+      // Remove turn.js gradient overlay on cover (CSS :has() fallback for older iOS Safari)
+      const coverPageWrapper = blankCoverPage.closest('.page-wrapper');
+      if (coverPageWrapper) {
+        Array.from(coverPageWrapper.children).forEach((child) => {
+          if (!child.contains(blankCoverPage)) {
+            child.style.display = 'none';
+          }
+        });
+      }
+
+      // Make cover interactive: pointer-events + click → next page
+      blankCoverPage.style.pointerEvents = 'auto';
+      blankCoverPage.style.cursor = 'e-resize';
+      blankCoverPage.addEventListener('click', () => {
+        if ($(bookElement).data('turn')) {
+          $(bookElement).turn('next');
+        }
+      });
+
       turnApiRef.current = { $, bookElement };
     };
 
