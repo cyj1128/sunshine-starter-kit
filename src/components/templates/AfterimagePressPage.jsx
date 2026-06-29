@@ -1022,13 +1022,13 @@ function AfterimagePressPage() {
             <PageNumber sx={{ left: 40 }}>004</PageNumber>
           </Box>
 
-          <Box data-flip-page="true" data-turn-page="2" sx={{ ...pageSx, display: 'grid', gridTemplateRows: 'auto 1fr auto' }}>
+          <Box data-flip-page="true" data-turn-page="2" sx={{ ...pageSx }}>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 4 }}>
               <Typography sx={{ ...metaSx, color: '#6b6a64' }}>AIP — 001</Typography>
               <Typography sx={{ ...metaSx, color: '#6b6a64' }}>SEOUL / 37.5665 N</Typography>
             </Box>
-            <Box component="figure" className="afterimage-image-reveal" sx={{ alignSelf: 'center' }}>
-              <Box sx={{ aspectRatio: '1 / 1.15', maxHeight: 520, overflow: 'hidden' }}>
+            <Box component="figure" className="afterimage-image-reveal">
+              <Box sx={{ height: { xs: 280, sm: 'auto' }, aspectRatio: { sm: '1 / 1.15' }, maxHeight: { xs: 280, sm: 520 }, overflow: 'hidden' }}>
                 <ArchiveImage src={heroImage} alt="A solitary road disappearing into a fog-covered mountain pass" sx={{ objectPosition: '48% center' }} />
               </Box>
               <Box component="figcaption" sx={{ display: 'flex', justifyContent: 'space-between', gap: 2, pt: 1.25 }}>
@@ -1045,7 +1045,7 @@ function AfterimagePressPage() {
                   ['Source', 'Unknown Collection'],
                   ['Status', 'Digitized'],
                 ]}
-                sx={{ mt: 2 }}
+                sx={{ mt: 2, display: { xs: 'none', sm: 'grid' } }}
               />
             </Box>
             <PageNumber sx={{ right: 40 }}>005</PageNumber>
