@@ -333,6 +333,7 @@ function MetadataGrid({ items, columns = 2, sx }) {
 function AfterimagePressPage() {
   const [tooltip, setTooltip] = useState(null);
   const [bookMotionState, setBookMotionState] = useState('read');
+  const [isAtCover, setIsAtCover] = useState(true);
   const [activeChapterIndex, setActiveChapterIndex] = useState(() => {
     if (typeof window === 'undefined') {
       return 0;
@@ -480,7 +481,7 @@ function AfterimagePressPage() {
             width,
             height,
             display,
-            page: chapterPageIndexes[initialChapterIndexRef.current],
+            page: chapterPageIndexes[0],
             gradients: true,
             when: {
               start: () => {
@@ -502,6 +503,7 @@ function AfterimagePressPage() {
 
                 setActiveChapterIndex(chapterIndex);
                 setBookMotionState('read');
+                if (chapterIndex > 0) setIsAtCover(false);
                 isTurnAnimatingRef.current = false;
                 window.history.replaceState(null, '', chapterId === 'top' ? window.location.pathname : `#${chapterId}`);
 
@@ -538,9 +540,7 @@ function AfterimagePressPage() {
       blankCoverPage.style.pointerEvents = 'auto';
       blankCoverPage.style.cursor = 'e-resize';
       blankCoverPage.addEventListener('click', () => {
-        if ($(bookElement).data('turn')) {
-          $(bookElement).turn('next');
-        }
+        setIsAtCover(false);
       });
 
       turnApiRef.current = { $, bookElement };
@@ -578,24 +578,30 @@ function AfterimagePressPage() {
       return false;
     }
 
-    const targetPageIndex = chapterPageIndexes[targetIndex];
-
-    if (targetIndex === activeChapterIndex) {
-      setActiveChapterIndex(targetIndex);
-      window.history.replaceState(null, '', targetId === 'top' ? window.location.pathname : `#${targetId}`);
+    if (targetIndex === 0) {
+      setIsAtCover(true);
+      setActiveChapterIndex(0);
+      if (turnApiRef.current && !isTurnAnimatingRef.current) {
+        const { $, bookElement } = turnApiRef.current;
+        $(bookElement).turn('page', chapterPageIndexes[0]);
+      }
+      window.history.replaceState(null, '', window.location.pathname);
       window.scrollTo({ top: 0, behavior: 'smooth' });
-
       return true;
     }
 
-    if (turnApiRef.current) {
+    const targetPageIndex = chapterPageIndexes[targetIndex];
+
+    if (turnApiRef.current && !isTurnAnimatingRef.current) {
       const { $, bookElement } = turnApiRef.current;
+      setIsAtCover(false);
       $(bookElement).turn('page', targetPageIndex);
-    } else {
+    } else if (!turnApiRef.current) {
+      setIsAtCover(false);
       setActiveChapterIndex(targetIndex);
     }
 
-    window.history.replaceState(null, '', targetId === 'top' ? window.location.pathname : `#${targetId}`);
+    window.history.replaceState(null, '', `#${targetId}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     return true;
@@ -784,7 +790,13 @@ function AfterimagePressPage() {
           onClick={(event) => {
             event.preventDefault();
             event.stopPropagation();
-            navigateToChapter('top');
+            setIsAtCover(true);
+            setActiveChapterIndex(0);
+            if (turnApiRef.current && !isTurnAnimatingRef.current) {
+              const { $, bookElement } = turnApiRef.current;
+              $(bookElement).turn('page', chapterPageIndexes[0]);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           {...koTitle('AFTERIMAGE PRESS')}
         >
@@ -1457,6 +1469,61 @@ function AfterimagePressPage() {
             </Box>
           </Box>
           </Box>
+          {isAtCover && (
+            <Box
+              onClick={() => setIsAtCover(false)}
+              sx={{
+                position: 'absolute',
+                zIndex: 25,
+                left: 'calc(50% - var(--afterimage-book-width, 100%) / 2)',
+                top: 0,
+                width: 'var(--afterimage-book-width, 100%)',
+                height: 'var(--afterimage-book-height, 100%)',
+                cursor: 'e-resize',
+                bgcolor: '#f7f6f1',
+                display: 'flex',
+                flexDirection: 'column',
+                overflow: 'hidden',
+                borderRadius: { xs: '1px', md: '5px' },
+                boxShadow: '0 14px 32px rgba(0,0,0,0.22), 0 40px 64px rgba(0,0,0,0.28)',
+                userSelect: 'none',
+                backgroundImage: 'radial-gradient(circle at 20% 18%, rgba(5,5,5,0.045) 0 0.8px, transparent 1px), radial-gradient(circle at 78% 84%, rgba(5,5,5,0.035) 0 0.8px, transparent 1px)',
+                backgroundSize: '29px 31px, 37px 41px',
+              }}
+            >
+              <Box sx={{ display: 'flex', justifyContent: 'space-between', px: '9%', pt: '7%', pb: '3%', flexShrink: 0 }}>
+                <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 'clamp(0.48rem, 0.9vw, 0.62rem)', fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#050505' }}>
+                  AFTERIMAGE PRESS
+                </Typography>
+                <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 'clamp(0.48rem, 0.9vw, 0.62rem)', letterSpacing: '0.08em', textTransform: 'uppercase', color: '#77756e' }}>
+                  서울 · 2024
+                </Typography>
+              </Box>
+              <Box sx={{ height: '1px', bgcolor: 'rgba(5,5,5,0.18)', mx: '9%', mb: '5%', flexShrink: 0 }} />
+              <Box sx={{ flex: 1, overflow: 'hidden', mx: '9%', mb: '5%', minHeight: 0 }}>
+                <Box component="img" src={heroImage} alt="Road, Source Unknown" sx={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 22%', display: 'block', filter: 'grayscale(100%) contrast(1.05)' }} />
+              </Box>
+              <Box sx={{ px: '9%', pb: '7%', flexShrink: 0 }}>
+                <Box sx={{ height: '1px', bgcolor: 'rgba(5,5,5,0.18)', mb: '3%' }} />
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: '2%' }}>
+                  <Box>
+                    <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 'clamp(0.58rem, 1.1vw, 0.8rem)', fontWeight: 600, letterSpacing: '0.05em', color: '#050505', mb: '4px' }}>
+                      THE LAST SUMMER
+                    </Typography>
+                    <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 'clamp(0.46rem, 0.8vw, 0.58rem)', color: '#77756e' }}>
+                      1호 · 컬렉션 01
+                    </Typography>
+                  </Box>
+                  <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 'clamp(0.46rem, 0.8vw, 0.58rem)', color: '#77756e' }}>
+                    AIP — 001
+                  </Typography>
+                </Box>
+                <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 'clamp(0.42rem, 0.72vw, 0.52rem)', color: '#9e9c95', letterSpacing: '0.05em' }}>
+                  기억 / 대화 / 장소 / 감정 / 꿈 / 사진
+                </Typography>
+              </Box>
+            </Box>
+          )}
           <Box
             data-book-corner-controls="true"
             aria-hidden="true"
