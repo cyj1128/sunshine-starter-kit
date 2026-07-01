@@ -117,9 +117,9 @@ Vibe Dictionary 텍소노미 v0.4 기반 분류. 번호는 텍소노미 카테�
 
 > 실제 구현된 브랜드 페이지 템플릿. 범용 컴포넌트 라이브러리가 아니라 AFTERIMAGE PRESS 경험에 한정한다.
 
-- AfterimagePressPage: AFTERIMAGE PRESS 세계관을 “기록 보존 기관” 중심으로 재구성한 반응형 에디토리얼 경험. 첫 접속 화면은 검은 아카이브 필드 위의 세로형 Issue 001 커버(`issue-last-summer.jpg`)로 시작하며, 이후 Collection별로 Book Spread, Film Strip, Blueprint, Archive Drawer, Folded Letter, Framed Plate 등 서로 다른 기록 매체를 열람하게 한다. 공통 기관 문법(Archive ID, Source, Condition, Field Note)과 상태별 커서 라벨(READ/OPEN/INSPECT/ARCHIVE/VIEW)을 제공한다 (`components/templates/AfterimagePressPage.jsx`, `components/templates/AfterimageMediaArchivePage.jsx`)
+- AfterimagePressPage: 기관 소개, Issue, Archive, Fragments, Journal, About을 한 판면으로 구성한 반응형 에디토리얼 페이지 (`components/templates/AfterimagePressPage.jsx`)
 - afterimageContent: 아카이브 레코드, 이미지 프래그먼트, 저널 항목의 로컬 구조화 데이터 (`components/templates/afterimageContent.js`)
-- Reveal behavior: `index.css`의 CSS view timeline 기반 opacity/mask 리빌, 암실 현상식 이미지 reveal, drawer entry 모션. `prefers-reduced-motion`에서 비활성화
+- Reveal behavior: `index.css`의 CSS view timeline 기반 opacity/mask 리빌. `prefers-reduced-motion`에서 비활성화
 
 ## Common (유틸리티)
 
