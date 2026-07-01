@@ -1,38 +1,45 @@
 import { createTheme } from '@mui/material/styles';
 
+const paper = '#F4F1EA';
+const paperAged = '#E7E0D3';
+const ink = '#0B0A08';
+const ash = '#5F5B53';
+const dust = '#8A8479';
+const rule = '#C9C0B1';
+
 const afterimageTheme = createTheme({
   palette: {
     mode: 'light',
     primary: {
-      main: '#0A0A0A',
-      contrastText: '#F4F4F1',
+      main: ink,
+      contrastText: paper,
     },
     secondary: {
-      main: '#1A1A1A',
-      contrastText: '#F4F4F1',
+      main: ash,
+      contrastText: paper,
     },
     background: {
-      default: '#F4F4F1',
-      paper: '#F4F4F1',
+      default: paper,
+      paper,
     },
     text: {
-      primary: '#0A0A0A',
-      secondary: '#6B6B6B',
-      disabled: '#8C8C8C',
+      primary: ink,
+      secondary: ash,
+      disabled: dust,
     },
-    divider: '#D9D9D9',
+    divider: rule,
     grey: {
-      50: '#F8F8F5',
-      100: '#F4F4F1',
-      200: '#D9D9D9',
-      300: '#B6B2AA',
-      500: '#6B6B6B',
-      800: '#1A1A1A',
-      900: '#0A0A0A',
+      50: '#FAF8F2',
+      100: paper,
+      200: paperAged,
+      300: rule,
+      500: dust,
+      700: ash,
+      900: ink,
     },
     action: {
-      hover: 'rgba(10, 10, 10, 0.05)',
-      focus: 'rgba(10, 10, 10, 0.12)',
+      hover: 'rgba(11, 10, 8, 0.05)',
+      focus: 'rgba(11, 10, 8, 0.14)',
     },
   },
   typography: {
@@ -69,15 +76,36 @@ const afterimageTheme = createTheme({
         ':root': {
           '--font-display': '"Cormorant Garamond", Georgia, serif',
           '--font-body': '"IBM Plex Sans", "Helvetica Neue", sans-serif',
+          '--font-mono': '"IBM Plex Mono", "SFMono-Regular", monospace',
+          '--font-stamp': '"Special Elite", "Courier New", monospace',
+          '--aip-paper': paper,
+          '--aip-paper-aged': paperAged,
+          '--aip-ink': ink,
+          '--aip-ash': ash,
+          '--aip-dust': dust,
+          '--aip-rule': rule,
+          '--aip-rule-faint': 'rgba(95, 91, 83, 0.24)',
+          '--layout-max': '1660px',
+          '--page-x': 'clamp(32px, 5.5vw, 104px)',
+          '--page-x-mobile': '18px',
+          '--type-micro': '0.68rem',
+          '--type-body-lg': 'clamp(1.02rem, 1.45vw, 1.34rem)',
+          '--type-h1': 'clamp(4.6rem, 12vw, 13.5rem)',
+          '--type-h2': 'clamp(3.2rem, 8vw, 9rem)',
         },
         body: {
-          backgroundColor: '#F4F4F1',
-          color: '#0A0A0A',
+          backgroundColor: paper,
+          color: ink,
         },
         '::selection': {
-          backgroundColor: '#0A0A0A',
-          color: '#F4F4F1',
+          backgroundColor: ink,
+          color: paper,
         },
+      },
+    },
+    MuiButtonBase: {
+      defaultProps: {
+        disableRipple: true,
       },
     },
     MuiLink: {
@@ -100,4 +128,3 @@ const afterimageTheme = createTheme({
 });
 
 export default afterimageTheme;
-
