@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 5173,
+      "autoPort": true
+    },
+    {
+      "name": "dev-turnjs-restore",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd /Users/seomahyeog/Desktop/vibecoding/sunshine-starter-kit-turnjs-restore && npx vite --port 5182"],
+      "port": 5182,
+      "autoPort": true
+    }
+  ]
+}
