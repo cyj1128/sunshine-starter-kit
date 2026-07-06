@@ -190,6 +190,13 @@ const bookFrameSx = {
     filter: 'blur(14px)',
     pointerEvents: 'none',
   },
+  /* 앞표지 단독 뷰: 중앙 접지 그림자/바닥 그림자가 표지 위에 어긋나 보이므로 숨긴다 */
+  '&[data-book-cover-view="true"]::before': {
+    display: 'none !important',
+  },
+  '&[data-book-cover-view="true"]::after': {
+    display: 'none !important',
+  },
   '&[data-book-motion="fold_corner"]::before, &[data-book-motion="user_fold"]::before, &[data-book-motion="flipping"]::before': {
     opacity: 0.92,
     filter: 'blur(3px)',
@@ -319,6 +326,8 @@ function getHashChapterIndex() {
 function AfterimagePressPage() {
   const [tooltip, setTooltip] = useState(null);
   const [bookMotionState, setBookMotionState] = useState('read');
+  /* turn.js 1페이지(앞표지)만 보이는 뷰 여부 — 접지 그림자 숨김용 */
+  const [isCoverView, setIsCoverView] = useState(false);
   /* 해시로 특정 챕터에 진입한 경우 커버 오버레이를 건너뛴다 */
   const [isAtCover, setIsAtCover] = useState(() => getHashChapterIndex() === 0);
   const [activeChapterIndex, setActiveChapterIndex] = useState(getHashChapterIndex);
@@ -355,12 +364,13 @@ function AfterimagePressPage() {
       blankCoverPage.setAttribute('data-turn-page', '1');
       blankCoverPage.className = 'afterimage-turn-page afterimage-turn-cover';
 
-      const mono = `font-family:var(--font-mono,"IBM Plex Mono",monospace);letter-spacing:0.08em;text-transform:uppercase;font-style:normal;`;
+      /* 주의: innerHTML 의 style="..." 안에서 큰따옴표를 쓰면 속성이 끊겨 스타일이 전부 유실된다 */
+      const mono = 'font-family:var(--font-mono,\'IBM Plex Mono\',monospace);letter-spacing:0.08em;text-transform:uppercase;font-style:normal;';
       blankCoverPage.innerHTML = `
         <div style="display:flex;flex-direction:column;height:100%;box-sizing:border-box;background:#f7f6f1;overflow:hidden;">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:32px 36px 14px;flex-shrink:0;">
             <span style="${mono}font-size:0.6rem;font-weight:500;color:#050505;">AFTERIMAGE PRESS</span>
-            <span style="${mono}font-size:0.6rem;font-weight:400;color:#77756e;">SEOUL · 2024</span>
+            <span style="${mono}font-size:0.6rem;font-weight:400;color:#4a4842;">SEOUL · 2024</span>
           </div>
           <div style="height:1px;background:rgba(5,5,5,0.18);margin:0 36px 22px;flex-shrink:0;"></div>
           <div style="flex:1;overflow:hidden;margin:0 36px 22px;min-height:0;position:relative;">
@@ -372,11 +382,11 @@ function AfterimagePressPage() {
             <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px;">
               <div>
                 <div style="${mono}font-size:0.78rem;font-weight:600;color:#050505;letter-spacing:0.05em;margin-bottom:4px;">THE LAST SUMMER</div>
-                <div style="${mono}font-size:0.56rem;font-weight:400;color:#77756e;">Issue 001 · Collection 01</div>
+                <div style="${mono}font-size:0.56rem;font-weight:400;color:#4a4842;">Issue 001 · Collection 01</div>
               </div>
-              <div style="${mono}font-size:0.58rem;font-weight:400;color:#77756e;">AIP — 001</div>
+              <div style="${mono}font-size:0.58rem;font-weight:400;color:#4a4842;">AIP — 001</div>
             </div>
-            <div style="${mono}font-size:0.52rem;font-weight:400;color:#9e9c95;letter-spacing:0.05em;">기억 / 대화 / 장소 / 감정 / 꿈 / 사진</div>
+            <div style="${mono}font-size:0.52rem;font-weight:400;color:#55534d;letter-spacing:0.05em;">기억 / 대화 / 장소 / 감정 / 꿈 / 사진</div>
           </div>
         </div>
       `;
@@ -397,6 +407,9 @@ function AfterimagePressPage() {
         pageNode.style.padding = '0';
         bookElement.appendChild(pageNode);
       });
+
+      /* turned 핸들러에서 참조하므로 초기화 이전에 선언 (아래에서 실제 구현 할당) */
+      let hideCoverGradients = () => {};
 
       const resizeBook = () => {
         const pagesElement = bookElement.parentElement;
@@ -500,6 +513,7 @@ function AfterimagePressPage() {
                   setBookMotionState('read');
                 }, turnDuration + 600);
                 setActiveChapterIndex(chapterIndex);
+                setIsCoverView(page === 1);
                 setBookMotionState('flipping');
                 window.history.replaceState(null, '', chapterId === 'top' ? window.location.pathname : `#${chapterId}`);
               },
@@ -508,6 +522,7 @@ function AfterimagePressPage() {
                 const chapterId = chapterIds[chapterIndex];
 
                 setActiveChapterIndex(chapterIndex);
+                setIsCoverView(page === 1);
                 setBookMotionState('read');
                 if (chapterIndex > 0) setIsAtCover(false);
                 releaseTurnLock();
@@ -516,6 +531,7 @@ function AfterimagePressPage() {
                 /* 이벤트 콜백 안 동기 API 호출이 turn.js 내부 상태를 깨지 않도록 지연 + 보호 */
                 setTimeout(() => {
                   try {
+                    hideCoverGradients();
                     if (page === 2 || page === 3) {
                       $(bookElement).turn('peel', 'br');
                     }
@@ -538,15 +554,23 @@ function AfterimagePressPage() {
       resizeBook();
       window.addEventListener('resize', resizeHandler);
 
-      // Remove turn.js gradient overlay on cover (CSS :has() fallback for older iOS Safari)
-      const coverPageWrapper = blankCoverPage.closest('.page-wrapper');
-      if (coverPageWrapper) {
-        Array.from(coverPageWrapper.children).forEach((child) => {
-          if (!child.contains(blankCoverPage)) {
-            child.style.display = 'none';
-          }
-        });
-      }
+      /*
+       * turn.js 가 표지 wrapper 에 덧씌우는 그라디언트/그림자 레이어 제거.
+       * 넘김 때마다 다시 생기므로 turned 핸들러에서도 재호출한다.
+       * (표지 텍스트가 뿌옇게 보이고 세로 그림자 선이 생기는 원인)
+       */
+      hideCoverGradients = () => {
+        const coverPageWrapper = blankCoverPage.closest('.page-wrapper');
+
+        if (coverPageWrapper) {
+          Array.from(coverPageWrapper.children).forEach((child) => {
+            if (!child.contains(blankCoverPage)) {
+              child.style.display = 'none';
+            }
+          });
+        }
+      };
+      hideCoverGradients();
 
       // Make cover interactive: pointer-events + click → next page
       blankCoverPage.style.pointerEvents = 'auto';
@@ -846,7 +870,13 @@ function AfterimagePressPage() {
           },
         }}
       >
-        <Box data-book-frame="true" data-book-viewer="turnjs" data-book-motion={bookMotionState} sx={bookFrameSx}>
+        <Box
+          data-book-frame="true"
+          data-book-viewer="turnjs"
+          data-book-motion={bookMotionState}
+          data-book-cover-view={isCoverView ? 'true' : undefined}
+          sx={bookFrameSx}
+        >
           <Box
             data-book-pages="true"
             sx={{
@@ -1442,7 +1472,7 @@ function AfterimagePressPage() {
                 <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 'clamp(0.48rem, 0.9vw, 0.62rem)', fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#050505' }}>
                   AFTERIMAGE PRESS
                 </Typography>
-                <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 'clamp(0.48rem, 0.9vw, 0.62rem)', letterSpacing: '0.08em', textTransform: 'uppercase', color: '#77756e' }}>
+                <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 'clamp(0.48rem, 0.9vw, 0.62rem)', letterSpacing: '0.08em', textTransform: 'uppercase', color: '#4a4842' }}>
                   서울 · 2024
                 </Typography>
               </Box>
@@ -1457,15 +1487,15 @@ function AfterimagePressPage() {
                     <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 'clamp(0.58rem, 1.1vw, 0.8rem)', fontWeight: 600, letterSpacing: '0.05em', color: '#050505', mb: '4px' }}>
                       THE LAST SUMMER
                     </Typography>
-                    <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 'clamp(0.46rem, 0.8vw, 0.58rem)', color: '#77756e' }}>
+                    <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 'clamp(0.46rem, 0.8vw, 0.58rem)', color: '#4a4842' }}>
                       1호 · 컬렉션 01
                     </Typography>
                   </Box>
-                  <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 'clamp(0.46rem, 0.8vw, 0.58rem)', color: '#77756e' }}>
+                  <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 'clamp(0.46rem, 0.8vw, 0.58rem)', color: '#4a4842' }}>
                     AIP — 001
                   </Typography>
                 </Box>
-                <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 'clamp(0.42rem, 0.72vw, 0.52rem)', color: '#9e9c95', letterSpacing: '0.05em' }}>
+                <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 'clamp(0.42rem, 0.72vw, 0.52rem)', color: '#55534d', letterSpacing: '0.05em' }}>
                   기억 / 대화 / 장소 / 감정 / 꿈 / 사진
                 </Typography>
               </Box>
