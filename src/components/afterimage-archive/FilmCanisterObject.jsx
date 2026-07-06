@@ -58,13 +58,13 @@ function FilmCanisterObject({
   const openTransition = `transform ${durations.openFast}ms ${easing.metal}, opacity ${durations.openFast}ms ${easing.metal}`;
 
   return (
-    <Box sx={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', p: { xs: 1.5, md: 3 } }}>
+    <Box sx={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', p: 0 }}>
       <Box
         sx={{
           position: 'relative',
-          width: 'min(100%, 1180px)',
+          width: '100%',
           aspectRatio: '1679 / 937',
-          maxHeight: '100%',
+          height: '100%',
           overflow: 'hidden',
           boxShadow: shadows.object,
           transform: isPressed
@@ -87,8 +87,11 @@ function FilmCanisterObject({
             width: '100%',
             height: '100%',
             objectFit: 'cover',
+            objectPosition: '18% center',
             display: 'block',
             filter: 'grayscale(100%) contrast(1.05)',
+            transform: 'scale(1.04)',
+            transformOrigin: 'center',
             opacity: isOpenVisual ? 0 : 1,
             transition: openTransition,
           }}
