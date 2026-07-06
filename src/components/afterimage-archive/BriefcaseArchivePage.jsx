@@ -62,8 +62,8 @@ function BriefcaseArchivePage() {
     () => documentHotspots.find((document) => document.id === readerDocumentId) ?? null,
     [readerDocumentId],
   );
-  const mobileReaderDelay = durations.hover + 140;
-  const previewTransitionSeconds = (isMobile ? mobileReaderDelay : durations.hover) / 1000;
+  const mobileReaderDelay = 1000;
+  const previewTransitionSeconds = isMobile ? 0.34 : durations.hover / 1000;
 
   useEffect(() => () => {
     if (openReaderTimerRef.current) {
