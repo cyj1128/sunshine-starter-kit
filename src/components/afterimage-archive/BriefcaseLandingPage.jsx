@@ -119,6 +119,7 @@ function BriefcaseLandingPage() {
               gridTemplateColumns: { xs: '1fr', sm: 'repeat(5, 1fr)' },
               width: '100%',
               maxWidth: 720,
+              mx: 'auto',
               border: `1px solid ${colors.line}`,
             }}
           >
@@ -142,7 +143,7 @@ function BriefcaseLandingPage() {
               </Box>
             ))}
           </Box>
-          <Typography sx={{ mt: { xs: 3.25, md: 4.5 }, color: 'rgba(242,240,232,0.46)', fontSize: '0.8rem', lineHeight: 1.6 }}>
+          <Typography sx={{ mt: { xs: 3.25, md: 4.5 }, maxWidth: 720, mx: 'auto', color: 'rgba(242,240,232,0.46)', fontSize: '0.8rem', lineHeight: 1.6 }}>
             Selecting a collection brings its record medium onto the screen, where it opens and unfolds in its own way.
           </Typography>
         </Box>
