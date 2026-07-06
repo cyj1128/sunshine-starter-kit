@@ -5,6 +5,7 @@ import Typography from '@mui/material/Typography';
 
 import ArchiveRecordImage from './ArchiveRecordImage';
 import { colors, durations, easing, fonts, layout, metaTextSx, radii, shadows } from './archiveTokens';
+import { getFilmFrameBackgroundSx } from './filmRecordFrames';
 
 const variantStyles = {
   dark: {
@@ -86,6 +87,7 @@ function RecordModal({
   const hasNext = recordIndex >= 0 && recordIndex < records.length - 1;
   const isTextFirst = contentLayout === 'text-first';
   const showImage = !isTextFirst || Boolean(record?.image);
+  const isFilmFrameCrop = record?.imagePresentation === 'film-frame-crop' && typeof record?.frameIndex === 'number';
 
   const imageBlock = record && showImage && (
     <Box
@@ -96,7 +98,23 @@ function RecordModal({
         border: `1px solid ${palette.lineColor}`,
       }}
     >
-      <ArchiveRecordImage src={record.image} alt={record.title} />
+      {isFilmFrameCrop ? (
+        <Box
+          role="img"
+          aria-label={record.title}
+          sx={{
+            width: '100%',
+            height: '100%',
+            ...getFilmFrameBackgroundSx(record.frameIndex),
+            backgroundColor: colors.bg,
+            filter: 'grayscale(100%) contrast(1.14) brightness(1.08)',
+            transform: 'scale(1.035)',
+            transformOrigin: 'center',
+          }}
+        />
+      ) : (
+        <ArchiveRecordImage src={record.image} alt={record.title} />
+      )}
     </Box>
   );
 

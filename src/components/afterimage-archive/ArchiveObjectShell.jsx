@@ -13,6 +13,7 @@ import FrameObject from './FrameObject';
 import MapTubeObject from './MapTubeObject';
 import RecordListFallback from './RecordListFallback';
 import RecordModal from './RecordModal';
+import { decorateFilmRecords } from './filmRecordFrames';
 import useArchiveObjectState from './useArchiveObjectState';
 import { colors, durations, easing, layout, metaTextSx, openingDurations, shadows } from './archiveTokens';
 
@@ -111,7 +112,9 @@ function ArchiveObjectShell({ collection, objectType, initialState = 'idle' }) {
     return null;
   }
 
-  const records = collection.records ?? [];
+  const records = resolvedType === 'film'
+    ? decorateFilmRecords(collection.records ?? [])
+    : (collection.records ?? []);
   const selectedIndex = records.findIndex((record) => record.id === archive.selectedRecordId);
   const selectedRecord = selectedIndex >= 0 ? records[selectedIndex] : null;
   const resolvedStateLabels = resolvedType === 'film' ? filmStateLabels : stateLabels;

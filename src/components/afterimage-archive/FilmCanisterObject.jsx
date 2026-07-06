@@ -4,24 +4,11 @@ import Typography from '@mui/material/Typography';
 
 import filmCanisterImage from '../../../img/2/2-canister.png';
 import filmStripImage from '../../../img/2/2.png';
+import { filmRecordHotspots, getFilmFrameBackgroundSx } from './filmRecordFrames';
 import ObjectHitLayer from './ObjectHitLayer';
 import { colors, durations, easing, metaTextSx, shadows } from './archiveTokens';
 
-const recordHotspots = [
-  { left: 28.4, top: 50.4, width: 19.8, height: 26.2 },
-  { left: 49.2, top: 50.4, width: 18.2, height: 26.2 },
-  { left: 68.2, top: 50.4, width: 16.6, height: 26.2 },
-  { left: 85.5, top: 50.4, width: 14.1, height: 26.2 },
-];
-
 const toPercent = (value) => `${value}%`;
-
-const getCropPreviewSx = (hotspot) => ({
-  backgroundSize: `${10000 / hotspot.width}% ${10000 / hotspot.height}%`,
-  backgroundPosition: `${(hotspot.left / (100 - hotspot.width)) * 100}% ${
-    (hotspot.top / (100 - hotspot.height)) * 100
-  }%`,
-});
 
 /**
  * FilmCanisterObject 컴포넌트 — Signal Lost
@@ -142,7 +129,7 @@ function FilmCanisterObject({
           }}
         >
           {collection.records.map((record, index) => {
-            const hotspot = recordHotspots[index] ?? recordHotspots[0];
+            const hotspot = filmRecordHotspots[index] ?? filmRecordHotspots[0];
 
             return (
               <ButtonBase
@@ -157,35 +144,52 @@ function FilmCanisterObject({
                   top: toPercent(hotspot.top),
                   width: toPercent(hotspot.width),
                   height: toPercent(hotspot.height),
-                  overflow: 'visible',
+                  overflow: 'hidden',
                   bgcolor: 'transparent',
                   transition: `transform ${durations.hover}ms ${easing.metal}, filter ${durations.hover}ms ${easing.metal}`,
                   filter: 'brightness(1)',
                   transformOrigin: 'center',
+                  border: '1px solid transparent',
+                  isolation: 'isolate',
                   '&::after': {
                     content: '""',
                     position: 'absolute',
                     inset: 0,
-                    backgroundImage: `url(${filmStripImage})`,
-                    backgroundRepeat: 'no-repeat',
-                    ...getCropPreviewSx(hotspot),
-                    filter: 'grayscale(100%) contrast(1.08) brightness(1.08)',
+                    ...getFilmFrameBackgroundSx(index),
+                    filter: 'grayscale(100%) contrast(1.06) brightness(1.04)',
                     opacity: 0,
-                    transform: 'scale(1)',
+                    transform: 'scale(1.01)',
                     transformOrigin: 'center',
-                    transition: `opacity ${durations.hover}ms ${easing.metal}, transform ${durations.hover}ms ${easing.metal}, filter ${durations.hover}ms ${easing.metal}`,
+                    transition: `opacity ${durations.hover}ms ${easing.metal}, transform ${durations.hover}ms ${easing.metal}, filter ${durations.hover}ms ${easing.metal}, box-shadow ${durations.hover}ms ${easing.metal}`,
+                    boxShadow: 'inset 0 0 0 0 rgba(232,223,207,0)',
                     pointerEvents: 'none',
                   },
+                  '&::before': {
+                    content: '""',
+                    position: 'absolute',
+                    inset: 0,
+                    background:
+                      'linear-gradient(180deg, rgba(232,223,207,0.05), transparent 28%, transparent 74%, rgba(8,7,6,0.2))',
+                    opacity: 0,
+                    transition: `opacity ${durations.hover}ms ${easing.metal}`,
+                    pointerEvents: 'none',
+                    zIndex: 1,
+                  },
                   '&:hover, &:focus-visible': {
-                    transform: 'scale(1.012)',
-                    filter: 'brightness(1.05)',
+                    transform: 'scale(1.01)',
+                    filter: 'brightness(1.03)',
                     outline: 'none',
                     zIndex: 2,
+                    borderColor: 'rgba(232,223,207,0.26)',
                   },
-                  '&:hover::after, &:focus-visible::after': {
+                  '&:hover::before, &:focus-visible::before, &:active::before': {
                     opacity: 1,
-                    transform: 'scale(1.055)',
-                    filter: 'grayscale(100%) contrast(1.14) brightness(1.14)',
+                  },
+                  '&:hover::after, &:focus-visible::after, &:active::after': {
+                    opacity: 1,
+                    transform: 'scale(1.12)',
+                    filter: 'grayscale(100%) contrast(1.16) brightness(1.13)',
+                    boxShadow: 'inset 0 0 0 1px rgba(232,223,207,0.18)',
                   },
                 }}
               />
