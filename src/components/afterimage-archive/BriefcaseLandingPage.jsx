@@ -32,7 +32,7 @@ function BriefcaseLandingPage() {
         sx={{
           px: { xs: 2.5, md: 4 },
           pt: { xs: 3, md: 4 },
-          pb: { xs: 3, md: 4 },
+          pb: { xs: 2.75, md: 4 },
           borderBottom: '1px solid rgba(242,240,232,0.18)',
         }}
       >
@@ -53,7 +53,7 @@ function BriefcaseLandingPage() {
         >
           A Digital Archive Experience
         </Typography>
-        <Typography sx={{ mt: 2.5, color: 'rgba(242,240,232,0.54)', fontSize: '0.86rem', lineHeight: 1.7, whiteSpace: { xs: 'normal', sm: 'nowrap' } }}>
+        <Typography sx={{ mt: 2.1, color: 'rgba(242,240,232,0.54)', fontSize: '0.86rem', lineHeight: 1.6, whiteSpace: { xs: 'normal', sm: 'nowrap' } }}>
           Afterimage Press collects, preserves, and publishes the traces of things that no longer exist. Choose a collection below to enter its reading room.
         </Typography>
       </Box>
@@ -112,25 +112,37 @@ function BriefcaseLandingPage() {
           ))}
         </Box>
 
-        <Box sx={{ px: { xs: 2.5, md: 4 }, pt: 4, pb: 4.5 }}>
+        <Box sx={{ px: { xs: 2.5, md: 4 }, pt: { xs: 3.25, md: 4 }, pb: { xs: 3.75, md: 4.5 } }}>
           <Box
             sx={{
               display: 'grid',
               gridTemplateColumns: { xs: '1fr', sm: 'repeat(5, 1fr)' },
+              width: '100%',
               maxWidth: 720,
               border: `1px solid ${colors.line}`,
             }}
           >
             {metadataItems.map(([label, value]) => (
-              <Box key={label} sx={{ p: 1, minHeight: 76, borderRight: { sm: `1px solid ${colors.line}` }, '&:last-child': { borderRight: 0 } }}>
+              <Box
+                key={label}
+                sx={{
+                  px: { xs: 0.95, sm: 1 },
+                  pt: { xs: 0.9, sm: 1 },
+                  pb: { xs: 0.95, sm: 1 },
+                  minHeight: { xs: 62, sm: 76 },
+                  borderRight: { sm: `1px solid ${colors.line}` },
+                  borderBottom: { xs: `1px solid ${colors.line}`, sm: 0 },
+                  '&:last-child': { borderRight: 0, borderBottom: 0 },
+                }}
+              >
                 <Typography sx={{ ...metaTextSx, color: colors.muted, fontSize: '0.56rem' }}>{label}</Typography>
-                <Typography sx={{ ...metaTextSx, mt: 0.7, color: colors.paper, letterSpacing: '0.08em', textTransform: 'none' }}>
+                <Typography sx={{ ...metaTextSx, mt: 0.4, color: colors.paper, letterSpacing: '0.08em', textTransform: 'none', lineHeight: 1.3 }}>
                   {value}
                 </Typography>
               </Box>
             ))}
           </Box>
-          <Typography sx={{ mt: 4.5, color: 'rgba(242,240,232,0.46)', fontSize: '0.8rem', lineHeight: 1.7 }}>
+          <Typography sx={{ mt: { xs: 3.25, md: 4.5 }, color: 'rgba(242,240,232,0.46)', fontSize: '0.8rem', lineHeight: 1.6 }}>
             Selecting a collection brings its record medium onto the screen, where it opens and unfolds in its own way.
           </Typography>
         </Box>

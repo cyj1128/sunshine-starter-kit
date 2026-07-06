@@ -125,7 +125,7 @@ const pageSx = {
   width: '100%',
   height: '100%',
   minHeight: 0,
-  p: { xs: 2.5, sm: 4, md: 5.5, lg: 6 },
+  p: 0,
   bgcolor: '#f7f6f1',
   color: '#050505',
   overflow: 'hidden',
@@ -466,14 +466,21 @@ function AfterimagePressPage() {
         bookElement.style.pointerEvents = 'auto';
 
         bookElement.querySelectorAll('.afterimage-page-content').forEach((contentShell) => {
-          const pageInset = Math.round(clamp(height * 0.043, 24, 44));
+          const pageInset = isSinglePage
+            ? Math.round(clamp(height * 0.034, 18, 30))
+            : Math.round(clamp(height * 0.043, 24, 44));
 
           contentShell.style.width = '100%';
           contentShell.style.height = '100%';
+          contentShell.style.minHeight = '0';
           contentShell.style.boxSizing = 'border-box';
           contentShell.style.padding = `${pageInset}px`;
           contentShell.style.transform = 'none';
           contentShell.style.transformOrigin = 'top left';
+          contentShell.style.overflowX = 'hidden';
+          contentShell.style.overflowY = isSinglePage ? 'auto' : 'hidden';
+          contentShell.style.webkitOverflowScrolling = 'touch';
+          contentShell.style.overscrollBehavior = isSinglePage ? 'contain' : 'auto';
         });
 
         if ($(bookElement).data('turn')) {
@@ -921,6 +928,16 @@ function AfterimagePressPage() {
                   opacity: 0.76,
                   mixBlendMode: 'multiply',
                 },
+              },
+              '& .afterimage-page-content': {
+                minHeight: 0,
+              },
+              '& .afterimage-page-content::-webkit-scrollbar': {
+                width: 0,
+                height: 0,
+              },
+              '& .afterimage-page-content > *:last-child': {
+                mb: 0,
               },
               '& [data-flip-page].--left': {
                 boxShadow: 'inset -34px 0 48px rgba(0,0,0,0.08), inset 0 0 0 1px rgba(0,0,0,0.08)',
