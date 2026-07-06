@@ -19,22 +19,22 @@ const envelopeRecords = [
   {
     id: 'seal',
     label: 'Trace 01',
-    title: 'Seal lifted',
-    detail: 'The first crease shows where the envelope was opened and resealed.',
+    title: 'The seal, broken twice',
+    detail: 'The wax was lifted once at the border crossing and once in this archive. Both openings left their crease; only one was ever confessed to.',
     image: envelopePreviewOne,
   },
   {
     id: 'letter',
     label: 'Trace 02',
-    title: 'Letter exposed',
-    detail: 'A folded page appears beneath the outer paper, still holding the lamp.',
+    title: 'The folded page',
+    detail: 'Folded four times, small enough for a coat pocket. It promises a return by spring, without saying which spring, or whose coat carried it away.',
     image: envelopePreviewTwo,
   },
   {
     id: 'margin',
     label: 'Trace 03',
-    title: 'Margin mark',
-    detail: 'The final surface carries a short mark at the edge of the correspondence.',
+    title: 'The margin note',
+    detail: 'A second hand added three words along the edge: “do not follow.” The ink is newer than the letter, and no one has claimed it.',
     image: envelopePreviewThree,
   },
 ];
@@ -134,15 +134,15 @@ function EnvelopeArchivePage() {
 
   const infoPanel = (
     <>
-      <Typography sx={{ ...metaTextSx, color: colors.muted }}>ENVELOPE OPENED · HOVER TRACES</Typography>
+      <Typography sx={{ ...metaTextSx, color: colors.muted }}>COLLECTION 04 · DEPARTURE · HOVER TRACES</Typography>
       <Typography component="h1" sx={{ fontFamily: fonts.display, fontSize: 'clamp(2.2rem, 4.2vw, 4rem)', fontWeight: 400, lineHeight: 0.94, letterSpacing: '-0.035em' }}>
-        The letter changes with each trace.
+        A letter that outlived its sender.
       </Typography>
       <Box sx={{ mt: 1, p: 2, border: `1px solid ${colors.line}`, bgcolor: 'rgba(232,223,207,0.045)' }}>
-        <Typography sx={{ ...metaTextSx, color: colors.paper }}>{activeRecord?.label ?? 'Default view'}</Typography>
-        <Typography sx={{ mt: 1, fontFamily: fonts.display, fontSize: '1.6rem', lineHeight: 1 }}>{activeRecord?.title ?? 'Departure envelope'}</Typography>
+        <Typography sx={{ ...metaTextSx, color: colors.paper }}>{activeRecord?.label ?? 'Record 04-A'}</Typography>
+        <Typography sx={{ mt: 1, fontFamily: fonts.display, fontSize: '1.6rem', lineHeight: 1 }}>{activeRecord?.title ?? 'The departure envelope'}</Typography>
         <Typography sx={{ mt: 1.25, color: colors.muted, fontSize: '0.9rem', lineHeight: 1.7 }}>
-          {activeRecord?.detail ?? 'The opened envelope rests under the archive lamp before the traces are inspected.'}
+          {activeRecord?.detail ?? 'Sealed on the morning of a departure and returned to no one. It rests under the archive lamp, waiting for its traces to be read.'}
         </Typography>
       </Box>
     </>

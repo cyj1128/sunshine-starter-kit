@@ -114,9 +114,9 @@ function BriefcaseArchivePage() {
 
   const infoPanel = (
     <>
-      <Typography sx={{ ...metaTextSx, color: colors.muted }}>CASE OPENED · HOVER DOCUMENTS</Typography>
+      <Typography sx={{ ...metaTextSx, color: colors.muted }}>COLLECTION 03 · EMPTY ROOMS · HOVER DOCUMENTS</Typography>
       <Typography component="h1" sx={{ fontFamily: fonts.display, fontSize: 'clamp(2.2rem, 4.2vw, 4rem)', fontWeight: 400, lineHeight: 0.94, letterSpacing: '-0.035em' }}>
-        Documents wake as the cursor passes.
+        Papers from rooms that no longer exist.
       </Typography>
       <Box sx={{ mt: 1, p: 2, border: `1px solid ${colors.line}`, bgcolor: 'rgba(232,223,207,0.045)' }}>
         <Typography sx={{ ...metaTextSx, color: colors.paper }}>{activeDocument.label}</Typography>

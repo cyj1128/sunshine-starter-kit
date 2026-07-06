@@ -13,9 +13,9 @@
   "records": [
     {
       "id": "empty-rooms-record-01",
-      "title": "Record 01",
+      "title": "The unanswered letters",
       "type": "hotspot",
-      "body": "Placeholder archival text for Empty Rooms. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "body": "The building on the hill was cleared in the winter of 1994, but the letters kept arriving for three more years. No forwarding address was ever filed. The last envelope is postmarked from a town that has since changed its name.",
       "image": "/assets/afterimage/empty-rooms/record-01.jpg",
       "meta": {
         "collection": "Empty Rooms",
@@ -28,9 +28,9 @@
     },
     {
       "id": "empty-rooms-record-02",
-      "title": "Record 02",
+      "title": "The caretaker’s ledger",
       "type": "hotspot",
-      "body": "Placeholder archival text for Empty Rooms. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "body": "The caretaker logged departures, never arrivals. Beside Room 203 he wrote only “left the curtains.” The final entry is his own room, dated the same morning the demolition notice was posted on the door.",
       "image": "/assets/afterimage/empty-rooms/record-02.jpg",
       "meta": {
         "collection": "Empty Rooms",
@@ -43,9 +43,9 @@
     },
     {
       "id": "empty-rooms-record-03",
-      "title": "Record 03",
+      "title": "A note left on a door",
       "type": "hotspot",
-      "body": "Placeholder archival text for Empty Rooms. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "body": "“Back before dark” — written in pencil, then crossed out in ink. The room was found empty a week later, the kettle still on the stove. Whoever wrote it is the only person who knows which of the two hands came first.",
       "image": "/assets/afterimage/empty-rooms/record-03.jpg",
       "meta": {
         "collection": "Empty Rooms",
@@ -58,9 +58,9 @@
     },
     {
       "id": "empty-rooms-record-04",
-      "title": "Record 04",
+      "title": "Inventory of an empty room",
       "type": "hotspot",
-      "body": "Placeholder archival text for Empty Rooms. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "body": "One chair, turned to face the window. A calendar stopped in August. Nail holes where photographs hung, counted but not described. The surveyor noted at the bottom: “the room does not feel finished with its occupant.”",
       "image": "/assets/afterimage/empty-rooms/record-04.jpg",
       "meta": {
         "collection": "Empty Rooms",

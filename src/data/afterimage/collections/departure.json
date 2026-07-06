@@ -13,9 +13,9 @@
   "records": [
     {
       "id": "departure-record-01",
-      "title": "Record 01",
+      "title": "The seal, broken twice",
       "type": "text",
-      "body": "Placeholder archival text for Departure. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "body": "The wax was lifted once at the border crossing and once in this archive. Both openings left their crease; only one was ever confessed to.",
       "image": "/assets/afterimage/departure/record-01.jpg",
       "meta": {
         "collection": "Departure",
@@ -24,9 +24,9 @@
     },
     {
       "id": "departure-record-02",
-      "title": "Record 02",
+      "title": "The folded page",
       "type": "text",
-      "body": "Placeholder archival text for Departure. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "body": "Folded four times, small enough for a coat pocket. It promises a return by spring, without saying which spring, or whose coat carried it away.",
       "image": "/assets/afterimage/departure/record-02.jpg",
       "meta": {
         "collection": "Departure",
@@ -35,9 +35,9 @@
     },
     {
       "id": "departure-record-03",
-      "title": "Record 03",
+      "title": "The margin note",
       "type": "text",
-      "body": "Placeholder archival text for Departure. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "body": "A second hand added three words along the edge: “do not follow.” The ink is newer than the letter, and no one has claimed it.",
       "image": "/assets/afterimage/departure/record-03.jpg",
       "meta": {
         "collection": "Departure",
@@ -46,9 +46,9 @@
     },
     {
       "id": "departure-record-04",
-      "title": "Record 04",
+      "title": "The postmark",
       "type": "text",
-      "body": "Placeholder archival text for Departure. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "body": "Stamped at a harbor office that closed the following year. The date is legible, the destination is not. The envelope reached this archive before it ever reached an address.",
       "image": "/assets/afterimage/departure/record-04.jpg",
       "meta": {
         "collection": "Departure",
