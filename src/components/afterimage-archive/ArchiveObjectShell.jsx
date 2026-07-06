@@ -124,7 +124,7 @@ function ArchiveObjectShell({ collection, objectType, initialState = 'idle' }) {
       : `Click the ${collection.objectLabel ?? 'object'} to open`;
 
   return (
-    <Box data-archive-shell={resolvedType} data-archive-state={archive.state}>
+    <Box data-archive-shell={resolvedType} data-archive-state={archive.state} sx={{ width: '100%', minWidth: 0 }}>
       {/* 상태 표시 + 오브젝트 닫기 */}
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 1.25, minHeight: 34 }}>
         <Typography sx={{ ...metaTextSx, color: colors.muted }} aria-live="polite">
@@ -166,6 +166,7 @@ function ArchiveObjectShell({ collection, objectType, initialState = 'idle' }) {
       <Box
         sx={{
           position: 'relative',
+          width: '100%',
           height: { xs: 'min(430px, 62vh)', md: layout.stageHeightDesktop },
           bgcolor: colors.surface,
           borderRadius: '2px',

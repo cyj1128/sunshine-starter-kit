@@ -2,6 +2,7 @@ import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
 
+import ArchiveRecordImage from './ArchiveRecordImage';
 import { colors, durations, easing, metaTextSx } from './archiveTokens';
 
 /** 필름 스프로킷 홀 패턴 (상/하단) */
@@ -39,12 +40,14 @@ function FilmStripBrowser({ records, onSelectRecord, isInteractive }) {
         display: 'flex',
         alignItems: 'stretch',
         gap: 1,
-        height: '100%',
-        px: 3,
+        minHeight: 170,
+        px: 2.5,
         py: '22px',
         overflowX: 'auto',
         overflowY: 'hidden',
         bgcolor: '#141210',
+        WebkitOverflowScrolling: 'touch',
+        scrollSnapType: 'x proximity',
         '&::before': { ...sprocketPattern, top: 4 },
         '&::after': { ...sprocketPattern, bottom: 4 },
         pointerEvents: isInteractive ? 'auto' : 'none',
@@ -59,27 +62,41 @@ function FilmStripBrowser({ records, onSelectRecord, isInteractive }) {
           sx={{
             position: 'relative',
             flex: '0 0 auto',
-            aspectRatio: '3 / 2',
-            height: '100%',
-            bgcolor: '#1f1c17',
+            width: 178,
+            height: 118,
+            bgcolor: '#15120f',
             border: `1px solid ${colors.line}`,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: 0.75,
+            overflow: 'hidden',
+            scrollSnapAlign: 'center',
             transition: `transform ${durations.hover}ms ${easing.metal}, filter ${durations.hover}ms ${easing.metal}`,
-            filter: 'brightness(0.92)',
-            '&:hover': { transform: 'scale(1.035)', filter: 'brightness(1.08)' },
+            filter: 'brightness(0.94)',
+            '&:hover': { transform: 'scale(1.03)', filter: 'brightness(1.05)' },
             '&:focus-visible': { outline: `1px solid ${colors.paper}`, outlineOffset: '2px' },
-            backgroundImage:
-              'radial-gradient(circle at 50% 42%, rgba(232,223,207,0.14), transparent 62%), linear-gradient(180deg, rgba(232,223,207,0.05), transparent 45%)',
           }}
         >
-          <Typography sx={{ ...metaTextSx, fontSize: '0.9rem', color: colors.paper }}>
-            {String(index + 1).padStart(2, '0')}
-          </Typography>
-          <Typography sx={{ ...metaTextSx, color: colors.muted }}>{record.title}</Typography>
+          <ArchiveRecordImage src={record.image} alt={record.title} />
+          <Box
+            sx={{
+              position: 'absolute',
+              inset: 0,
+              display: 'grid',
+              placeItems: 'center',
+              background:
+                'linear-gradient(180deg, rgba(8,7,6,0.12), rgba(8,7,6,0.06) 35%, rgba(8,7,6,0.18) 100%)',
+              pointerEvents: 'none',
+              textAlign: 'center',
+              px: 1,
+            }}
+          >
+            <Box>
+              <Typography sx={{ ...metaTextSx, fontSize: '0.84rem', color: colors.paper, mb: 0.45 }}>
+                {String(index + 1).padStart(2, '0')}
+              </Typography>
+              <Typography sx={{ ...metaTextSx, fontSize: '0.82rem', color: colors.paper }}>
+                {record.title}
+              </Typography>
+            </Box>
+          </Box>
           <Typography
             sx={{
               ...metaTextSx,
@@ -87,8 +104,9 @@ function FilmStripBrowser({ records, onSelectRecord, isInteractive }) {
               bottom: 5,
               right: 8,
               fontSize: '0.52rem',
-              color: colors.muted,
-              opacity: 0.7,
+              color: colors.paper,
+              opacity: 0.86,
+              pointerEvents: 'none',
             }}
           >
             SL-{String(index + 1).padStart(3, '0')}
