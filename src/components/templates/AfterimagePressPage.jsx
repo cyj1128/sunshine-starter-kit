@@ -452,7 +452,6 @@ function AfterimagePressPage() {
           pagesElement.style.setProperty('--afterimage-issue-note-size', `${Math.round(clamp(height * 0.052, 30, 54))}px`);
           pagesElement.style.setProperty('--afterimage-index-title-size', `${Math.round(clamp(height * 0.073, 42, 76))}px`);
           pagesElement.style.setProperty('--afterimage-proof-title-size', `${Math.round(clamp(height * 0.078, 42, 78))}px`);
-          pagesElement.style.setProperty('--afterimage-collage-height', `${Math.round(clamp(height * 0.43, 300, 430))}px`);
           pagesElement.style.setProperty('--afterimage-corner-size', `${Math.round(clamp(Math.min(width, height) * 0.13, 76, 128))}px`);
         }
 
@@ -891,6 +890,8 @@ function AfterimagePressPage() {
               '& [data-turnjs-book="true"]': {
                 overflow: 'hidden !important',
                 pointerEvents: 'auto',
+                opacity: isAtCover ? 0 : 1,
+                transition: 'opacity 180ms ease',
                 WebkitClipPath: 'inset(0 round 5px)',
                 clipPath: 'inset(0 round 5px)',
               },
@@ -1169,28 +1170,45 @@ function AfterimagePressPage() {
           </Box>
 
           <Box data-flip-page="true" data-turn-page="6" sx={{ ...pageSx }}>
-            <Box sx={{ borderTop: '1px solid rgba(5,5,5,0.42)' }}>
+            {/* flex:1 로 6개 레코드가 페이지 높이를 정확히 등분 — 뷰포트가 짧아져도 마지막 행이 잘리지 않는다 */}
+            <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column', borderTop: '1px solid rgba(5,5,5,0.42)' }}>
               {catalogueRecords.map((record, index) => (
                 <Box
                   key={record.id}
                   component="article"
                   tabIndex={0}
                   sx={{
+                    flex: 1,
+                    minHeight: 0,
+                    overflow: 'hidden',
                     display: 'grid',
-                    gridTemplateColumns: { xs: '3.5rem 1fr', sm: '4rem 1.1fr 2.1fr 4.5rem' },
-                    gap: { xs: 1, sm: 1.6 },
-                    py: { xs: 1, md: 1.2 },
+                    alignContent: 'center',
+                    gridTemplateColumns: { xs: '3.5rem 1fr', sm: '3.6rem 1fr 2fr 4rem' },
+                    columnGap: { xs: 1, sm: 1.35 },
+                    rowGap: 0.65,
                     borderBottom: '1px solid rgba(5,5,5,0.2)',
                     '&:hover, &:focus-visible': { bgcolor: 'rgba(5,5,5,0.035)', outline: 'none' },
                   }}
                 >
                   <Typography sx={metaSx}>{String(index + 1).padStart(2, '0')}.</Typography>
                   <Typography sx={{ ...metaSx, color: '#5d5b55' }} data-ko={record.type}>{record.type}</Typography>
-                  <Typography component="h3" sx={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1rem, 1.45vw, 1.22rem)', lineHeight: 1.05 }} data-ko={record.koTitle}>
+                  <Typography
+                    component="h3"
+                    sx={{
+                      fontFamily: 'var(--font-display)',
+                      fontSize: 'clamp(0.98rem, 1.28vw, 1.13rem)',
+                      lineHeight: 1.02,
+                      /* 물리적 페이지 폭이 좁아져도 1줄로 고정 — flex 등분 행 높이를 절대 넘지 않는다 */
+                      whiteSpace: 'nowrap',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                    }}
+                    data-ko={record.koTitle}
+                  >
                     {record.title}
                   </Typography>
                   <Typography sx={{ ...metaSx, justifySelf: { sm: 'end' } }}>{record.year}</Typography>
-                  <Box sx={{ gridColumn: { xs: '2 / -1', sm: '2 / -1' }, display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(4, minmax(0, 1fr))' }, gap: 1 }}>
+                  <Box sx={{ gridColumn: { xs: '2 / -1', sm: '2 / -1' }, display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(4, minmax(0, 1fr))' }, gap: 0.75 }}>
                     {[
                       ['Archive ID', record.archiveId],
                       ['Condition', record.condition],
@@ -1198,8 +1216,8 @@ function AfterimagePressPage() {
                       ['Status', record.status],
                     ].map(([label, value]) => (
                       <Box key={`${record.id}-${label}`}>
-                        <Typography sx={{ ...metaSx, color: '#7a7871', fontSize: '0.48rem' }}>{label}</Typography>
-                        <Typography sx={{ mt: 0.3, fontFamily: 'var(--font-mono, monospace)', fontSize: '0.55rem', lineHeight: 1.25 }}>
+                        <Typography sx={{ ...metaSx, color: '#7a7871', fontSize: '0.46rem' }}>{label}</Typography>
+                        <Typography sx={{ mt: 0.25, fontFamily: 'var(--font-mono, monospace)', fontSize: '0.52rem', lineHeight: 1.18 }}>
                           {value}
                         </Typography>
                       </Box>
@@ -1259,51 +1277,56 @@ function AfterimagePressPage() {
             <Typography sx={{ maxWidth: '31ch', color: '#3f3d38', fontSize: '0.86rem', lineHeight: 1.75 }} {...koTitle('Unbound images, captions, and stray sentences from the press room, kept before they can pretend to be complete.')}>
               Unbound images, captions, and stray sentences from the press room, kept before they can pretend to be complete.
             </Typography>
-            <Box sx={{ position: 'relative', minHeight: 'var(--afterimage-collage-height, 410px)', mt: 'var(--afterimage-section-gap, 34px)' }}>
-              {proofs.map((fragment, index) => (
+            <Box
+              sx={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+                gap: 1.1,
+                alignItems: 'start',
+                mt: 'var(--afterimage-section-gap, 34px)',
+              }}
+            >
+              {proofs.map((fragment) => (
                 <Box
                   key={fragment.id}
+                  component="figure"
                   sx={{
-                    position: 'absolute',
-                    left: { xs: `${4 + index * 22}%`, sm: ['8%', '34%', '58%'][index] },
-                    top: { xs: `${index * 28}%`, sm: ['2%', '35%', '58%'][index] },
-                    width: { xs: '45%', sm: '34%' },
-                    zIndex: [3, 2, 1][index],
-                    transform: `rotate(${[-4, 3, -1][index]}deg)`,
+                    minWidth: 0,
                   }}
                 >
-                  <Box sx={{ aspectRatio: index === 1 ? '4 / 5' : '5 / 4', overflow: 'hidden' }}>
+                  <Box sx={{ aspectRatio: '4 / 3.2', overflow: 'hidden', border: '1px solid rgba(5,5,5,0.14)' }}>
                     <ArchiveImage src={fragment.image} alt={fragment.alt} />
                   </Box>
                   <Typography
+                    component="figcaption"
                     sx={{
                       position: 'relative',
                       zIndex: 2,
-                      display: 'inline-block',
-                      mt: 0.85,
+                      display: 'block',
+                      mt: 0.7,
                       px: 0.5,
                       py: 0.25,
                       maxWidth: '100%',
                       bgcolor: 'rgba(240,238,230,0.92)',
                       fontFamily: 'var(--font-mono, monospace)',
-                      fontSize: '0.67rem',
-                      lineHeight: 1.35,
+                      fontSize: '0.5rem',
+                      lineHeight: 1.18,
                     }}
                     data-ko={fragment.koCaption}
                   >
                     {fragment.caption}
                   </Typography>
-                  <Typography sx={{ ...metaSx, mt: 0.5, color: '#6f6d66', fontSize: '0.52rem' }}>
+                  <Typography sx={{ ...metaSx, mt: 0.45, color: '#6f6d66', fontSize: '0.42rem', lineHeight: 1.16 }}>
                     {fragment.classification} / {fragment.recoveryDate}
                   </Typography>
                 </Box>
               ))}
             </Box>
-            <Box component="blockquote" sx={{ mt: 6, textAlign: 'right' }}>
-              <Typography sx={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 'clamp(1.5rem, 2.7vw, 2.8rem)', lineHeight: 1.05 }} {...koTitle('I remember the light. I no longer remember the room.')}>
+            <Box component="blockquote" sx={{ mt: 4, pt: 1.5, borderTop: '1px solid rgba(5,5,5,0.24)', textAlign: 'right' }}>
+              <Typography sx={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 'clamp(1.35rem, 2.2vw, 2.25rem)', lineHeight: 1.03 }} {...koTitle('I remember the light. I no longer remember the room.')}>
                 “I remember the light. I no longer remember the room.”
               </Typography>
-              <Typography component="cite" sx={{ ...metaSx, display: 'block', mt: 2, fontStyle: 'normal' }} {...koTitle('Oral Record CV-011')}>
+              <Typography component="cite" sx={{ ...metaSx, display: 'block', mt: 1.4, fontStyle: 'normal' }} {...koTitle('Oral Record CV-011')}>
                 Oral Record CV-011
               </Typography>
             </Box>
@@ -1446,16 +1469,22 @@ function AfterimagePressPage() {
             </Box>
           </Box>
           </Box>
+          </Box>
           {isAtCover && (
             <Box
+              data-cover-entry="last-summer"
               onClick={() => setIsAtCover(false)}
               sx={{
                 position: 'absolute',
                 zIndex: 25,
-                left: 'calc(50% - var(--afterimage-book-width, 100%) / 2)',
+                left: '50%',
                 top: 0,
-                width: 'var(--afterimage-book-width, 100%)',
+                width: {
+                  xs: 'var(--afterimage-book-width, 100%)',
+                  md: 'min(82vw, calc(var(--afterimage-book-height, 860px) * 0.86))',
+                },
                 height: 'var(--afterimage-book-height, 100%)',
+                transform: 'translateX(-50%)',
                 cursor: 'e-resize',
                 bgcolor: '#f7f6f1',
                 display: 'flex',
@@ -1501,7 +1530,6 @@ function AfterimagePressPage() {
               </Box>
             </Box>
           )}
-      </Box>
       </Box>
       </Box>
       <Box
