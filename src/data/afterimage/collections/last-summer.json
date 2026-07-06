@@ -1,0 +1,59 @@
+{
+  "slug": "last-summer",
+  "title": "Last Summer",
+  "objectType": "book",
+  "pattern": "book-open-reader",
+  "objectLabel": "책",
+  "description": "책이 조용히 펼쳐지고 목차/페이지를 골라 기록을 읽는다.",
+  "assets": {
+    "objectClosed": "/assets/afterimage/last-summer/object-closed.png",
+    "objectOpen": "/assets/afterimage/last-summer/object-open.png",
+    "background": "/assets/afterimage/last-summer/background.jpg"
+  },
+  "records": [
+    {
+      "id": "last-summer-record-01",
+      "title": "Record 01",
+      "type": "mixed",
+      "body": "Placeholder archival text for Last Summer. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "image": "/assets/afterimage/last-summer/record-01.jpg",
+      "meta": {
+        "collection": "Last Summer",
+        "index": 1
+      }
+    },
+    {
+      "id": "last-summer-record-02",
+      "title": "Record 02",
+      "type": "mixed",
+      "body": "Placeholder archival text for Last Summer. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "image": "/assets/afterimage/last-summer/record-02.jpg",
+      "meta": {
+        "collection": "Last Summer",
+        "index": 2
+      }
+    },
+    {
+      "id": "last-summer-record-03",
+      "title": "Record 03",
+      "type": "mixed",
+      "body": "Placeholder archival text for Last Summer. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "image": "/assets/afterimage/last-summer/record-03.jpg",
+      "meta": {
+        "collection": "Last Summer",
+        "index": 3
+      }
+    },
+    {
+      "id": "last-summer-record-04",
+      "title": "Record 04",
+      "type": "mixed",
+      "body": "Placeholder archival text for Last Summer. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "image": "/assets/afterimage/last-summer/record-04.jpg",
+      "meta": {
+        "collection": "Last Summer",
+        "index": 4
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "colors": {
+    "bg": "#0E0D0B",
+    "surface": "#171511",
+    "paper": "#E8DFCF",
+    "ink": "#27231B",
+    "muted": "#9C927F",
+    "line": "rgba(232,223,207,0.22)",
+    "overlay": "rgba(8,7,6,0.72)"
+  },
+  "typography": {
+    "display": "serif editorial, fallback serif",
+    "body": "system sans-serif",
+    "mono": "ui-monospace"
+  },
+  "radii": {
+    "object": "18px",
+    "modal": "22px",
+    "record": "12px"
+  },
+  "shadow": {
+    "object": "0 30px 90px rgba(0,0,0,.42)",
+    "paper": "0 18px 50px rgba(0,0,0,.28)",
+    "modal": "0 40px 120px rgba(0,0,0,.55)"
+  },
+  "layout": {
+    "maxWidth": "1280px",
+    "stageHeightDesktop": "min(760px, 78vh)",
+    "stageHeightMobile": "auto",
+    "modalMaxWidth": "880px"
+  }
+}

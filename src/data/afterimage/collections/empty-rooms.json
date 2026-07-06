@@ -1,0 +1,75 @@
+{
+  "slug": "empty-rooms",
+  "title": "Empty Rooms",
+  "objectType": "blueprint-case",
+  "pattern": "blueprint-hotspot-map",
+  "objectLabel": "도면 케이스",
+  "description": "도면 지도가 펼쳐지고 도면 위 기록 지점을 클릭하면 모달로 읽는다.",
+  "assets": {
+    "objectClosed": "/assets/afterimage/empty-rooms/object-closed.png",
+    "objectOpen": "/assets/afterimage/empty-rooms/object-open.png",
+    "background": "/assets/afterimage/empty-rooms/background.jpg"
+  },
+  "records": [
+    {
+      "id": "empty-rooms-record-01",
+      "title": "Record 01",
+      "type": "hotspot",
+      "body": "Placeholder archival text for Empty Rooms. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "image": "/assets/afterimage/empty-rooms/record-01.jpg",
+      "meta": {
+        "collection": "Empty Rooms",
+        "index": 1
+      },
+      "position": {
+        "x": 22,
+        "y": 34
+      }
+    },
+    {
+      "id": "empty-rooms-record-02",
+      "title": "Record 02",
+      "type": "hotspot",
+      "body": "Placeholder archival text for Empty Rooms. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "image": "/assets/afterimage/empty-rooms/record-02.jpg",
+      "meta": {
+        "collection": "Empty Rooms",
+        "index": 2
+      },
+      "position": {
+        "x": 47,
+        "y": 58
+      }
+    },
+    {
+      "id": "empty-rooms-record-03",
+      "title": "Record 03",
+      "type": "hotspot",
+      "body": "Placeholder archival text for Empty Rooms. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "image": "/assets/afterimage/empty-rooms/record-03.jpg",
+      "meta": {
+        "collection": "Empty Rooms",
+        "index": 3
+      },
+      "position": {
+        "x": 68,
+        "y": 42
+      }
+    },
+    {
+      "id": "empty-rooms-record-04",
+      "title": "Record 04",
+      "type": "hotspot",
+      "body": "Placeholder archival text for Empty Rooms. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "image": "/assets/afterimage/empty-rooms/record-04.jpg",
+      "meta": {
+        "collection": "Empty Rooms",
+        "index": 4
+      },
+      "position": {
+        "x": 81,
+        "y": 72
+      }
+    }
+  ]
+}

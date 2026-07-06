@@ -1,0 +1,44 @@
+{
+  "durations": {
+    "hover": 180,
+    "press": 120,
+    "openFast": 650,
+    "openMedium": 900,
+    "openSlow": 1200,
+    "modalIn": 260,
+    "modalOut": 200
+  },
+  "easing": {
+    "soft": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "physical": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "paper": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+    "metal": "cubic-bezier(0.12, 0.74, 0.28, 1)"
+  },
+  "transforms": {
+    "bookOpen": {
+      "coverRotateY": "0deg -> -158deg",
+      "pageLift": "0px -> -8px"
+    },
+    "filmOpen": {
+      "lidRotate": "0deg -> 42deg",
+      "stripTranslateX": "-12% -> 0%"
+    },
+    "blueprintOpen": {
+      "caseTranslateY": "0px -> -18px",
+      "mapScale": "0.82 -> 1",
+      "foldOpacity": "0 -> 1"
+    },
+    "envelopeOpen": {
+      "flapRotateX": "0deg -> -125deg",
+      "lettersTranslateY": "18px -> -8px"
+    },
+    "mapTubeOpen": {
+      "capTranslateX": "0px -> 42px",
+      "mapUnrollScaleX": "0.18 -> 1"
+    },
+    "frameOpen": {
+      "stageScale": "1 -> 1.18",
+      "imageScale": "1 -> 1.06"
+    }
+  }
+}

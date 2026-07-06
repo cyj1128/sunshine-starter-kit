@@ -1,0 +1,59 @@
+{
+  "slug": "signal-lost",
+  "title": "Signal Lost",
+  "objectType": "film",
+  "pattern": "film-strip-slider",
+  "objectLabel": "필름통",
+  "description": "필름통이 열리고 필름 스트립이 흘러가며 프레임별 사진/기록을 읽는다.",
+  "assets": {
+    "objectClosed": "/assets/afterimage/signal-lost/object-closed.png",
+    "objectOpen": "/assets/afterimage/signal-lost/object-open.png",
+    "background": "/assets/afterimage/signal-lost/background.jpg"
+  },
+  "records": [
+    {
+      "id": "signal-lost-record-01",
+      "title": "Record 01",
+      "type": "mixed",
+      "body": "Placeholder archival text for Signal Lost. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "image": "/assets/afterimage/signal-lost/record-01.jpg",
+      "meta": {
+        "collection": "Signal Lost",
+        "index": 1
+      }
+    },
+    {
+      "id": "signal-lost-record-02",
+      "title": "Record 02",
+      "type": "mixed",
+      "body": "Placeholder archival text for Signal Lost. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "image": "/assets/afterimage/signal-lost/record-02.jpg",
+      "meta": {
+        "collection": "Signal Lost",
+        "index": 2
+      }
+    },
+    {
+      "id": "signal-lost-record-03",
+      "title": "Record 03",
+      "type": "mixed",
+      "body": "Placeholder archival text for Signal Lost. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "image": "/assets/afterimage/signal-lost/record-03.jpg",
+      "meta": {
+        "collection": "Signal Lost",
+        "index": 3
+      }
+    },
+    {
+      "id": "signal-lost-record-04",
+      "title": "Record 04",
+      "type": "mixed",
+      "body": "Placeholder archival text for Signal Lost. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "image": "/assets/afterimage/signal-lost/record-04.jpg",
+      "meta": {
+        "collection": "Signal Lost",
+        "index": 4
+      }
+    }
+  ]
+}

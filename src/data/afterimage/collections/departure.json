@@ -1,0 +1,59 @@
+{
+  "slug": "departure",
+  "title": "Departure",
+  "objectType": "envelope",
+  "pattern": "letter-record-reader",
+  "objectLabel": "봉투",
+  "description": "봉투가 열리고 안쪽 텍스트 기록물을 꺼내 읽는다.",
+  "assets": {
+    "objectClosed": "/assets/afterimage/departure/object-closed.png",
+    "objectOpen": "/assets/afterimage/departure/object-open.png",
+    "background": "/assets/afterimage/departure/background.jpg"
+  },
+  "records": [
+    {
+      "id": "departure-record-01",
+      "title": "Record 01",
+      "type": "text",
+      "body": "Placeholder archival text for Departure. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "image": "/assets/afterimage/departure/record-01.jpg",
+      "meta": {
+        "collection": "Departure",
+        "index": 1
+      }
+    },
+    {
+      "id": "departure-record-02",
+      "title": "Record 02",
+      "type": "text",
+      "body": "Placeholder archival text for Departure. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "image": "/assets/afterimage/departure/record-02.jpg",
+      "meta": {
+        "collection": "Departure",
+        "index": 2
+      }
+    },
+    {
+      "id": "departure-record-03",
+      "title": "Record 03",
+      "type": "text",
+      "body": "Placeholder archival text for Departure. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "image": "/assets/afterimage/departure/record-03.jpg",
+      "meta": {
+        "collection": "Departure",
+        "index": 3
+      }
+    },
+    {
+      "id": "departure-record-04",
+      "title": "Record 04",
+      "type": "text",
+      "body": "Placeholder archival text for Departure. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
+      "image": "/assets/afterimage/departure/record-04.jpg",
+      "meta": {
+        "collection": "Departure",
+        "index": 4
+      }
+    }
+  ]
+}

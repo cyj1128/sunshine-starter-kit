@@ -323,13 +323,20 @@ function getHashChapterIndex() {
   return hashIndex >= 0 ? hashIndex : 0;
 }
 
+/* 해시 없이 진입한 첫 로드는 표지(1p)에서 시작하고, 해시가 있으면 해당 챕터 스프레드로 바로 이동한다 */
+function getInitialTurnPage() {
+  if (typeof window === 'undefined' || !window.location.hash) {
+    return 1;
+  }
+
+  return chapterPageIndexes[getHashChapterIndex()];
+}
+
 function AfterimagePressPage() {
   const [tooltip, setTooltip] = useState(null);
   const [bookMotionState, setBookMotionState] = useState('read');
   /* turn.js 1페이지(앞표지)만 보이는 뷰 여부 — 접지 그림자 숨김용 */
   const [isCoverView, setIsCoverView] = useState(false);
-  /* 해시로 특정 챕터에 진입한 경우 커버 오버레이를 건너뛴다 */
-  const [isAtCover, setIsAtCover] = useState(() => getHashChapterIndex() === 0);
   const [activeChapterIndex, setActiveChapterIndex] = useState(getHashChapterIndex);
   const turnBookRef = useRef(null);
   const turnApiRef = useRef(null);
@@ -491,7 +498,7 @@ function AfterimagePressPage() {
             width,
             height,
             display,
-            page: chapterPageIndexes[getHashChapterIndex()],
+            page: getInitialTurnPage(),
             gradients: true,
             when: {
               start: () => {
@@ -523,7 +530,6 @@ function AfterimagePressPage() {
                 setActiveChapterIndex(chapterIndex);
                 setIsCoverView(page === 1);
                 setBookMotionState('read');
-                if (chapterIndex > 0) setIsAtCover(false);
                 releaseTurnLock();
                 window.history.replaceState(null, '', chapterId === 'top' ? window.location.pathname : `#${chapterId}`);
 
@@ -571,12 +577,8 @@ function AfterimagePressPage() {
       };
       hideCoverGradients();
 
-      // Make cover interactive: pointer-events + click → next page
       blankCoverPage.style.pointerEvents = 'auto';
       blankCoverPage.style.cursor = 'e-resize';
-      blankCoverPage.addEventListener('click', () => {
-        setIsAtCover(false);
-      });
 
       turnApiRef.current = { $, bookElement };
     };
@@ -618,7 +620,6 @@ function AfterimagePressPage() {
     }
 
     if (targetIndex === 0) {
-      setIsAtCover(true);
       setActiveChapterIndex(0);
       if (turnApiRef.current && !isTurnAnimatingRef.current) {
         const { $, bookElement } = turnApiRef.current;
@@ -633,10 +634,8 @@ function AfterimagePressPage() {
 
     if (turnApiRef.current && !isTurnAnimatingRef.current) {
       const { $, bookElement } = turnApiRef.current;
-      setIsAtCover(false);
       $(bookElement).turn('page', targetPageIndex);
     } else if (!turnApiRef.current) {
-      setIsAtCover(false);
       setActiveChapterIndex(targetIndex);
     }
 
@@ -767,7 +766,6 @@ function AfterimagePressPage() {
           onClick={(event) => {
             event.preventDefault();
             event.stopPropagation();
-            setIsAtCover(true);
             setActiveChapterIndex(0);
             if (turnApiRef.current && !isTurnAnimatingRef.current) {
               const { $, bookElement } = turnApiRef.current;
@@ -890,8 +888,6 @@ function AfterimagePressPage() {
               '& [data-turnjs-book="true"]': {
                 overflow: 'hidden !important',
                 pointerEvents: 'auto',
-                opacity: isAtCover ? 0 : 1,
-                transition: 'opacity 180ms ease',
                 WebkitClipPath: 'inset(0 round 5px)',
                 clipPath: 'inset(0 round 5px)',
               },
@@ -1470,66 +1466,6 @@ function AfterimagePressPage() {
           </Box>
           </Box>
           </Box>
-          {isAtCover && (
-            <Box
-              data-cover-entry="last-summer"
-              onClick={() => setIsAtCover(false)}
-              sx={{
-                position: 'absolute',
-                zIndex: 25,
-                left: '50%',
-                top: 0,
-                width: {
-                  xs: 'var(--afterimage-book-width, 100%)',
-                  md: 'min(82vw, calc(var(--afterimage-book-height, 860px) * 0.86))',
-                },
-                height: 'var(--afterimage-book-height, 100%)',
-                transform: 'translateX(-50%)',
-                cursor: 'e-resize',
-                bgcolor: '#f7f6f1',
-                display: 'flex',
-                flexDirection: 'column',
-                overflow: 'hidden',
-                borderRadius: { xs: '1px', md: '5px' },
-                boxShadow: '0 14px 32px rgba(0,0,0,0.22), 0 40px 64px rgba(0,0,0,0.28)',
-                userSelect: 'none',
-                backgroundImage: 'radial-gradient(circle at 20% 18%, rgba(5,5,5,0.045) 0 0.8px, transparent 1px), radial-gradient(circle at 78% 84%, rgba(5,5,5,0.035) 0 0.8px, transparent 1px)',
-                backgroundSize: '29px 31px, 37px 41px',
-              }}
-            >
-              <Box sx={{ display: 'flex', justifyContent: 'space-between', px: '9%', pt: '7%', pb: '3%', flexShrink: 0 }}>
-                <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 'clamp(0.48rem, 0.9vw, 0.62rem)', fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#050505' }}>
-                  AFTERIMAGE PRESS
-                </Typography>
-                <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 'clamp(0.48rem, 0.9vw, 0.62rem)', letterSpacing: '0.08em', textTransform: 'uppercase', color: '#4a4842' }}>
-                  서울 · 2024
-                </Typography>
-              </Box>
-              <Box sx={{ height: '1px', bgcolor: 'rgba(5,5,5,0.18)', mx: '9%', mb: '5%', flexShrink: 0 }} />
-              <Box sx={{ flex: 1, overflow: 'hidden', mx: '9%', mb: '5%', minHeight: 0 }}>
-                <Box component="img" src={heroImage} alt="Road, Source Unknown" sx={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 22%', display: 'block', filter: 'grayscale(100%) contrast(1.05)' }} />
-              </Box>
-              <Box sx={{ px: '9%', pb: '7%', flexShrink: 0 }}>
-                <Box sx={{ height: '1px', bgcolor: 'rgba(5,5,5,0.18)', mb: '3%' }} />
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mb: '2%' }}>
-                  <Box>
-                    <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 'clamp(0.58rem, 1.1vw, 0.8rem)', fontWeight: 600, letterSpacing: '0.05em', color: '#050505', mb: '4px' }}>
-                      THE LAST SUMMER
-                    </Typography>
-                    <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 'clamp(0.46rem, 0.8vw, 0.58rem)', color: '#4a4842' }}>
-                      1호 · 컬렉션 01
-                    </Typography>
-                  </Box>
-                  <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 'clamp(0.46rem, 0.8vw, 0.58rem)', color: '#4a4842' }}>
-                    AIP — 001
-                  </Typography>
-                </Box>
-                <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: 'clamp(0.42rem, 0.72vw, 0.52rem)', color: '#55534d', letterSpacing: '0.05em' }}>
-                  기억 / 대화 / 장소 / 감정 / 꿈 / 사진
-                </Typography>
-              </Box>
-            </Box>
-          )}
       </Box>
       </Box>
       <Box
