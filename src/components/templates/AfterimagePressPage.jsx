@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link as RouterLink } from 'react-router-dom';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -16,17 +17,9 @@ import {
 } from './afterimageContent';
 import turnJs4Source from '../../vendor/turnjs/turn.min.js?raw';
 
-const navItems = [
-  { label: 'Issue', href: '#issue', ko: '이슈' },
-  { label: 'Index', href: '#archive', ko: '색인' },
-  { label: 'Plates', href: '#proofs', ko: '도판' },
-  { label: 'Marginalia', href: '#journal', ko: '난외주' },
-  { label: 'Colophon', href: '#closing-record', ko: '판권지' },
-];
-
 const chapterIds = ['top', 'issue', 'archive', 'proofs', 'journal', 'closing-record'];
 const chapterPageIndexes = [2, 4, 6, 8, 10, 12];
-const turnDuration = 1500;
+const turnDuration = 1200;
 const bookDesignSize = {
   single: { width: 700, height: 924 },
   double: { width: 1793, height: 1040 },
@@ -330,23 +323,27 @@ function MetadataGrid({ items, columns = 2, sx }) {
   );
 }
 
+function getHashChapterIndex() {
+  if (typeof window === 'undefined') {
+    return 0;
+  }
+
+  const hashIndex = chapterIds.indexOf(window.location.hash.replace('#', ''));
+
+  return hashIndex >= 0 ? hashIndex : 0;
+}
+
 function AfterimagePressPage() {
   const [tooltip, setTooltip] = useState(null);
   const [bookMotionState, setBookMotionState] = useState('read');
-  const [isAtCover, setIsAtCover] = useState(true);
-  const [activeChapterIndex, setActiveChapterIndex] = useState(() => {
-    if (typeof window === 'undefined') {
-      return 0;
-    }
-
-    const hashIndex = chapterIds.indexOf(window.location.hash.replace('#', ''));
-
-    return hashIndex >= 0 ? hashIndex : 0;
-  });
-  const initialChapterIndexRef = useRef(activeChapterIndex);
+  /* 해시로 특정 챕터에 진입한 경우 커버 오버레이를 건너뛴다 */
+  const [isAtCover, setIsAtCover] = useState(() => getHashChapterIndex() === 0);
+  const [activeChapterIndex, setActiveChapterIndex] = useState(getHashChapterIndex);
   const turnBookRef = useRef(null);
   const turnApiRef = useRef(null);
   const isTurnAnimatingRef = useRef(false);
+  /* turned 이벤트가 유실돼도 락이 풀리도록 하는 안전장치 */
+  const turnWatchdogRef = useRef(null);
 
   useEffect(() => {
     const bookElement = turnBookRef.current;
@@ -433,7 +430,7 @@ function AfterimagePressPage() {
           Number.parseFloat(frameStyles?.paddingTop || 0) + Number.parseFloat(frameStyles?.paddingBottom || 0);
         const viewportBookHeight = Math.max(
           360,
-          Math.floor(window.innerHeight - headerHeight - mainVerticalPadding - frameVerticalPadding - 6),
+          Math.floor(window.innerHeight - headerHeight - mainVerticalPadding - frameVerticalPadding - 18),
         );
         const widthLimit = Math.max(300, Math.floor(frameRect?.width || bookElement.clientWidth || 1100));
         const isSinglePage = widthLimit < 760;
@@ -450,14 +447,24 @@ function AfterimagePressPage() {
           pagesElement.style.alignItems = 'flex-start';
           pagesElement.style.setProperty('--afterimage-book-width', `${width}px`);
           pagesElement.style.setProperty('--afterimage-book-height', `${height}px`);
+          pagesElement.style.setProperty('--afterimage-top-title-size', `${Math.round(clamp(height * 0.072, 42, 86))}px`);
+          pagesElement.style.setProperty('--afterimage-top-header-gap', `${Math.round(clamp(height * 0.055, 28, 82))}px`);
+          pagesElement.style.setProperty('--afterimage-top-support-gap', `${Math.round(clamp(height * 0.036, 20, 48))}px`);
+          pagesElement.style.setProperty('--afterimage-plate-height', `${Math.round(clamp(height * 0.42, 250, 500))}px`);
+          pagesElement.style.setProperty('--afterimage-section-gap', `${Math.round(clamp(height * 0.026, 18, 34))}px`);
+          pagesElement.style.setProperty('--afterimage-issue-title-size', `${Math.round(clamp(height * 0.082, 46, 82))}px`);
+          pagesElement.style.setProperty('--afterimage-issue-note-size', `${Math.round(clamp(height * 0.052, 30, 54))}px`);
+          pagesElement.style.setProperty('--afterimage-index-title-size', `${Math.round(clamp(height * 0.073, 42, 76))}px`);
+          pagesElement.style.setProperty('--afterimage-proof-title-size', `${Math.round(clamp(height * 0.078, 42, 78))}px`);
+          pagesElement.style.setProperty('--afterimage-collage-height', `${Math.round(clamp(height * 0.43, 300, 430))}px`);
           pagesElement.style.setProperty('--afterimage-corner-size', `${Math.round(clamp(Math.min(width, height) * 0.13, 76, 128))}px`);
         }
 
         bookElement.style.overflow = 'hidden';
-        bookElement.style.pointerEvents = 'none';
+        bookElement.style.pointerEvents = 'auto';
 
         bookElement.querySelectorAll('.afterimage-page-content').forEach((contentShell) => {
-          const pageInset = Math.round(clamp(height * 0.052, 28, 52));
+          const pageInset = Math.round(clamp(height * 0.043, 24, 44));
 
           contentShell.style.width = '100%';
           contentShell.style.height = '100%';
@@ -472,6 +479,14 @@ function AfterimagePressPage() {
           $(bookElement).turn('size', width, height);
           $(bookElement).turn('center');
         } else {
+          const releaseTurnLock = () => {
+            isTurnAnimatingRef.current = false;
+            if (turnWatchdogRef.current) {
+              clearTimeout(turnWatchdogRef.current);
+              turnWatchdogRef.current = null;
+            }
+          };
+
           $(bookElement).turn({
             elevation: 50,
             acceleration: !isChrome(),
@@ -481,7 +496,7 @@ function AfterimagePressPage() {
             width,
             height,
             display,
-            page: chapterPageIndexes[0],
+            page: chapterPageIndexes[getHashChapterIndex()],
             gradients: true,
             when: {
               start: () => {
@@ -493,6 +508,14 @@ function AfterimagePressPage() {
                 const chapterId = chapterIds[chapterIndex];
 
                 isTurnAnimatingRef.current = true;
+                /* turned 유실 시에도 duration+여유 후 락 자동 해제 (넘김 먹통 방지) */
+                if (turnWatchdogRef.current) {
+                  clearTimeout(turnWatchdogRef.current);
+                }
+                turnWatchdogRef.current = setTimeout(() => {
+                  isTurnAnimatingRef.current = false;
+                  setBookMotionState('read');
+                }, turnDuration + 600);
                 setActiveChapterIndex(chapterIndex);
                 setBookMotionState('flipping');
                 window.history.replaceState(null, '', chapterId === 'top' ? window.location.pathname : `#${chapterId}`);
@@ -504,17 +527,23 @@ function AfterimagePressPage() {
                 setActiveChapterIndex(chapterIndex);
                 setBookMotionState('read');
                 if (chapterIndex > 0) setIsAtCover(false);
-                isTurnAnimatingRef.current = false;
+                releaseTurnLock();
                 window.history.replaceState(null, '', chapterId === 'top' ? window.location.pathname : `#${chapterId}`);
 
-                if (page === 2 || page === 3) {
-                  $(bookElement).turn('peel', 'br');
-                }
-
-                $(bookElement).turn('center');
+                /* 이벤트 콜백 안 동기 API 호출이 turn.js 내부 상태를 깨지 않도록 지연 + 보호 */
+                setTimeout(() => {
+                  try {
+                    if (page === 2 || page === 3) {
+                      $(bookElement).turn('peel', 'br');
+                    }
+                    $(bookElement).turn('center');
+                  } catch {
+                    /* HMR 등으로 turn 인스턴스가 사라진 경우 무시 */
+                  }
+                }, 0);
               },
               end: () => {
-                isTurnAnimatingRef.current = false;
+                releaseTurnLock();
                 setBookMotionState('read');
               },
             },
@@ -554,6 +583,10 @@ function AfterimagePressPage() {
 
     return () => {
       cancelled = true;
+      if (turnWatchdogRef.current) {
+        clearTimeout(turnWatchdogRef.current);
+        turnWatchdogRef.current = null;
+      }
       if (resizeHandler) {
         window.removeEventListener('resize', resizeHandler);
       }
@@ -607,15 +640,29 @@ function AfterimagePressPage() {
     return true;
   };
 
+  /** turn.js 가 실제로 페이지를 접는 중인지 (peel 은 제외) */
+  const isBookTurning = ($book) => {
+    try {
+      return isTurnAnimatingRef.current && $book.turn('animating') === true;
+    } catch {
+      return isTurnAnimatingRef.current;
+    }
+  };
+
   const showPageCorner = (corner) => {
-    if (!turnApiRef.current || isTurnAnimatingRef.current) {
+    if (!turnApiRef.current) {
       return;
     }
 
     const { $, bookElement } = turnApiRef.current;
+    const $book = $(bookElement);
+
+    if (isBookTurning($book)) {
+      return;
+    }
 
     try {
-      $(bookElement).turn('peel', corner);
+      $book.turn('peel', corner);
       setBookMotionState('fold_corner');
     } catch {
       setBookMotionState('read');
@@ -623,14 +670,19 @@ function AfterimagePressPage() {
   };
 
   const hidePageCorner = () => {
-    if (!turnApiRef.current || isTurnAnimatingRef.current) {
+    if (!turnApiRef.current) {
       return;
     }
 
     const { $, bookElement } = turnApiRef.current;
+    const $book = $(bookElement);
+
+    if (isBookTurning($book)) {
+      return;
+    }
 
     try {
-      $(bookElement).turn('peel', false);
+      $book.turn('peel', false);
     } catch {
       // Ignore stale turn.js state during hot reload.
     }
@@ -639,12 +691,25 @@ function AfterimagePressPage() {
   };
 
   const turnPageFromCorner = (direction) => {
-    if (!turnApiRef.current || isTurnAnimatingRef.current) {
+    if (!turnApiRef.current) {
+      return;
+    }
+
+    /* 커버 오버레이 위에서의 넘김: 오버레이를 걷어내는 것이 첫 장 넘김이다 */
+    if (isAtCover) {
+      if (direction === 'next') {
+        setIsAtCover(false);
+      }
+
       return;
     }
 
     const { $, bookElement } = turnApiRef.current;
     const $book = $(bookElement);
+
+    if (isBookTurning($book)) {
+      return;
+    }
 
     try {
       const currentPage = $book.turn('page');
@@ -655,10 +720,25 @@ function AfterimagePressPage() {
         return;
       }
 
-      isTurnAnimatingRef.current = true;
       setTooltip(null);
-      setBookMotionState('flipping');
+      /* 락은 turning 이벤트에서만 세운다. 선점하면 peel 진행 중 무시된 명령이 락을 고착시킨다. */
       $book.turn(direction);
+
+      /* peel 애니메이션과 겹쳐 명령이 무시된 경우: 목표 페이지로 강제 이동 */
+      window.setTimeout(() => {
+        try {
+          if (!$book.turn('animating') && $book.turn('page') === currentPage) {
+            const targetPage =
+              direction === 'next'
+                ? Math.min(currentPage + 2, totalPages - 1)
+                : Math.max(currentPage - 2, 2);
+
+            $book.turn('page', targetPage);
+          }
+        } catch {
+          // HMR 등으로 turn 인스턴스가 사라진 경우 무시
+        }
+      }, 80);
     } catch {
       isTurnAnimatingRef.current = false;
       setBookMotionState('read');
@@ -731,8 +811,6 @@ function AfterimagePressPage() {
     setTooltip(null);
   };
 
-  const visibleChapterIndex = activeChapterIndex;
-  const visibleChapterId = chapterIds[visibleChapterIndex];
   const getSpreadLayerSx = (index) => {
     const isActive = index === activeChapterIndex;
 
@@ -770,16 +848,14 @@ function AfterimagePressPage() {
           position: 'sticky',
           top: 0,
           zIndex: 20,
-          display: 'grid',
-          gridTemplateColumns: { xs: '1fr', md: '1fr auto 1fr' },
-          alignItems: 'center',
-          gap: { xs: 1.5, md: 3 },
-          minHeight: { xs: 84, md: 62 },
-          px: { xs: 2, sm: 3, lg: 4 },
-          py: { xs: 1.5, md: 0 },
-          bgcolor: 'rgba(5, 5, 5, 0.93)',
-          borderBottom: '1px solid rgba(242,240,232,0.22)',
-          backdropFilter: 'blur(10px)',
+          display: 'flex',
+          alignItems: 'flex-start',
+          justifyContent: 'space-between',
+          minHeight: { xs: 92, md: 120 },
+          px: { xs: 2.5, sm: 4, lg: 5 },
+          pt: { xs: 2.25, md: 2.5 },
+          pb: { xs: 2, md: 0 },
+          bgcolor: '#050505',
         }}
       >
         <Link
@@ -800,67 +876,68 @@ function AfterimagePressPage() {
           }}
           {...koTitle('AFTERIMAGE PRESS')}
         >
-          <Typography sx={{ ...metaSx, letterSpacing: '0.16em' }} {...koTitle('AFTERIMAGE PRESS')}>
+          <Typography sx={{ ...metaSx, color: 'rgba(242,240,232,0.62)', letterSpacing: '0.12em' }} {...koTitle('AFTERIMAGE PRESS')}>
             AFTERIMAGE PRESS
           </Typography>
         </Link>
 
-        <Box component="nav" aria-label="Primary navigation" sx={{ gridRow: { xs: 2, md: 1 }, gridColumn: { xs: '1', md: '2' } }}>
-          <Box component="ul" sx={{ display: 'flex', flexWrap: 'wrap', rowGap: 1, columnGap: { xs: 1.75, md: 3 }, listStyle: 'none' }}>
-            {navItems.map((item) => {
-              const itemChapterId = item.href.replace('#', '');
-              const isActive = itemChapterId === visibleChapterId;
-
-              return (
-              <Box component="li" key={item.href}>
-                <Link
-                  href={item.href}
-                  color="inherit"
-                  underline="none"
-                  aria-current={isActive ? 'page' : undefined}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    navigateToChapter(itemChapterId);
-                  }}
-                  sx={{
-                    ...metaSx,
-                    position: 'relative',
-                    display: 'inline-block',
-                    pb: 0.45,
-                    color: isActive ? '#fff' : 'rgba(242,240,232,0.56)',
-                    transition: 'color 180ms ease',
-                    '&:hover': { color: '#fff' },
-                    '&::after': {
-                      content: '""',
-                      position: 'absolute',
-                      left: 0,
-                      right: 0,
-                      bottom: 0,
-                      height: '1px',
-                      bgcolor: '#fff',
-                      opacity: isActive ? 1 : 0,
-                      transform: isActive ? 'scaleX(1)' : 'scaleX(0.2)',
-                      transformOrigin: 'left center',
-                      transition: 'opacity 180ms ease, transform 180ms ease',
-                    },
-                  }}
-                  data-ko={item.ko}
-                >
-                  {item.label}
-                </Link>
-              </Box>
-              );
-            })}
-          </Box>
-        </Box>
-
-        <Typography
-          sx={{ ...metaSx, display: { xs: 'none', md: 'block' }, justifySelf: 'end', color: 'rgba(242,240,232,0.55)' }}
-          {...koTitle('Independent Publishing Institution')}
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: { xs: 2, md: 3 },
+          }}
         >
-          Est. 2024 · Collection 01 · Archive Status : Active
-        </Typography>
+          <Link
+            href="#archive"
+            color="inherit"
+            underline="none"
+            onClick={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              navigateToChapter('archive');
+            }}
+            sx={{
+              ...metaSx,
+              color: 'rgba(242,240,232,0.62)',
+              letterSpacing: '0.12em',
+              transition: 'color 180ms ease',
+              '&:hover': { color: '#f2f0e8' },
+              '&:focus-visible': { outline: '1px solid rgba(242,240,232,0.5)', outlineOffset: '4px' },
+            }}
+            data-ko="색인"
+          >
+            INDEX
+          </Link>
+          <Link
+            component={RouterLink}
+            to="/"
+            color="inherit"
+            underline="none"
+            aria-label="메인 아카이브로 나가기"
+            onClick={(event) => event.stopPropagation()}
+            sx={{
+              ...metaSx,
+              display: 'grid',
+              placeItems: 'center',
+              width: 28,
+              height: 28,
+              color: 'rgba(242,240,232,0.62)',
+              border: '1px solid rgba(242,240,232,0.24)',
+              lineHeight: 1,
+              transition: 'color 180ms ease, border-color 180ms ease, background-color 180ms ease',
+              '&:hover': {
+                color: '#f2f0e8',
+                borderColor: 'rgba(242,240,232,0.52)',
+                bgcolor: 'rgba(242,240,232,0.08)',
+              },
+              '&:focus-visible': { outline: '1px solid rgba(242,240,232,0.5)', outlineOffset: '4px' },
+            }}
+            data-ko="나가기"
+          >
+            X
+          </Link>
+        </Box>
       </Box>
 
       <Box
@@ -905,7 +982,7 @@ function AfterimagePressPage() {
               bgcolor: '#050505',
               '& [data-turnjs-book="true"]': {
                 overflow: 'hidden !important',
-                pointerEvents: 'none',
+                pointerEvents: 'auto',
                 WebkitClipPath: 'inset(0 round 5px)',
                 clipPath: 'inset(0 round 5px)',
               },
@@ -965,12 +1042,12 @@ function AfterimagePressPage() {
               display: 'grid',
               zIndex: 2,
               overflow: 'hidden',
-              pointerEvents: 'none',
+              pointerEvents: 'auto',
             }}
           >
         <Box id="top" data-book-spread="true" data-active={activeChapterIndex === 0 ? 'true' : undefined} component="section" aria-labelledby="hero-title" sx={getSpreadLayerSx(0)}>
           <Box data-flip-page="true" data-turn-page="1" sx={pageSx}>
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: { xs: 10, md: 14 } }}>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: { xs: 6, md: 'var(--afterimage-top-header-gap, 72px)' } }}>
               <Typography sx={{ ...metaSx, color: '#6b6a64' }} {...koTitle('Black-and-white publishing house')}>
                 Black-and-white publishing house
               </Typography>
@@ -987,7 +1064,7 @@ function AfterimagePressPage() {
               sx={{
               maxWidth: '10.6ch',
               fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(2.6rem, 5vw, 5.6rem)',
+                fontSize: { xs: 'clamp(2.4rem, 12vw, 4.2rem)', md: 'var(--afterimage-top-title-size, 5.2rem)' },
               fontWeight: 400,
                 lineHeight: 0.9,
               letterSpacing: '-0.045em',
@@ -1000,7 +1077,7 @@ function AfterimagePressPage() {
             <Box
               data-hero-support="true"
               sx={{
-                mt: { xs: 7, md: 8 },
+                mt: { xs: 4, md: 'var(--afterimage-top-support-gap, 40px)' },
                 display: 'grid',
                 gridTemplateColumns: { xs: '1fr', sm: '1fr 1.7fr' },
                 gap: 3,
@@ -1049,7 +1126,7 @@ function AfterimagePressPage() {
                 ['Source', 'Unknown Collection'],
                 ['Condition', 'Catalog Open'],
               ]}
-              sx={{ mt: 3 }}
+              sx={{ mt: 2 }}
             />
             <PageNumber sx={{ left: 40 }}>004</PageNumber>
           </Box>
@@ -1060,7 +1137,13 @@ function AfterimagePressPage() {
               <Typography sx={{ ...metaSx, color: '#6b6a64' }}>SEOUL / 37.5665 N</Typography>
             </Box>
             <Box component="figure" className="afterimage-image-reveal">
-              <Box sx={{ height: { xs: 280, sm: 'auto' }, aspectRatio: { sm: '1 / 1.15' }, maxHeight: { xs: 280, sm: 520 }, overflow: 'hidden' }}>
+              <Box
+                sx={{
+                  height: { xs: 280, sm: 'var(--afterimage-plate-height, 460px)' },
+                  maxHeight: { xs: 280, sm: 'var(--afterimage-plate-height, 460px)' },
+                  overflow: 'hidden',
+                }}
+              >
                 <ArchiveImage src={heroImage} alt="A solitary road disappearing into a fog-covered mountain pass" sx={{ objectPosition: '48% center' }} />
               </Box>
               <Box component="figcaption" sx={{ display: 'flex', justifyContent: 'space-between', gap: 2, pt: 1.25 }}>
@@ -1087,15 +1170,14 @@ function AfterimagePressPage() {
         <Box id="issue" data-book-spread="true" data-active={activeChapterIndex === 1 ? 'true' : undefined} component="section" aria-labelledby="issue-title" sx={getSpreadLayerSx(1)}>
           <Box data-flip-page="true" data-turn-page="3" sx={{ ...pageSx }}>
             <SectionLabel number="01">Issue Spread</SectionLabel>
-            <Box sx={{ display: 'grid', gridTemplateColumns: '4.5rem 1fr', gap: 3, mt: 8 }}>
-              <Typography sx={{ ...metaSx }}>Issue 001</Typography>
+            <Box sx={{ display: 'grid', gridTemplateColumns: '1fr', gap: 3, mt: 'var(--afterimage-section-gap, 32px)' }}>
               <Box>
                 <Typography
                   id="issue-title"
                   component="h2"
                   className="afterimage-reveal"
                   {...koTitle('Last Summer')}
-                  sx={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(3.2rem, 6vw, 6.2rem)', fontWeight: 400, lineHeight: 0.84, letterSpacing: '-0.04em' }}
+                  sx={{ fontFamily: 'var(--font-display)', fontSize: 'var(--afterimage-issue-title-size, 5.4rem)', fontWeight: 400, lineHeight: 0.84, letterSpacing: '-0.04em' }}
                 >
                   Last Summer
                 </Typography>
@@ -1105,14 +1187,14 @@ function AfterimagePressPage() {
                 <MetadataGrid
                   columns={2}
                   items={[
-                    ['Issue', '001'],
+                    ['Edition', '001'],
                     ['Volume', 'Collection 01'],
                     ['Archive ID', 'AIP-C01-ISSUE'],
                     ['Preservation', 'Reading Copy'],
                     ['Classification', 'Seasonal Record'],
                     ['Status', 'Digitized'],
                   ]}
-                  sx={{ mt: 4, maxWidth: 430 }}
+                  sx={{ mt: 'var(--afterimage-section-gap, 32px)', maxWidth: 430 }}
                 />
               </Box>
             </Box>
@@ -1126,17 +1208,16 @@ function AfterimagePressPage() {
           </Box>
 
           <Box data-flip-page="true" data-turn-page="4" sx={{ ...pageSx }}>
-            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 2fr' }, gap: 4, minHeight: 560, alignItems: 'end' }}>
-              <Typography sx={{ ...metaSx, alignSelf: 'start', color: '#6b6a64' }} {...koTitle('Publication note')}>
-                Publication note
-              </Typography>
+            <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minHeight: '100%' }}>
               <Box>
-                <Typography sx={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.8rem, 3.4vw, 3.8rem)', lineHeight: 0.96, letterSpacing: '-0.03em' }} {...koTitle('A seasonal issue assembled from memory, place, and an unfinished conversation about when it ended.')}>
+                <Typography sx={{ fontFamily: 'var(--font-display)', fontSize: 'var(--afterimage-issue-note-size, 3.4rem)', lineHeight: 0.96, letterSpacing: '-0.03em' }} {...koTitle('A seasonal issue assembled from memory, place, and an unfinished conversation about when it ended.')}>
                   A seasonal issue assembled from memory, place, and an unfinished conversation about when it ended.
                 </Typography>
-                <Typography sx={{ mt: 4, maxWidth: '34ch', fontSize: '0.86rem', lineHeight: 1.75, color: '#3a3934' }}>
+                <Typography sx={{ mt: 'var(--afterimage-section-gap, 32px)', maxWidth: '34ch', fontSize: '0.82rem', lineHeight: 1.7, color: '#3a3934' }}>
                   The issue is set as a slow spread: one plate, one index, one unresolved witness, and a line that refuses to become a conventional book. Reading Room copy A remains incomplete.
                 </Typography>
+              </Box>
+              <Box>
                 <MetadataGrid
                   columns={2}
                   items={[
@@ -1145,7 +1226,7 @@ function AfterimagePressPage() {
                     ['Record Missing', 'Pages 014-019'],
                     ['Restricted Archive', 'Witness file closed'],
                   ]}
-                  sx={{ mt: 4 }}
+                  sx={{ mt: 'var(--afterimage-section-gap, 28px)' }}
                 />
               </Box>
             </Box>
@@ -1161,7 +1242,7 @@ function AfterimagePressPage() {
               component="h2"
               className="afterimage-reveal"
               {...koTitle('A register of titles the press cannot bind.')}
-              sx={{ maxWidth: '11ch', fontFamily: 'var(--font-display)', fontSize: 'clamp(2.6rem, 5.2vw, 5.8rem)', lineHeight: 0.9, letterSpacing: '-0.04em' }}
+              sx={{ maxWidth: '11ch', fontFamily: 'var(--font-display)', fontSize: 'var(--afterimage-index-title-size, 5rem)', lineHeight: 0.9, letterSpacing: '-0.04em' }}
             >
               A register of titles the press cannot bind.
             </Typography>
@@ -1176,9 +1257,9 @@ function AfterimagePressPage() {
                 ['Archive Status', 'Active'],
                 ['Condition', 'Some records cannot be recovered'],
               ]}
-              sx={{ mt: 5, maxWidth: 460 }}
+              sx={{ mt: 'var(--afterimage-section-gap, 34px)', maxWidth: 460 }}
             />
-            <Typography sx={{ position: 'absolute', right: 42, bottom: 94, maxWidth: 220, fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: '2rem', lineHeight: 1 }} {...koTitle('Six subjects, filed without conclusion.')}>
+            <Typography sx={{ position: 'absolute', right: 42, bottom: 78, maxWidth: 220, fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 'clamp(1.45rem, 2vw, 1.8rem)', lineHeight: 1 }} {...koTitle('Six subjects, filed without conclusion.')}>
               Six subjects, filed without conclusion.
             </Typography>
             <PageNumber sx={{ left: 40 }}>022</PageNumber>
@@ -1194,15 +1275,15 @@ function AfterimagePressPage() {
                   sx={{
                     display: 'grid',
                     gridTemplateColumns: { xs: '3.5rem 1fr', sm: '4rem 1.1fr 2.1fr 4.5rem' },
-                    gap: { xs: 1.5, sm: 2.5 },
-                    py: 2,
+                    gap: { xs: 1, sm: 1.6 },
+                    py: { xs: 1, md: 1.2 },
                     borderBottom: '1px solid rgba(5,5,5,0.2)',
                     '&:hover, &:focus-visible': { bgcolor: 'rgba(5,5,5,0.035)', outline: 'none' },
                   }}
                 >
                   <Typography sx={metaSx}>{String(index + 1).padStart(2, '0')}.</Typography>
                   <Typography sx={{ ...metaSx, color: '#5d5b55' }} data-ko={record.type}>{record.type}</Typography>
-                  <Typography component="h3" sx={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', lineHeight: 1.1 }} data-ko={record.koTitle}>
+                  <Typography component="h3" sx={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1rem, 1.45vw, 1.22rem)', lineHeight: 1.05 }} data-ko={record.koTitle}>
                     {record.title}
                   </Typography>
                   <Typography sx={{ ...metaSx, justifySelf: { sm: 'end' } }}>{record.year}</Typography>
@@ -1214,8 +1295,8 @@ function AfterimagePressPage() {
                       ['Status', record.status],
                     ].map(([label, value]) => (
                       <Box key={`${record.id}-${label}`}>
-                        <Typography sx={{ ...metaSx, color: '#7a7871', fontSize: '0.52rem' }}>{label}</Typography>
-                        <Typography sx={{ mt: 0.4, fontFamily: 'var(--font-mono, monospace)', fontSize: '0.6rem', lineHeight: 1.35 }}>
+                        <Typography sx={{ ...metaSx, color: '#7a7871', fontSize: '0.48rem' }}>{label}</Typography>
+                        <Typography sx={{ mt: 0.3, fontFamily: 'var(--font-mono, monospace)', fontSize: '0.55rem', lineHeight: 1.25 }}>
                           {value}
                         </Typography>
                       </Box>
@@ -1236,11 +1317,11 @@ function AfterimagePressPage() {
               component="h2"
               className="afterimage-reveal"
               {...koTitle('Proof plates before binding.')}
-              sx={{ maxWidth: '9ch', fontFamily: 'var(--font-display)', fontSize: 'clamp(2.7rem, 5.8vw, 6.2rem)', lineHeight: 0.86, letterSpacing: '-0.045em' }}
+              sx={{ maxWidth: '9ch', fontFamily: 'var(--font-display)', fontSize: 'var(--afterimage-proof-title-size, 5.2rem)', lineHeight: 0.86, letterSpacing: '-0.045em' }}
             >
               Proof plates before binding.
             </Typography>
-            <Box sx={{ mt: 8, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1.5 }}>
+            <Box sx={{ mt: 'var(--afterimage-section-gap, 34px)', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1.25 }}>
               {proofs.map((fragment) => (
                 <Box key={fragment.id} component="figure">
                   <Box sx={{ aspectRatio: '1 / 1.2', overflow: 'hidden', border: '1px solid rgba(5,5,5,0.16)' }}>
@@ -1277,7 +1358,7 @@ function AfterimagePressPage() {
             <Typography sx={{ maxWidth: '31ch', color: '#3f3d38', fontSize: '0.86rem', lineHeight: 1.75 }} {...koTitle('Unbound images, captions, and stray sentences from the press room, kept before they can pretend to be complete.')}>
               Unbound images, captions, and stray sentences from the press room, kept before they can pretend to be complete.
             </Typography>
-            <Box sx={{ position: 'relative', minHeight: { xs: 540, md: 500 }, mt: 8 }}>
+            <Box sx={{ position: 'relative', minHeight: 'var(--afterimage-collage-height, 410px)', mt: 'var(--afterimage-section-gap, 34px)' }}>
               {proofs.map((fragment, index) => (
                 <Box
                   key={fragment.id}
@@ -1369,41 +1450,41 @@ function AfterimagePressPage() {
                   sx={{
                     display: 'grid',
                     gridTemplateColumns: { xs: '1fr', sm: '4rem 1.4fr 1.2fr' },
-                    gap: 2,
-                    py: 2.75,
+                    gap: 1.35,
+                    py: { xs: 1.2, md: 1.45 },
                     borderBottom: '1px solid rgba(5,5,5,0.18)',
                   }}
                 >
                   <Typography sx={{ ...metaSx, color: '#5e5c56' }}>{entry.number}</Typography>
                   <Box>
-                    <Typography component="h3" sx={{ fontFamily: 'var(--font-display)', fontSize: '1.7rem', lineHeight: 1.05 }} data-ko={entry.koMethod}>
+                    <Typography component="h3" sx={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.05rem, 1.7vw, 1.38rem)', lineHeight: 1.02 }} data-ko={entry.koMethod}>
                       {entry.method}
                     </Typography>
-                    <Typography sx={{ ...metaSx, mt: 1.25, color: '#6b6a64' }} data-ko={entry.koSource}>{entry.source}</Typography>
+                    <Typography sx={{ ...metaSx, mt: 0.75, color: '#6b6a64' }} data-ko={entry.koSource}>{entry.source}</Typography>
                   </Box>
                   <Box>
-                    <Typography sx={{ fontSize: '0.75rem', lineHeight: 1.65 }} data-ko={entry.koQuestion}>
+                    <Typography sx={{ fontSize: '0.68rem', lineHeight: 1.5 }} data-ko={entry.koQuestion}>
                       {entry.question}
                     </Typography>
-                    <Typography sx={{ ...metaSx, mt: 2 }} data-ko={entry.koDecision}>{entry.decision}</Typography>
+                    <Typography sx={{ ...metaSx, mt: 1.1 }} data-ko={entry.koDecision}>{entry.decision}</Typography>
                   </Box>
                 </Box>
               ))}
             </Box>
-            <Box sx={{ mt: 5, borderTop: '1px solid rgba(5,5,5,0.34)' }}>
+            <Box sx={{ mt: 'var(--afterimage-section-gap, 28px)', borderTop: '1px solid rgba(5,5,5,0.34)' }}>
               {collectionSequence.map((collection) => (
                 <Box
                   key={collection.archiveId}
                   sx={{
                     display: 'grid',
                     gridTemplateColumns: { xs: '1fr', sm: '8.5rem 1fr 8rem 6rem' },
-                    gap: 1.5,
-                    py: 1.35,
+                    gap: 1,
+                    py: 0.8,
                     borderBottom: '1px solid rgba(5,5,5,0.16)',
                   }}
                 >
                   <Typography sx={{ ...metaSx, color: '#66645e' }}>{collection.number}</Typography>
-                  <Typography sx={{ fontFamily: 'var(--font-display)', fontSize: '1.12rem', lineHeight: 1.05 }}>
+                  <Typography sx={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem', lineHeight: 1.04 }}>
                     {collection.title}
                   </Typography>
                   <Typography sx={{ ...metaSx, color: '#66645e' }}>{collection.status}</Typography>
@@ -1536,16 +1617,48 @@ function AfterimagePressPage() {
               height: 'var(--afterimage-book-height, 100%)',
               transform: 'translateX(-50%)',
               pointerEvents: 'none',
+              '& [data-turn-edge]': {
+                position: 'absolute',
+                top: 0,
+                bottom: 0,
+                width: 'max(var(--afterimage-corner-size, 112px), 18%)',
+                zIndex: 1,
+                pointerEvents: 'auto',
+                cursor: 'pointer',
+                touchAction: 'manipulation',
+              },
               '& [data-turn-corner]': {
                 position: 'absolute',
                 width: 'var(--afterimage-corner-size, 112px)',
                 height: 'var(--afterimage-corner-size, 112px)',
+                zIndex: 2,
                 pointerEvents: 'auto',
                 cursor: 'pointer',
                 touchAction: 'manipulation',
               },
             }}
           >
+            {[
+              ['previous', { left: 0 }],
+              ['next', { right: 0 }],
+            ].map(([direction, positionSx]) => (
+              <Box
+                key={direction}
+                data-turn-edge={direction}
+                onPointerEnter={() => showPageCorner(direction === 'next' ? 'br' : 'bl')}
+                onPointerLeave={hidePageCorner}
+                onPointerDown={(event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                }}
+                onClick={(event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  turnPageFromCorner(direction);
+                }}
+                sx={positionSx}
+              />
+            ))}
             {[
               ['tl', 'previous', { top: 0, left: 0 }],
               ['bl', 'previous', { bottom: 0, left: 0 }],
