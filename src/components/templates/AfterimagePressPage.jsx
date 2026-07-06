@@ -281,23 +281,6 @@ function SectionLabel({ number, children }) {
   );
 }
 
-function PageNumber({ children, sx }) {
-  return (
-    <Typography
-      sx={{
-        ...metaSx,
-        position: { xs: 'static', md: 'absolute' },
-        bottom: { md: 22 },
-        mt: { xs: 4, md: 0 },
-        color: '#050505',
-        ...sx,
-      }}
-    >
-      {children}
-    </Typography>
-  );
-}
-
 function MetadataGrid({ items, columns = 2, sx }) {
   return (
     <Box
@@ -1128,7 +1111,6 @@ function AfterimagePressPage() {
               ]}
               sx={{ mt: 2 }}
             />
-            <PageNumber sx={{ left: 40 }}>004</PageNumber>
           </Box>
 
           <Box data-flip-page="true" data-turn-page="2" sx={{ ...pageSx }}>
@@ -1163,7 +1145,6 @@ function AfterimagePressPage() {
                 sx={{ mt: 2, display: { xs: 'none', sm: 'grid' } }}
               />
             </Box>
-            <PageNumber sx={{ right: 40 }}>005</PageNumber>
           </Box>
         </Box>
 
@@ -1204,7 +1185,6 @@ function AfterimagePressPage() {
               </Box>
               <Typography sx={{ ...metaSx, mt: 1 }} {...koTitle('Cover Image 01')}>Cover Image 01</Typography>
             </Box>
-            <PageNumber sx={{ left: 40 }}>010</PageNumber>
           </Box>
 
           <Box data-flip-page="true" data-turn-page="4" sx={{ ...pageSx }}>
@@ -1230,7 +1210,6 @@ function AfterimagePressPage() {
                 />
               </Box>
             </Box>
-            <PageNumber sx={{ right: 40 }}>011</PageNumber>
           </Box>
         </Box>
 
@@ -1262,7 +1241,6 @@ function AfterimagePressPage() {
             <Typography sx={{ position: 'absolute', right: 42, bottom: 78, maxWidth: 220, fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 'clamp(1.45rem, 2vw, 1.8rem)', lineHeight: 1 }} {...koTitle('Six subjects, filed without conclusion.')}>
               Six subjects, filed without conclusion.
             </Typography>
-            <PageNumber sx={{ left: 40 }}>022</PageNumber>
           </Box>
 
           <Box data-flip-page="true" data-turn-page="6" sx={{ ...pageSx }}>
@@ -1305,7 +1283,6 @@ function AfterimagePressPage() {
                 </Box>
               ))}
             </Box>
-            <PageNumber sx={{ right: 40 }}>023</PageNumber>
           </Box>
         </Box>
 
@@ -1351,7 +1328,6 @@ function AfterimagePressPage() {
               ]}
               sx={{ mt: 4 }}
             />
-            <PageNumber sx={{ left: 40 }}>120</PageNumber>
           </Box>
 
           <Box data-flip-page="true" data-turn-page="8" sx={{ ...pageSx }}>
@@ -1406,7 +1382,6 @@ function AfterimagePressPage() {
                 Oral Record CV-011
               </Typography>
             </Box>
-            <PageNumber sx={{ right: 40 }}>121</PageNumber>
           </Box>
         </Box>
 
@@ -1438,7 +1413,6 @@ function AfterimagePressPage() {
                 </Typography>
               ))}
             </Box>
-            <PageNumber sx={{ left: 40 }}>184</PageNumber>
           </Box>
 
           <Box data-flip-page="true" data-turn-page="10" sx={{ ...pageSx }}>
@@ -1492,7 +1466,6 @@ function AfterimagePressPage() {
                 </Box>
               ))}
             </Box>
-            <PageNumber sx={{ right: 40 }}>185</PageNumber>
           </Box>
         </Box>
 
@@ -1520,7 +1493,6 @@ function AfterimagePressPage() {
               ]}
               sx={{ mt: 6, maxWidth: 560 }}
             />
-            <PageNumber sx={{ left: 40 }}>206</PageNumber>
           </Box>
 
           <Box data-flip-page="true" data-turn-page="12" sx={{ ...pageSx, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
@@ -1546,7 +1518,6 @@ function AfterimagePressPage() {
               <Typography sx={metaSx} {...koTitle('Closing Record / AIP-001')}>Closing Record / AIP-001</Typography>
               <Typography sx={{ ...metaSx, textAlign: 'right' }} {...koTitle('The trace is not the thing. It is what survived.')}>The trace is not the thing. It is what survived.</Typography>
             </Box>
-            <PageNumber sx={{ right: 40 }}>207</PageNumber>
             </Box>
           </Box>
           </Box>
