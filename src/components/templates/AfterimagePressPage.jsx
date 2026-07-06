@@ -478,9 +478,10 @@ function AfterimagePressPage() {
           contentShell.style.transform = 'none';
           contentShell.style.transformOrigin = 'top left';
           contentShell.style.overflowX = 'hidden';
-          contentShell.style.overflowY = isSinglePage ? 'auto' : 'hidden';
+          contentShell.style.overflowY = 'auto';
           contentShell.style.webkitOverflowScrolling = 'touch';
-          contentShell.style.overscrollBehavior = isSinglePage ? 'contain' : 'auto';
+          contentShell.style.overscrollBehavior = 'contain';
+          contentShell.style.scrollbarGutter = 'stable';
         });
 
         if ($(bookElement).data('turn')) {
@@ -931,10 +932,21 @@ function AfterimagePressPage() {
               },
               '& .afterimage-page-content': {
                 minHeight: 0,
+                overflowY: 'auto',
+                overflowX: 'hidden',
+                scrollbarWidth: 'thin',
+                scrollbarColor: 'rgba(5,5,5,0.28) transparent',
               },
               '& .afterimage-page-content::-webkit-scrollbar': {
-                width: 0,
-                height: 0,
+                width: 6,
+                height: 6,
+              },
+              '& .afterimage-page-content::-webkit-scrollbar-thumb': {
+                backgroundColor: 'rgba(5,5,5,0.22)',
+                borderRadius: 999,
+              },
+              '& .afterimage-page-content::-webkit-scrollbar-track': {
+                backgroundColor: 'transparent',
               },
               '& .afterimage-page-content > *:last-child': {
                 mb: 0,
