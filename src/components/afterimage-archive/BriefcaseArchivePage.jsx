@@ -98,6 +98,91 @@ function BriefcaseArchivePage() {
     setReaderDocumentId(null);
   };
 
+  const documentSelectors = (
+    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr 1fr', sm: 'repeat(4, 1fr)', lg: '1fr' }, gap: 1 }}>
+      {documentHotspots.map((document) => (
+        <DocumentSelector
+          key={document.id}
+          document={document}
+          isActive={document.id === activeDocument.id}
+          onPreview={setActiveDocumentId}
+          onPull={openReader}
+        />
+      ))}
+    </Box>
+  );
+
+  const infoPanel = (
+    <>
+      <Typography sx={{ ...metaTextSx, color: colors.muted }}>CASE OPENED · HOVER DOCUMENTS</Typography>
+      <Typography component="h1" sx={{ fontFamily: fonts.display, fontSize: 'clamp(2.2rem, 4.2vw, 4rem)', fontWeight: 400, lineHeight: 0.94, letterSpacing: '-0.035em' }}>
+        Documents wake as the cursor passes.
+      </Typography>
+      <Box sx={{ mt: 1, p: 2, border: `1px solid ${colors.line}`, bgcolor: 'rgba(232,223,207,0.045)' }}>
+        <Typography sx={{ ...metaTextSx, color: colors.paper }}>{activeDocument.label}</Typography>
+        <Typography sx={{ mt: 1, fontFamily: fonts.display, fontSize: '1.6rem', lineHeight: 1 }}>{activeDocument.title}</Typography>
+        <Typography sx={{ mt: 1.25, color: colors.muted, fontSize: '0.9rem', lineHeight: 1.7 }}>{activeDocument.detail}</Typography>
+      </Box>
+    </>
+  );
+
+  const stage = (
+    <Box
+      sx={{
+        position: 'relative',
+        overflow: 'visible',
+        aspectRatio: '2688 / 1520',
+        minHeight: 0,
+        borderRadius: '2px',
+        border: `1px solid ${colors.line}`,
+        boxShadow: shadows.object,
+        bgcolor: colors.surface,
+      }}
+    >
+      <Box
+        sx={{
+          position: 'relative',
+          width: '100%',
+          height: '100%',
+          overflow: 'hidden',
+        }}
+      >
+        <AnimatePresence initial={false}>
+          <Box
+            key={activeDocument.id}
+            component={motion.img}
+            src={activeBriefcaseImage}
+            alt="An opened black leather briefcase filled with paper documents"
+            initial={{ opacity: 0.56, scale: 1.012, filter: 'grayscale(100%) contrast(1.14)' }}
+            animate={{ opacity: 1, scale: 1, filter: 'grayscale(100%) contrast(1.08)' }}
+            exit={{ opacity: 0.26, scale: 0.994, filter: 'grayscale(100%) contrast(1.02)' }}
+            transition={{ duration: previewTransitionSeconds, ease: [0.16, 1, 0.3, 1] }}
+            sx={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              display: 'block',
+              objectFit: 'cover',
+            }}
+          />
+        </AnimatePresence>
+      </Box>
+      <Box
+        sx={{
+          position: 'absolute',
+          inset: 0,
+          backgroundImage: 'radial-gradient(circle at 49% 48%, transparent 0 30%, rgba(5,5,5,0.2) 75%)',
+          pointerEvents: 'none',
+        }}
+      />
+      <BriefcaseDocumentStage
+        readerDocument={readerDocument}
+        onCloseReader={closeReader}
+      />
+    </Box>
+  );
+
   return (
     <BriefcasePageShell>
       <Box
@@ -115,83 +200,25 @@ function BriefcaseArchivePage() {
           pb: { xs: 3, md: 5 },
         }}
       >
-        <Box
-          sx={{
-            position: 'relative',
-            overflow: 'visible',
-            aspectRatio: '2688 / 1520',
-            minHeight: 0,
-            borderRadius: '2px',
-            border: `1px solid ${colors.line}`,
-            boxShadow: shadows.object,
-            bgcolor: colors.surface,
-          }}
-        >
-          <Box
-            sx={{
-              position: 'relative',
-              width: '100%',
-              height: '100%',
-              overflow: 'hidden',
-            }}
-          >
-            <AnimatePresence initial={false}>
-              <Box
-                key={activeDocument.id}
-                component={motion.img}
-                src={activeBriefcaseImage}
-                alt="An opened black leather briefcase filled with paper documents"
-                initial={{ opacity: 0.56, scale: 1.012, filter: 'grayscale(100%) contrast(1.14)' }}
-                animate={{ opacity: 1, scale: 1, filter: 'grayscale(100%) contrast(1.08)' }}
-                exit={{ opacity: 0.26, scale: 0.994, filter: 'grayscale(100%) contrast(1.02)' }}
-                transition={{ duration: previewTransitionSeconds, ease: [0.16, 1, 0.3, 1] }}
-                sx={{
-                  position: 'absolute',
-                  inset: 0,
-                  width: '100%',
-                  height: '100%',
-                  display: 'block',
-                  objectFit: 'cover',
-                }}
-              />
-            </AnimatePresence>
-          </Box>
-          <Box
-            sx={{
-              position: 'absolute',
-              inset: 0,
-              backgroundImage: 'radial-gradient(circle at 49% 48%, transparent 0 30%, rgba(5,5,5,0.2) 75%)',
-              pointerEvents: 'none',
-            }}
-          />
-          <BriefcaseDocumentStage
-            readerDocument={readerDocument}
-            onCloseReader={closeReader}
-          />
-        </Box>
-
-        <Box sx={{ display: 'grid', alignContent: 'center', gap: 2, minHeight: { lg: 420 }, borderTop: { xs: `1px solid ${colors.line}`, lg: 'none' }, pt: { xs: 2.5, lg: 0 } }}>
-          <Typography sx={{ ...metaTextSx, color: colors.muted }}>CASE OPENED · HOVER DOCUMENTS</Typography>
-          <Typography component="h1" sx={{ fontFamily: fonts.display, fontSize: 'clamp(2.2rem, 4.2vw, 4rem)', fontWeight: 400, lineHeight: 0.94, letterSpacing: '-0.035em' }}>
-            Documents wake as the cursor passes.
-          </Typography>
-          <Box sx={{ mt: 1, p: 2, border: `1px solid ${colors.line}`, bgcolor: 'rgba(232,223,207,0.045)' }}>
-            <Typography sx={{ ...metaTextSx, color: colors.paper }}>{activeDocument.label}</Typography>
-            <Typography sx={{ mt: 1, fontFamily: fonts.display, fontSize: '1.6rem', lineHeight: 1 }}>{activeDocument.title}</Typography>
-            <Typography sx={{ mt: 1.25, color: colors.muted, fontSize: '0.9rem', lineHeight: 1.7 }}>{activeDocument.detail}</Typography>
-          </Box>
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr 1fr', sm: 'repeat(4, 1fr)', lg: '1fr' }, gap: 1 }}>
-            {documentHotspots.map((document) => (
-              <DocumentSelector
-                key={document.id}
-                document={document}
-                isActive={document.id === activeDocument.id}
-                onPreview={setActiveDocumentId}
-                onPull={openReader}
-              />
-            ))}
-          </Box>
-        </Box>
+        {isMobile ? (
+          <>
+            <Box sx={{ display: 'grid', gap: 2 }}>
+              {infoPanel}
+            </Box>
+            {stage}
+            <Box sx={{ borderTop: `1px solid ${colors.line}`, pt: 2.5 }}>
+              {documentSelectors}
+            </Box>
+          </>
+        ) : (
+          <>
+            {stage}
+            <Box sx={{ display: 'grid', alignContent: 'center', gap: 2, minHeight: { lg: 420 } }}>
+              {infoPanel}
+              {documentSelectors}
+            </Box>
+          </>
+        )}
       </Box>
     </BriefcasePageShell>
   );

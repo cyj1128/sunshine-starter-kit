@@ -2,7 +2,7 @@ import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
 
-import { colors, durations, easing, fonts, metaTextSx, radii } from './archiveTokens';
+import { colors, durations, easing, fonts, metaTextSx } from './archiveTokens';
 
 /**
  * RecordListFallback 컴포넌트
@@ -50,7 +50,7 @@ function RecordListFallback({ records, onSelectRecord, isInteractive }) {
               textAlign: 'left',
               bgcolor: colors.surface,
               border: `1px solid ${colors.line}`,
-              borderRadius: radii.record,
+              borderRadius: '2px',
               transition: `transform ${durations.hover}ms ${easing.soft}`,
               '&:hover': { transform: 'translateY(-2px)' },
               '&:focus-visible': { outline: `1px solid ${colors.paper}`, outlineOffset: '2px' },

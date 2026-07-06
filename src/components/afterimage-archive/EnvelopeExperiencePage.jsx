@@ -112,11 +112,75 @@ function EnvelopeTab({ record, isActive, onPreview }) {
 
 function EnvelopeArchivePage() {
   const [activeRecordId, setActiveRecordId] = useState(null);
+  const isMobile = useMediaQuery('(max-width: 899px)');
   const activeRecord = useMemo(
     () => envelopeRecords.find((record) => record.id === activeRecordId) ?? null,
     [activeRecordId],
   );
   const activeImage = activeRecord?.image ?? envelopeDefaultImage;
+
+  const traceTabs = (
+    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, 1fr)', lg: '1fr' }, gap: 1 }}>
+      {envelopeRecords.map((record) => (
+        <EnvelopeTab
+          key={record.id}
+          record={record}
+          isActive={record.id === activeRecord?.id}
+          onPreview={setActiveRecordId}
+        />
+      ))}
+    </Box>
+  );
+
+  const infoPanel = (
+    <>
+      <Typography sx={{ ...metaTextSx, color: colors.muted }}>ENVELOPE OPENED · HOVER TRACES</Typography>
+      <Typography component="h1" sx={{ fontFamily: fonts.display, fontSize: 'clamp(2.2rem, 4.2vw, 4rem)', fontWeight: 400, lineHeight: 0.94, letterSpacing: '-0.035em' }}>
+        The letter changes with each trace.
+      </Typography>
+      <Box sx={{ mt: 1, p: 2, border: `1px solid ${colors.line}`, bgcolor: 'rgba(232,223,207,0.045)' }}>
+        <Typography sx={{ ...metaTextSx, color: colors.paper }}>{activeRecord?.label ?? 'Default view'}</Typography>
+        <Typography sx={{ mt: 1, fontFamily: fonts.display, fontSize: '1.6rem', lineHeight: 1 }}>{activeRecord?.title ?? 'Departure envelope'}</Typography>
+        <Typography sx={{ mt: 1.25, color: colors.muted, fontSize: '0.9rem', lineHeight: 1.7 }}>
+          {activeRecord?.detail ?? 'The opened envelope rests under the archive lamp before the traces are inspected.'}
+        </Typography>
+      </Box>
+    </>
+  );
+
+  const stage = (
+    <Box
+      sx={{
+        position: 'relative',
+        overflow: 'hidden',
+        aspectRatio: '1376 / 768',
+        minHeight: 0,
+        borderRadius: '2px',
+        border: `1px solid ${colors.line}`,
+        boxShadow: shadows.object,
+        bgcolor: colors.surface,
+      }}
+    >
+      <Box
+        key={activeImage}
+        component={motion.img}
+        src={activeImage}
+        alt={activeRecord ? `${activeRecord.title} envelope view` : 'Opened envelope under archive lighting'}
+        initial={{ opacity: 0.72, scale: 1.01 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={imageTransition}
+        sx={{ width: '100%', height: '100%', display: 'block', objectFit: 'cover', filter: 'grayscale(100%) contrast(1.08)' }}
+      />
+      <Box
+        sx={{
+          position: 'absolute',
+          inset: 0,
+          backgroundImage: 'radial-gradient(circle at 50% 44%, transparent 0 34%, rgba(5,5,5,0.22) 78%)',
+          pointerEvents: 'none',
+        }}
+      />
+    </Box>
+  );
 
   return (
     <BriefcasePageShell>
@@ -135,61 +199,25 @@ function EnvelopeArchivePage() {
           pb: { xs: 3, md: 5 },
         }}
       >
-        <Box
-          sx={{
-            position: 'relative',
-            overflow: 'hidden',
-            aspectRatio: '1376 / 768',
-            minHeight: 0,
-            borderRadius: '2px',
-            border: `1px solid ${colors.line}`,
-            boxShadow: shadows.object,
-            bgcolor: colors.surface,
-          }}
-        >
-          <Box
-            key={activeImage}
-            component={motion.img}
-            src={activeImage}
-            alt={activeRecord ? `${activeRecord.title} envelope view` : 'Opened envelope under archive lighting'}
-            initial={{ opacity: 0.72, scale: 1.01 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={imageTransition}
-            sx={{ width: '100%', height: '100%', display: 'block', objectFit: 'cover', filter: 'grayscale(100%) contrast(1.08)' }}
-          />
-          <Box
-            sx={{
-              position: 'absolute',
-              inset: 0,
-              backgroundImage: 'radial-gradient(circle at 50% 44%, transparent 0 34%, rgba(5,5,5,0.22) 78%)',
-              pointerEvents: 'none',
-            }}
-          />
-        </Box>
-
-        <Box sx={{ display: 'grid', alignContent: 'center', gap: 2, minHeight: { lg: 420 }, borderTop: { xs: `1px solid ${colors.line}`, lg: 'none' }, pt: { xs: 2.5, lg: 0 } }}>
-          <Typography sx={{ ...metaTextSx, color: colors.muted }}>ENVELOPE OPENED · HOVER TRACES</Typography>
-          <Typography component="h1" sx={{ fontFamily: fonts.display, fontSize: 'clamp(2.2rem, 4.2vw, 4rem)', fontWeight: 400, lineHeight: 0.94, letterSpacing: '-0.035em' }}>
-            The letter changes with each trace.
-          </Typography>
-          <Box sx={{ mt: 1, p: 2, border: `1px solid ${colors.line}`, bgcolor: 'rgba(232,223,207,0.045)' }}>
-            <Typography sx={{ ...metaTextSx, color: colors.paper }}>{activeRecord?.label ?? 'Default view'}</Typography>
-            <Typography sx={{ mt: 1, fontFamily: fonts.display, fontSize: '1.6rem', lineHeight: 1 }}>{activeRecord?.title ?? 'Departure envelope'}</Typography>
-            <Typography sx={{ mt: 1.25, color: colors.muted, fontSize: '0.9rem', lineHeight: 1.7 }}>
-              {activeRecord?.detail ?? 'The opened envelope rests under the archive lamp before the traces are inspected.'}
-            </Typography>
-          </Box>
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, 1fr)', lg: '1fr' }, gap: 1 }}>
-            {envelopeRecords.map((record) => (
-              <EnvelopeTab
-                key={record.id}
-                record={record}
-                isActive={record.id === activeRecord?.id}
-                onPreview={setActiveRecordId}
-              />
-            ))}
-          </Box>
-        </Box>
+        {isMobile ? (
+          <>
+            <Box sx={{ display: 'grid', gap: 2 }}>
+              {infoPanel}
+            </Box>
+            {stage}
+            <Box sx={{ borderTop: `1px solid ${colors.line}`, pt: 2.5 }}>
+              {traceTabs}
+            </Box>
+          </>
+        ) : (
+          <>
+            {stage}
+            <Box sx={{ display: 'grid', alignContent: 'center', gap: 2, minHeight: { lg: 420 } }}>
+              {infoPanel}
+              {traceTabs}
+            </Box>
+          </>
+        )}
       </Box>
     </BriefcasePageShell>
   );

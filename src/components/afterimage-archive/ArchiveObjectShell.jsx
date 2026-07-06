@@ -189,7 +189,7 @@ function ArchiveObjectShell({ collection, objectType, initialState = 'idle' }) {
 
       {/* 모바일: 세로 기록물 리스트 폴백 */}
       {isMobile && (
-        <Box sx={{ mt: 1.5 }}>
+        <Box sx={{ mt: 1 }}>
           <RecordListFallback
             records={records}
             onSelectRecord={archive.selectRecord}
