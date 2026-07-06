@@ -3,12 +3,12 @@ import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
 
 import filmCanisterImage from '../../../img/2/2-canister.png';
-import { filmFrameTrackSegments, filmStripOpenImage, filmStripTrack, getFilmFrameBackgroundSx } from './filmRecordFrames';
+import filmStripImage from '../../../img/2/2.png';
+import { filmRecordHotspots, getFilmFrameBackgroundSx } from './filmRecordFrames';
 import ObjectHitLayer from './ObjectHitLayer';
 import { colors, durations, easing, metaTextSx, shadows } from './archiveTokens';
 
 const toPercent = (value) => `${value}%`;
-const trackUnitTotal = filmFrameTrackSegments.reduce((sum, segment) => sum + segment.width + segment.gapAfter, 0);
 
 /**
  * FilmCanisterObject 컴포넌트 — Signal Lost
@@ -35,7 +35,6 @@ function FilmCanisterObject({
   phase,
   isOpenVisual,
   isInteractive,
-  isMobile,
   onOpen,
   onHoverStart,
   onHoverEnd,
@@ -86,7 +85,7 @@ function FilmCanisterObject({
         />
         <Box
           component="img"
-          src={filmStripOpenImage}
+          src={filmStripImage}
           alt="Opened Signal Lost film canister with four record frames on a film strip"
           sx={{
             position: 'absolute',
@@ -123,164 +122,79 @@ function FilmCanisterObject({
           aria-hidden={!isOpenVisual}
           sx={{
             position: 'absolute',
-            left: { xs: '27.8%', md: toPercent(filmStripTrack.left) },
-            top: toPercent(filmStripTrack.top),
-            width: { xs: '55%', sm: '61%', md: toPercent(filmStripTrack.width) },
-            height: toPercent(filmStripTrack.height),
+            inset: 0,
             opacity: isOpenVisual ? 1 : 0,
             transition: openTransition,
             pointerEvents: isInteractive ? 'auto' : 'none',
-            overflowX: 'auto',
-            overflowY: 'hidden',
-            WebkitOverflowScrolling: 'touch',
-            scrollbarWidth: 'none',
-            msOverflowStyle: 'none',
-            cursor: isInteractive && isMobile ? 'grab' : 'default',
-            '&::-webkit-scrollbar': { display: 'none' },
-            '&::after': {
-              content: isMobile ? '"SWIPE →"' : '""',
-              position: 'sticky',
-              right: 10,
-              bottom: 8,
-              float: 'right',
-              zIndex: 4,
-              px: 0.9,
-              py: 0.35,
-              bgcolor: 'rgba(8,7,6,0.72)',
-              border: `1px solid ${colors.line}`,
-              color: colors.paper,
-              fontFamily: metaTextSx.fontFamily,
-              fontSize: '0.55rem',
-              letterSpacing: metaTextSx.letterSpacing,
-              lineHeight: 1.2,
-              opacity: isMobile ? 0.8 : 0,
-              pointerEvents: 'none',
-            },
           }}
         >
-          <Box
-            sx={{
-              display: 'flex',
-              alignItems: 'stretch',
-              width: { xs: '136%', sm: '126%', md: '100%' },
-              height: '100%',
-              gap: 0,
-            }}
-          >
-            {collection.records.map((record, index) => {
-              const segment = filmFrameTrackSegments[index] ?? filmFrameTrackSegments[0];
-              const flexBasis = `${((segment.width + segment.gapAfter) / trackUnitTotal) * 100}%`;
-              const frameWidth = `${(segment.width / (segment.width + segment.gapAfter || segment.width)) * 100}%`;
+          {collection.records.map((record, index) => {
+            const hotspot = filmRecordHotspots[index] ?? filmRecordHotspots[0];
 
-              return (
-                <Box
-                  key={record.id}
-                  sx={{
-                    flex: `0 0 ${flexBasis}`,
-                    height: '100%',
-                    pr: index < collection.records.length - 1 ? `${(segment.gapAfter / (segment.width + segment.gapAfter || segment.width)) * 100}%` : 0,
-                    boxSizing: 'border-box',
-                  }}
-                >
-                  <ButtonBase
-                    onClick={() => onSelectRecord(record.id)}
-                    disabled={!isInteractive}
-                    aria-label={`${record.title} 프레임 열기`}
-                    data-film-record={record.id}
-                    sx={{
-                      position: 'relative',
-                      width: frameWidth,
-                      height: '100%',
-                      overflow: 'hidden',
-                      bgcolor: 'transparent',
-                      transition: `transform ${durations.hover}ms ${easing.metal}, filter ${durations.hover}ms ${easing.metal}`,
-                      filter: 'brightness(1)',
-                      transformOrigin: 'center',
-                      border: '1px solid transparent',
-                      isolation: 'isolate',
-                      touchAction: 'pan-x',
-                      '&::after': {
-                        content: '""',
-                        position: 'absolute',
-                        inset: 0,
-                        ...getFilmFrameBackgroundSx(index),
-                        filter: 'grayscale(100%) contrast(1.06) brightness(1.04)',
-                        opacity: 1,
-                        transform: 'scale(1)',
-                        transformOrigin: 'center',
-                        transition: `opacity ${durations.hover}ms ${easing.metal}, transform ${durations.hover}ms ${easing.metal}, filter ${durations.hover}ms ${easing.metal}, box-shadow ${durations.hover}ms ${easing.metal}`,
-                        boxShadow: 'inset 0 0 0 0 rgba(232,223,207,0)',
-                        pointerEvents: 'none',
-                      },
-                      '&::before': {
-                        content: '""',
-                        position: 'absolute',
-                        inset: 0,
-                        background:
-                          'linear-gradient(180deg, rgba(232,223,207,0.05), transparent 28%, transparent 74%, rgba(8,7,6,0.2))',
-                        opacity: 0,
-                        transition: `opacity ${durations.hover}ms ${easing.metal}`,
-                        pointerEvents: 'none',
-                        zIndex: 1,
-                      },
-                      '&:hover, &:focus-visible': {
-                        transform: 'scale(1.008)',
-                        filter: 'brightness(1.03)',
-                        outline: 'none',
-                        zIndex: 2,
-                        borderColor: 'rgba(232,223,207,0.26)',
-                      },
-                      '&:hover::before, &:focus-visible::before, &:active::before': {
-                        opacity: 1,
-                      },
-                      '&:hover::after, &:focus-visible::after, &:active::after': {
-                        transform: 'scale(1.11)',
-                        filter: 'grayscale(100%) contrast(1.16) brightness(1.13)',
-                        boxShadow: 'inset 0 0 0 1px rgba(232,223,207,0.18)',
-                      },
-                    }}
-                  >
-                    <Box
-                      sx={{
-                        position: 'absolute',
-                        inset: 0,
-                        display: 'grid',
-                        placeItems: 'center',
-                        zIndex: 2,
-                        pointerEvents: 'none',
-                        textAlign: 'center',
-                        px: 1,
-                      }}
-                    >
-                      <Box>
-                        <Typography sx={{ ...metaTextSx, color: colors.paper, fontSize: '0.74rem', mb: 0.4 }}>
-                          {String(index + 1).padStart(2, '0')}
-                        </Typography>
-                        <Typography sx={{ ...metaTextSx, color: colors.paper, fontSize: '0.72rem' }}>
-                          {record.title}
-                        </Typography>
-                      </Box>
-                    </Box>
-                    <Typography
-                      sx={{
-                        ...metaTextSx,
-                        position: 'absolute',
-                        right: 8,
-                        bottom: 6,
-                        zIndex: 2,
-                        color: colors.paper,
-                        opacity: 0.88,
-                        pointerEvents: 'none',
-                        fontSize: '0.54rem',
-                      }}
-                    >
-                      SL-{String(index + 1).padStart(3, '0')}
-                    </Typography>
-                  </ButtonBase>
-                </Box>
-              );
-            })}
-          </Box>
+            return (
+              <ButtonBase
+                key={record.id}
+                onClick={() => onSelectRecord(record.id)}
+                disabled={!isInteractive}
+                aria-label={`${record.title} 프레임 열기`}
+                data-film-record={record.id}
+                sx={{
+                  position: 'absolute',
+                  left: toPercent(hotspot.left),
+                  top: toPercent(hotspot.top),
+                  width: toPercent(hotspot.width),
+                  height: toPercent(hotspot.height),
+                  overflow: 'hidden',
+                  bgcolor: 'transparent',
+                  transition: `transform ${durations.hover}ms ${easing.metal}, filter ${durations.hover}ms ${easing.metal}`,
+                  filter: 'brightness(1)',
+                  transformOrigin: 'center',
+                  border: '1px solid transparent',
+                  isolation: 'isolate',
+                  '&::after': {
+                    content: '""',
+                    position: 'absolute',
+                    inset: 0,
+                    ...getFilmFrameBackgroundSx(index),
+                    filter: 'grayscale(100%) contrast(1.06) brightness(1.04)',
+                    opacity: 0,
+                    transform: 'scale(1.01)',
+                    transformOrigin: 'center',
+                    transition: `opacity ${durations.hover}ms ${easing.metal}, transform ${durations.hover}ms ${easing.metal}, filter ${durations.hover}ms ${easing.metal}, box-shadow ${durations.hover}ms ${easing.metal}`,
+                    boxShadow: 'inset 0 0 0 0 rgba(232,223,207,0)',
+                    pointerEvents: 'none',
+                  },
+                  '&::before': {
+                    content: '""',
+                    position: 'absolute',
+                    inset: 0,
+                    background:
+                      'linear-gradient(180deg, rgba(232,223,207,0.05), transparent 28%, transparent 74%, rgba(8,7,6,0.2))',
+                    opacity: 0,
+                    transition: `opacity ${durations.hover}ms ${easing.metal}`,
+                    pointerEvents: 'none',
+                    zIndex: 1,
+                  },
+                  '&:hover, &:focus-visible': {
+                    transform: 'scale(1.01)',
+                    filter: 'brightness(1.03)',
+                    outline: 'none',
+                    zIndex: 2,
+                    borderColor: 'rgba(232,223,207,0.26)',
+                  },
+                  '&:hover::before, &:focus-visible::before, &:active::before': {
+                    opacity: 1,
+                  },
+                  '&:hover::after, &:focus-visible::after, &:active::after': {
+                    opacity: 1,
+                    transform: 'scale(1.12)',
+                    filter: 'grayscale(100%) contrast(1.16) brightness(1.13)',
+                    boxShadow: 'inset 0 0 0 1px rgba(232,223,207,0.18)',
+                  },
+                }}
+              />
+            );
+          })}
         </Box>
         <ObjectHitLayer
           label={`${collection.objectLabel} 열기 — ${collection.title}`}
