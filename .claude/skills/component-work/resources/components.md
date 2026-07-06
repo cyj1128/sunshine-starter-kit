@@ -121,6 +121,36 @@ Vibe Dictionary 텍소노미 v0.4 기반 분류. 번호는 텍소노미 카테�
 - afterimageContent: 아카이브 레코드, 이미지 프래그먼트, 저널 항목의 로컬 구조화 데이터 (`components/templates/afterimageContent.js`)
 - Reveal behavior: `index.css`의 CSS view timeline 기반 opacity/mask 리빌. `prefers-reduced-motion`에서 비활성화
 
+## Afterimage Archive — 컬렉션 상세 페이지 시스템
+
+> AFTERIMAGE PRESS Fable Build Pack v1.1 명세 구현. 6개 오브젝트가 동일한 Archive Pattern
+> (idle → hover → pressed → opening → opened → record_view → closing)을 공유한다.
+> 데이터는 `src/data/afterimage/` (컬렉션 JSON 6개 + motionTokens + designTokens).
+
+### 페이지 / 라우트
+
+- CollectionIndex: `/collections` 6개 오브젝트 진입 그리드 (`components/afterimage-archive/CollectionIndex.jsx`)
+- CollectionDetailPage: `/collections/:slug` 상세 페이지, slug → 컬렉션 데이터 연결 (`components/afterimage-archive/CollectionDetailPage.jsx`)
+- CollectionObjectCard: 인덱스 진입 카드, hover lift (`components/afterimage-archive/CollectionObjectCard.jsx`)
+
+### 공유 인프라
+
+- DetailPageHeader: 모든 컬렉션 상세/체험 페이지 공유 헤더. "AFTERIMAGE PRESS" 홈 링크 + "INDEX" + 닫기(X) 버튼, static/fixed 포지셔닝 지원 (`components/afterimage-archive/DetailPageHeader.jsx`)
+- ArchiveObjectShell: Archive Pattern 공유 래퍼. objectType → 오브젝트/모달 레이아웃 매핑, ESC 처리, 모바일 폴백 (`components/afterimage-archive/ArchiveObjectShell.jsx`)
+- useArchiveObjectState: 7-state 상태 머신 훅, opening 완료 전 클릭 잠금 (`components/afterimage-archive/useArchiveObjectState.js`)
+- RecordModal: 공유 모달 리더. dark/paper variant, mixed/text-first/image-first 레이아웃, ESC+backdrop+close 3종 닫기 (`components/afterimage-archive/RecordModal.jsx`)
+- archiveTokens: 디자인/모션 토큰 모듈 (JSON 원천) (`components/afterimage-archive/archiveTokens.js`)
+- ObjectHitLayer / ArchiveRecordImage / RecordListFallback / ObjectGlyph: 클릭 레이어, placeholder 이미지, 모바일 세로 리스트, 카드 미니어처
+
+### 오브젝트 + 브라우저 (objectType 별)
+
+- BookObject + BookPageBrowser: 책 표지 회전 → 목차 (last-summer)
+- FilmCanisterObject + FilmStripBrowser: 뚜껑 회전 → 수평 필름 슬라이더 (signal-lost)
+- BlueprintCaseObject + BlueprintHotspotBrowser: 도면 펼침 → 핫스팟 (empty-rooms)
+- EnvelopeObject + LetterStackBrowser: 플랩 회전 → 편지 스택, paper 모달 (departure)
+- MapTubeObject + MapMarkerBrowser: 지도 풀림 → 위치 마커 (unknown-coast)
+- FrameObject + FrameAnnotationBrowser: 카메라 줌 → 주석 지점 (echoes)
+
 ## Common (유틸리티)
 
 - Indicator: 범용 인디케이터 (`common/ui/Indicator.jsx`) — 미구현 (문서만 존재)
