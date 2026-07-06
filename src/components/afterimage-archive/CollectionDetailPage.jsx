@@ -4,11 +4,39 @@ import { Link as RouterLink, Navigate, useParams } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
+import useMediaQuery from '@mui/material/useMediaQuery';
 
 import { collectionOrder, collectionsBySlug } from '../../data/afterimage';
 import ArchiveObjectShell from './ArchiveObjectShell';
 import { colors, fonts, layout, metaTextSx } from './archiveTokens';
 import DetailPageHeader from './DetailPageHeader';
+
+const collectionExperienceCopy = {
+  'signal-lost': {
+    eyebrow: 'CANISTER READY · REVEAL RECORDS',
+    cardLabel: 'CANISTER 02',
+    cardTitle: 'Light returns frame by frame.',
+    cardDetail: 'Click the film canister to pull the strip forward and inspect each recovered record.',
+  },
+  'empty-rooms': {
+    eyebrow: 'CASE READY · REVEAL PLANS',
+    cardLabel: 'CASE 03',
+    cardTitle: 'Plans surface where the rooms gave out.',
+    cardDetail: 'Open the blueprint case to reveal the floor record and follow each marked fragment.',
+  },
+  'unknown-coast': {
+    eyebrow: 'MAP TUBE READY · READ MARKERS',
+    cardLabel: 'CHART 05',
+    cardTitle: 'The shoreline opens by marker.',
+    cardDetail: 'Uncap the map tube, unroll the sheet, and read each location through its remaining notes.',
+  },
+  'echoes': {
+    eyebrow: 'FRAME READY · OPEN ANNOTATIONS',
+    cardLabel: 'FRAME 06',
+    cardTitle: 'The image sharpens under attention.',
+    cardDetail: 'Approach the framed afterimage to reveal annotation points and open each surviving note.',
+  },
+};
 
 /**
  * CollectionDetailPage 컴포넌트 — /collections/:slug
@@ -26,6 +54,7 @@ function CollectionDetailPage({ collectionSlug, initialArchiveState = 'idle' }) 
   const { slug: routeSlug } = useParams();
   const slug = collectionSlug ?? routeSlug;
   const collection = collectionsBySlug[slug];
+  const isMobile = useMediaQuery('(max-width: 899px)');
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -38,68 +67,88 @@ function CollectionDetailPage({ collectionSlug, initialArchiveState = 'idle' }) 
   const orderIndex = collectionOrder.findIndex((item) => item.slug === slug);
   const prevCollection = orderIndex > 0 ? collectionOrder[orderIndex - 1] : null;
   const nextCollection = orderIndex < collectionOrder.length - 1 ? collectionOrder[orderIndex + 1] : null;
+  const experienceCopy = collectionExperienceCopy[slug] ?? {
+    eyebrow: 'ARCHIVE OBJECT · REVEAL RECORDS',
+    cardLabel: `OBJECT ${String(orderIndex + 1).padStart(2, '0')}`,
+    cardTitle: `${collection.title} opens into its record set.`,
+    cardDetail: collection.description,
+  };
+
+  const stage = (
+    <ArchiveObjectShell
+      collection={collection}
+      objectType={collection.objectType}
+      initialState={initialArchiveState}
+    />
+  );
+
+  const introPanel = (
+    <>
+      <Typography sx={{ ...metaTextSx, color: colors.muted }}>{experienceCopy.eyebrow}</Typography>
+      <Typography
+        component="h1"
+        sx={{
+          fontFamily: fonts.display,
+          fontSize: 'clamp(2.2rem, 4.6vw, 4rem)',
+          lineHeight: 0.94,
+          letterSpacing: '-0.03em',
+        }}
+      >
+        {collection.title}
+      </Typography>
+      <Typography sx={{ color: colors.muted, fontSize: '0.94rem', lineHeight: 1.7, maxWidth: '36ch' }}>
+        {collection.description}
+      </Typography>
+      <Box sx={{ mt: 1, p: 2, border: `1px solid ${colors.line}`, bgcolor: 'rgba(232,223,207,0.045)' }}>
+        <Typography sx={{ ...metaTextSx, color: colors.paper }}>{experienceCopy.cardLabel}</Typography>
+        <Typography sx={{ mt: 1, fontFamily: fonts.display, fontSize: '1.6rem', lineHeight: 1 }}>
+          {experienceCopy.cardTitle}
+        </Typography>
+        <Typography sx={{ mt: 1.25, color: colors.muted, fontSize: '0.9rem', lineHeight: 1.7 }}>
+          {experienceCopy.cardDetail}
+        </Typography>
+      </Box>
+    </>
+  );
 
   return (
-    <Box sx={{ minHeight: '100vh', bgcolor: colors.bg, color: colors.paper }}>
-      {/* 모든 상세 페이지 공용 헤더 — AFTERIMAGE PRESS / INDEX / 닫기(X) */}
+    <Box sx={{ minHeight: '100dvh', bgcolor: colors.bg, color: colors.paper }}>
       <DetailPageHeader />
 
-      <Box sx={{ maxWidth: layout.maxWidth, mx: 'auto', px: { xs: 2.5, md: 4 }, py: { xs: 2.5, md: 4 } }}>
-        {/* 컬렉션 순번 / 패턴 표기 */}
-        <Box sx={{ display: 'flex', justifyContent: 'flex-end', pb: 2, borderBottom: `1px solid ${colors.line}` }}>
-          <Typography sx={{ ...metaTextSx, color: colors.muted }}>
-            {String(orderIndex + 1).padStart(2, '0')} / {String(collectionOrder.length).padStart(2, '0')} ·{' '}
-            {collection.pattern}
-          </Typography>
-        </Box>
+      <Box
+        component="main"
+        sx={{
+          maxWidth: layout.maxWidth,
+          mx: 'auto',
+          px: { xs: 2, md: 4 },
+          pt: { xs: 10, md: 12 },
+          pb: { xs: 3, md: 5 },
+          display: 'grid',
+          gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 1fr) 320px' },
+          gap: { xs: 2.5, lg: 3 },
+          alignItems: 'center',
+        }}
+      >
+        {isMobile ? (
+          <>
+            <Box sx={{ display: 'grid', gap: 2 }}>{introPanel}</Box>
+            {stage}
+          </>
+        ) : (
+          <>
+            {stage}
+            <Box sx={{ display: 'grid', alignContent: 'center', gap: 2, minHeight: { lg: 420 } }}>{introPanel}</Box>
+          </>
+        )}
+      </Box>
 
-        {/* 컬렉션 타이틀 */}
-        <Box
-          sx={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'flex-end',
-            justifyContent: 'space-between',
-            gap: 2,
-            py: { xs: 2.5, md: 3.5 },
-          }}
-        >
-          <Box>
-            <Typography
-              component="h1"
-              sx={{
-                fontFamily: fonts.display,
-                fontSize: 'clamp(2.2rem, 4.6vw, 3.8rem)',
-                lineHeight: 0.96,
-                letterSpacing: '-0.03em',
-              }}
-            >
-              {collection.title}
-            </Typography>
-            <Typography sx={{ mt: 1.25, maxWidth: '52ch', fontSize: '0.84rem', lineHeight: 1.7, color: colors.muted }}>
-              {collection.description}
-            </Typography>
-          </Box>
-          <Typography sx={{ ...metaTextSx, color: colors.muted }}>
-            Object : {collection.objectLabel} · {collection.records.length} records
-          </Typography>
-        </Box>
-
-        {/* Archive Pattern 스테이지 */}
-        <ArchiveObjectShell
-          collection={collection}
-          objectType={collection.objectType}
-          initialState={initialArchiveState}
-        />
-
-        {/* 이전/다음 컬렉션 */}
+      <Box sx={{ maxWidth: layout.maxWidth, mx: 'auto', px: { xs: 2, md: 4 }, pb: { xs: 3, md: 5 } }}>
         <Box
           component="footer"
           sx={{
             display: 'flex',
             justifyContent: 'space-between',
             gap: 2,
-            mt: 3,
             pt: 2,
             borderTop: `1px solid ${colors.line}`,
           }}
