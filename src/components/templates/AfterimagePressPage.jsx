@@ -19,7 +19,7 @@ import turnJs4Source from '../../vendor/turnjs/turn.min.js?raw';
 
 const chapterIds = ['top', 'issue', 'archive', 'proofs', 'journal', 'closing-record'];
 const chapterPageIndexes = [2, 4, 6, 8, 10, 12];
-const turnDuration = 1200;
+const turnDuration = 1000;
 const bookDesignSize = {
   single: { width: 700, height: 924 },
   double: { width: 1793, height: 1040 },
@@ -621,111 +621,6 @@ function AfterimagePressPage() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     return true;
-  };
-
-  /** turn.js 가 실제로 페이지를 접는 중인지 (peel 은 제외) */
-  const isBookTurning = ($book) => {
-    try {
-      return isTurnAnimatingRef.current && $book.turn('animating') === true;
-    } catch {
-      return isTurnAnimatingRef.current;
-    }
-  };
-
-  const showPageCorner = (corner) => {
-    if (!turnApiRef.current) {
-      return;
-    }
-
-    const { $, bookElement } = turnApiRef.current;
-    const $book = $(bookElement);
-
-    if (isBookTurning($book)) {
-      return;
-    }
-
-    try {
-      $book.turn('peel', corner);
-      setBookMotionState('fold_corner');
-    } catch {
-      setBookMotionState('read');
-    }
-  };
-
-  const hidePageCorner = () => {
-    if (!turnApiRef.current) {
-      return;
-    }
-
-    const { $, bookElement } = turnApiRef.current;
-    const $book = $(bookElement);
-
-    if (isBookTurning($book)) {
-      return;
-    }
-
-    try {
-      $book.turn('peel', false);
-    } catch {
-      // Ignore stale turn.js state during hot reload.
-    }
-
-    setBookMotionState('read');
-  };
-
-  const turnPageFromCorner = (direction) => {
-    if (!turnApiRef.current) {
-      return;
-    }
-
-    /* 커버 오버레이 위에서의 넘김: 오버레이를 걷어내는 것이 첫 장 넘김이다 */
-    if (isAtCover) {
-      if (direction === 'next') {
-        setIsAtCover(false);
-      }
-
-      return;
-    }
-
-    const { $, bookElement } = turnApiRef.current;
-    const $book = $(bookElement);
-
-    if (isBookTurning($book)) {
-      return;
-    }
-
-    try {
-      const currentPage = $book.turn('page');
-      const totalPages = $book.turn('pages');
-
-      if ((direction === 'previous' && currentPage <= 2) || (direction === 'next' && currentPage >= totalPages - 1)) {
-        hidePageCorner();
-        return;
-      }
-
-      setTooltip(null);
-      /* 락은 turning 이벤트에서만 세운다. 선점하면 peel 진행 중 무시된 명령이 락을 고착시킨다. */
-      $book.turn(direction);
-
-      /* peel 애니메이션과 겹쳐 명령이 무시된 경우: 목표 페이지로 강제 이동 */
-      window.setTimeout(() => {
-        try {
-          if (!$book.turn('animating') && $book.turn('page') === currentPage) {
-            const targetPage =
-              direction === 'next'
-                ? Math.min(currentPage + 2, totalPages - 1)
-                : Math.max(currentPage - 2, 2);
-
-            $book.turn('page', targetPage);
-          }
-        } catch {
-          // HMR 등으로 turn 인스턴스가 사라진 경우 무시
-        }
-      }, 80);
-    } catch {
-      isTurnAnimatingRef.current = false;
-      setBookMotionState('read');
-    }
   };
 
   const handleChapterClick = (event) => {
@@ -1576,84 +1471,6 @@ function AfterimagePressPage() {
               </Box>
             </Box>
           )}
-          <Box
-            data-book-corner-controls="true"
-            aria-hidden="true"
-            sx={{
-              position: 'absolute',
-              zIndex: 30,
-              top: 0,
-              left: '50%',
-              width: 'var(--afterimage-book-width, 100%)',
-              height: 'var(--afterimage-book-height, 100%)',
-              transform: 'translateX(-50%)',
-              pointerEvents: 'none',
-              '& [data-turn-edge]': {
-                position: 'absolute',
-                top: 0,
-                bottom: 0,
-                width: 'max(var(--afterimage-corner-size, 112px), 18%)',
-                zIndex: 1,
-                pointerEvents: 'auto',
-                cursor: 'pointer',
-                touchAction: 'manipulation',
-              },
-              '& [data-turn-corner]': {
-                position: 'absolute',
-                width: 'var(--afterimage-corner-size, 112px)',
-                height: 'var(--afterimage-corner-size, 112px)',
-                zIndex: 2,
-                pointerEvents: 'auto',
-                cursor: 'pointer',
-                touchAction: 'manipulation',
-              },
-            }}
-          >
-            {[
-              ['previous', { left: 0 }],
-              ['next', { right: 0 }],
-            ].map(([direction, positionSx]) => (
-              <Box
-                key={direction}
-                data-turn-edge={direction}
-                onPointerEnter={() => showPageCorner(direction === 'next' ? 'br' : 'bl')}
-                onPointerLeave={hidePageCorner}
-                onPointerDown={(event) => {
-                  event.preventDefault();
-                  event.stopPropagation();
-                }}
-                onClick={(event) => {
-                  event.preventDefault();
-                  event.stopPropagation();
-                  turnPageFromCorner(direction);
-                }}
-                sx={positionSx}
-              />
-            ))}
-            {[
-              ['tl', 'previous', { top: 0, left: 0 }],
-              ['bl', 'previous', { bottom: 0, left: 0 }],
-              ['tr', 'next', { top: 0, right: 0 }],
-              ['br', 'next', { bottom: 0, right: 0 }],
-            ].map(([corner, direction, positionSx]) => (
-              <Box
-                key={corner}
-                data-turn-corner={corner}
-                onPointerEnter={() => showPageCorner(corner)}
-                onPointerLeave={hidePageCorner}
-                onPointerDown={(event) => {
-                  event.preventDefault();
-                  event.stopPropagation();
-                }}
-                onClick={(event) => {
-                  event.preventDefault();
-                  event.stopPropagation();
-                  turnPageFromCorner(direction);
-                }}
-                sx={positionSx}
-              />
-            ))}
-          </Box>
       </Box>
       </Box>
       </Box>
