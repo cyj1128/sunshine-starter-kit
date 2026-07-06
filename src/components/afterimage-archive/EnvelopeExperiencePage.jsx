@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
@@ -12,6 +12,7 @@ import envelopeDefaultImage from '../../../img/4/4_1.png';
 import envelopePreviewOne from '../../../img/4/s/1.png';
 import envelopePreviewTwo from '../../../img/4/s/2.png';
 import envelopePreviewThree from '../../../img/4/s/3.png';
+import ArchivePaperReader from './ArchivePaperReader';
 import { colors, fonts, layout, metaTextSx, shadows } from './archiveTokens';
 import BriefcasePageShell from './BriefcasePageShell';
 
@@ -22,6 +23,17 @@ const envelopeRecords = [
     title: 'The seal, broken twice',
     detail: 'The wax was lifted once at the border crossing and once in this archive. Both openings left their crease; only one was ever confessed to.',
     image: envelopePreviewOne,
+    record: {
+      reference: 'AIP-DP-01 / outer envelope',
+      recovered: 'Sealed envelope, harbor postmark',
+      dated: 'Year illegible',
+      body: [
+        'The wax carries two creases. The first was made at a border crossing, where an inspector lifted the seal, read what he needed, and pressed the wax back down with the flat of his thumb. His thumbprint is still in it — the only record of him that survives.',
+        'The second opening was ours, performed in this archive under the lamp with a heated blade. We recorded the hour, the instrument, and the names of the two archivists present. The first opening was never confessed to anyone.',
+        'Between the two openings, the letter crossed a border that no longer appears on any map.',
+      ],
+      closing: 'Archivist’s note — the envelope reached this archive before it ever reached an address.',
+    },
   },
   {
     id: 'letter',
@@ -29,6 +41,17 @@ const envelopeRecords = [
     title: 'The folded page',
     detail: 'Folded four times, small enough for a coat pocket. It promises a return by spring, without saying which spring, or whose coat carried it away.',
     image: envelopePreviewTwo,
+    record: {
+      reference: 'AIP-DP-02 / 1 page',
+      recovered: 'Inside the envelope',
+      dated: 'Sealed the morning of a departure',
+      body: [
+        'Folded four times, small enough for a coat pocket. The creases are worn soft, the way paper wears when it is carried rather than kept — taken out, read, and folded again along the same lines, for years.',
+        { type: 'quote', text: '“I will be back before the ice leaves the harbor. Keep the stove lit in the evenings and do not sell the boat. Tell no one the reason I gave you — it was not the true one, and the true one would keep you awake.”' },
+        'The letter promises a return by spring. It does not say which spring, and it does not say whose coat carried it away.',
+      ],
+      closing: 'Archivist’s note — the harbor named in the letter froze for the last time in 1963.',
+    },
   },
   {
     id: 'margin',
@@ -36,6 +59,17 @@ const envelopeRecords = [
     title: 'The margin note',
     detail: 'A second hand added three words along the edge: “do not follow.” The ink is newer than the letter, and no one has claimed it.',
     image: envelopePreviewThree,
+    record: {
+      reference: 'AIP-DP-03 / marginalia',
+      recovered: 'Left margin of the letter',
+      dated: 'Decades after the letter',
+      body: [
+        'Along the edge of the page, in a second hand and newer ink, someone added three words: “do not follow.”',
+        'Whoever wrote them had read the letter long after its sender was gone, understood something in it that we do not, and answered in the only margin left. The letter was then folded, resealed, and never sent anywhere again.',
+        'No one has claimed the handwriting. The archive keeps a file of every hand that could have written it. The file grows shorter each year.',
+      ],
+      closing: 'Archivist’s note — the three words are the only part of this record addressed to someone who might still be alive.',
+    },
   },
 ];
 
@@ -87,11 +121,12 @@ function EnvelopeVideoGate({ onComplete }) {
   );
 }
 
-function EnvelopeTab({ record, isActive, onPreview }) {
+function EnvelopeTab({ record, isActive, onPreview, onOpen }) {
   return (
     <ButtonBase
       onMouseEnter={() => onPreview(record.id)}
       onFocus={() => onPreview(record.id)}
+      onClick={() => onOpen(record.id)}
       aria-pressed={isActive}
       sx={{
         ...metaTextSx,
@@ -112,12 +147,22 @@ function EnvelopeTab({ record, isActive, onPreview }) {
 
 function EnvelopeArchivePage() {
   const [activeRecordId, setActiveRecordId] = useState(null);
+  const [readerRecordId, setReaderRecordId] = useState(null);
   const isMobile = useMediaQuery('(max-width: 899px)');
   const activeRecord = useMemo(
     () => envelopeRecords.find((record) => record.id === activeRecordId) ?? null,
     [activeRecordId],
   );
+  const readerRecord = useMemo(
+    () => envelopeRecords.find((record) => record.id === readerRecordId) ?? null,
+    [readerRecordId],
+  );
   const activeImage = activeRecord?.image ?? envelopeDefaultImage;
+
+  const openReader = (recordId) => {
+    setActiveRecordId(recordId);
+    setReaderRecordId(recordId);
+  };
 
   const traceTabs = (
     <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, 1fr)', lg: '1fr' }, gap: 1 }}>
@@ -127,6 +172,7 @@ function EnvelopeArchivePage() {
           record={record}
           isActive={record.id === activeRecord?.id}
           onPreview={setActiveRecordId}
+          onOpen={openReader}
         />
       ))}
     </Box>
@@ -134,7 +180,7 @@ function EnvelopeArchivePage() {
 
   const infoPanel = (
     <>
-      <Typography sx={{ ...metaTextSx, color: colors.muted }}>COLLECTION 04 · DEPARTURE · HOVER TRACES</Typography>
+      <Typography sx={{ ...metaTextSx, color: colors.muted }}>COLLECTION 04 · DEPARTURE · CLICK A TRACE TO READ</Typography>
       <Typography component="h1" sx={{ fontFamily: fonts.display, fontSize: 'clamp(2.2rem, 4.2vw, 4rem)', fontWeight: 400, lineHeight: 0.94, letterSpacing: '-0.035em' }}>
         A letter that outlived its sender.
       </Typography>
@@ -219,6 +265,15 @@ function EnvelopeArchivePage() {
           </>
         )}
       </Box>
+      <AnimatePresence>
+        {readerRecord && (
+          <ArchivePaperReader
+            document={readerRecord}
+            collectionLabel="Departure"
+            onClose={() => setReaderRecordId(null)}
+          />
+        )}
+      </AnimatePresence>
     </BriefcasePageShell>
   );
 }

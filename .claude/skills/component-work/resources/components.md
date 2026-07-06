@@ -139,6 +139,7 @@ Vibe Dictionary 텍소노미 v0.4 기반 분류. 번호는 텍소노미 카테�
 - ArchiveObjectShell: Archive Pattern 공유 래퍼. objectType → 오브젝트/모달 레이아웃 매핑, ESC 처리, 모바일 폴백 (`components/afterimage-archive/ArchiveObjectShell.jsx`)
 - useArchiveObjectState: 7-state 상태 머신 훅, opening 완료 전 클릭 잠금 (`components/afterimage-archive/useArchiveObjectState.js`)
 - RecordModal: 공유 모달 리더. dark/paper variant, mixed/text-first/image-first 레이아웃, ESC+backdrop+close 3종 닫기 (`components/afterimage-archive/RecordModal.jsx`)
+- ArchivePaperReader: 공유 종이 기록물 리더. 좌측 정렬 아카이브 조판(메타 헤더→표제→회수 정보→본문 문단/인용→아키비스트 노트→푸터), 내부 스크롤, ESC+backdrop+close 3종 닫기. 가방(/briefcase)·봉투(departure) 체험 페이지가 사용 (`components/afterimage-archive/ArchivePaperReader.jsx`)
 - archiveTokens: 디자인/모션 토큰 모듈 (JSON 원천) (`components/afterimage-archive/archiveTokens.js`)
 - ObjectHitLayer / ArchiveRecordImage / RecordListFallback / ObjectGlyph: 클릭 레이어, placeholder 이미지, 모바일 세로 리스트, 카드 미니어처
 
