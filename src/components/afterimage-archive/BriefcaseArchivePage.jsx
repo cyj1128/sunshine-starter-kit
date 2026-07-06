@@ -121,7 +121,7 @@ function BriefcaseArchivePage() {
             overflow: 'visible',
             aspectRatio: '2688 / 1520',
             minHeight: 0,
-            borderRadius: { xs: '2px', md: '4px' },
+            borderRadius: '2px',
             border: `1px solid ${colors.line}`,
             boxShadow: shadows.object,
             bgcolor: colors.surface,

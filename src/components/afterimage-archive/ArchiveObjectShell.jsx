@@ -14,7 +14,7 @@ import MapTubeObject from './MapTubeObject';
 import RecordListFallback from './RecordListFallback';
 import RecordModal from './RecordModal';
 import useArchiveObjectState from './useArchiveObjectState';
-import { colors, durations, easing, layout, metaTextSx, openingDurations, radii, shadows } from './archiveTokens';
+import { colors, durations, easing, layout, metaTextSx, openingDurations, shadows } from './archiveTokens';
 
 /** objectType → 오브젝트 컴포넌트 (08_IMPLEMENTATION_NOTES.md objectMap) */
 const objectMap = {
@@ -165,7 +165,7 @@ function ArchiveObjectShell({ collection, objectType, initialState = 'idle' }) {
           position: 'relative',
           height: { xs: 'min(430px, 62vh)', md: layout.stageHeightDesktop },
           bgcolor: colors.surface,
-          borderRadius: radii.object,
+          borderRadius: '2px',
           border: `1px solid ${colors.line}`,
           boxShadow: shadows.object,
           overflow: 'hidden',
