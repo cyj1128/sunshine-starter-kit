@@ -41,7 +41,6 @@ function FilmCanisterObject({
   onSelectRecord,
 }) {
   const isHover = phase === 'hover';
-  const isPressed = phase === 'pressed';
   const openTransition = `transform ${durations.openFast}ms ${easing.metal}, opacity ${durations.openFast}ms ${easing.metal}`;
 
   return (
@@ -54,13 +53,8 @@ function FilmCanisterObject({
           height: '100%',
           overflow: 'hidden',
           boxShadow: shadows.object,
-          transform: isPressed
-            ? 'translateY(2px) scale(0.996)'
-            : isHover
-              ? 'translateY(-6px) scale(1.004)'
-              : 'none',
-          transition: `transform ${durations.hover}ms ${easing.soft}, filter ${durations.hover}ms ${easing.soft}`,
           filter: `drop-shadow(${isHover ? '0 34px 62px rgba(0,0,0,0.54)' : '0 22px 48px rgba(0,0,0,0.46)'})`,
+          transition: `filter ${durations.hover}ms ${easing.soft}`,
         }}
       >
         <Box
