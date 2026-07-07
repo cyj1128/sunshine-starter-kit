@@ -59,7 +59,6 @@ const koTitles = {
   'For records that resist binding.': '제본되지 않는 기록들을 위하여.',
   'The press begins where a book can no longer hold its subject. Each issue keeps the trace close to its uncertainty.':
     '책 한 권으로 붙잡을 수 없는 것들에서 이 출판사는 출발한다. 각 호는 흔적을 또렷하게 정리하기보다 불확실성 곁에 둔다.',
-  'Open the index ↓': '색인 열기 ↓',
   'Issue Spread': '이슈 지면',
   'Cover Image 01': '표지 도판 01',
   'Field Archive, 2019': '현장 아카이브, 2019',
@@ -1034,20 +1033,6 @@ function AfterimagePressPage() {
                 <Typography sx={{ mt: 1.5, color: '#55534d', fontFamily: 'var(--font-mono, monospace)', fontSize: '0.68rem', lineHeight: 1.5 }}>
                   {worldviewSubjects.join(' / ')}
                 </Typography>
-                <Link
-                  href="#archive"
-                  color="inherit"
-                  underline="none"
-                  sx={{ ...metaSx, display: 'inline-block', mt: 2, borderBottom: '1px solid', pb: 0.35 }}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    navigateToChapter('archive');
-                  }}
-                  {...koTitle('Open the index ↓')}
-                >
-                  Open the index ↓
-                </Link>
               </Box>
             </Box>
             <MetadataGrid
@@ -1113,6 +1098,12 @@ function AfterimagePressPage() {
                 >
                   Last Summer
                 </Typography>
+                <Box sx={{ mt: 3, width: '28%', maxWidth: 180, minWidth: 120 }}>
+                  <Box sx={{ aspectRatio: '4 / 5', overflow: 'hidden', border: '1px solid rgba(5,5,5,0.2)' }}>
+                    <ArchiveImage src={issueCover} alt="An empty road crossing a pale desert beneath distant hills" />
+                  </Box>
+                  <Typography sx={{ ...metaSx, mt: 1 }} {...koTitle('Cover Image 01')}>Cover Image 01</Typography>
+                </Box>
                 <Typography sx={{ ...metaSx, mt: 3, color: '#6b6a64' }} {...koTitle('Summer / 2024')}>
                   Summer / 2024
                 </Typography>
@@ -1129,12 +1120,6 @@ function AfterimagePressPage() {
                   sx={{ mt: 'var(--afterimage-section-gap, 32px)', maxWidth: 430 }}
                 />
               </Box>
-            </Box>
-            <Box sx={{ position: 'absolute', right: { xs: 24, md: 42 }, top: { xs: 245, md: 280 }, width: '28%', maxWidth: 180, minWidth: 120 }}>
-              <Box sx={{ aspectRatio: '4 / 5', overflow: 'hidden', border: '1px solid rgba(5,5,5,0.2)' }}>
-                <ArchiveImage src={issueCover} alt="An empty road crossing a pale desert beneath distant hills" />
-              </Box>
-              <Typography sx={{ ...metaSx, mt: 1 }} {...koTitle('Cover Image 01')}>Cover Image 01</Typography>
             </Box>
           </Box>
 
