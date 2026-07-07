@@ -180,7 +180,7 @@ function EnvelopeArchivePage() {
 
   const infoPanel = (
     <>
-      <Typography sx={{ ...metaTextSx, color: colors.muted }}>COLLECTION 04 · DEPARTURE · CLICK A TRACE TO READ</Typography>
+      <Typography sx={{ ...metaTextSx, color: colors.muted }}>COLLECTION 04</Typography>
       <Typography component="h1" sx={{ fontFamily: fonts.display, fontSize: 'clamp(2.2rem, 4.2vw, 4rem)', fontWeight: 400, lineHeight: 0.94, letterSpacing: '-0.035em' }}>
         A letter that outlived its sender.
       </Typography>

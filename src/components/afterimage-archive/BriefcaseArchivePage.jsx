@@ -114,7 +114,7 @@ function BriefcaseArchivePage() {
 
   const infoPanel = (
     <>
-      <Typography sx={{ ...metaTextSx, color: colors.muted }}>COLLECTION 03 · EMPTY ROOMS · CLICK A DOCUMENT TO READ</Typography>
+      <Typography sx={{ ...metaTextSx, color: colors.muted }}>COLLECTION 03</Typography>
       <Typography component="h1" sx={{ fontFamily: fonts.display, fontSize: 'clamp(2.2rem, 4.2vw, 4rem)', fontWeight: 400, lineHeight: 0.94, letterSpacing: '-0.035em' }}>
         Papers from rooms that no longer exist.
       </Typography>
