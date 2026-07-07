@@ -459,8 +459,8 @@ function AfterimagePressPage() {
           pagesElement.style.setProperty('--afterimage-index-title-size', `${Math.round(clamp(height * 0.073, 42, 76))}px`);
           pagesElement.style.setProperty('--afterimage-proof-title-size', `${Math.round(clamp(height * 0.071, 40, 72))}px`);
           pagesElement.style.setProperty('--afterimage-proof-card-title-size', `${Math.round(clamp(height * 0.017, 15, 18))}px`);
-          pagesElement.style.setProperty('--afterimage-proof-media-gap', `${Math.round(clamp(height * 0.018, 14, 22))}px`);
-          pagesElement.style.setProperty('--afterimage-proof-metadata-gap', `${Math.round(clamp(height * 0.02, 16, 24))}px`);
+          pagesElement.style.setProperty('--afterimage-proof-media-gap', `${Math.round(clamp(height * 0.032, 26, 38))}px`);
+          pagesElement.style.setProperty('--afterimage-proof-metadata-gap', `${Math.round(clamp(height * 0.036, 28, 40))}px`);
           pagesElement.style.setProperty('--afterimage-journal-title-size', `${Math.round(clamp(height * 0.068, 40, 70))}px`);
           pagesElement.style.setProperty('--afterimage-journal-copy-gap', `${Math.round(clamp(height * 0.034, 20, 36))}px`);
           pagesElement.style.setProperty('--afterimage-journal-metadata-gap', `${Math.round(clamp(height * 0.032, 18, 34))}px`);
@@ -1253,7 +1253,7 @@ function AfterimagePressPage() {
             </Typography>
             <Box
               sx={{
-                mt: 'var(--afterimage-proof-media-gap, 22px)',
+                mt: 'var(--afterimage-proof-media-gap, 32px)',
                 display: 'grid',
                 gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
                 gap: 1.25,
@@ -1288,7 +1288,7 @@ function AfterimagePressPage() {
                 ['Status', 'Digitized'],
               ]}
               sx={{
-                mt: 'var(--afterimage-proof-metadata-gap, 24px)',
+                mt: 'var(--afterimage-proof-metadata-gap, 34px)',
                 '& > .MuiBox-root': {
                   p: 0.9,
                 },
