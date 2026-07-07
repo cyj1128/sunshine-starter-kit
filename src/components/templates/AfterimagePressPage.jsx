@@ -948,6 +948,11 @@ function AfterimagePressPage() {
               '& .afterimage-page-content > *:last-child': {
                 mb: 0,
               },
+              '& .afterimage-journal-notes-page > .afterimage-page-content': {
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+              },
               '& [data-flip-page].--left': {
                 boxShadow: 'inset -34px 0 48px rgba(0,0,0,0.08), inset 0 0 0 1px rgba(0,0,0,0.08)',
                 '&::after': {
@@ -1359,7 +1364,7 @@ function AfterimagePressPage() {
         </Box>
 
         <Box id="journal" data-book-spread="true" data-active={activeChapterIndex === 4 ? 'true' : undefined} component="section" aria-labelledby="journal-title" sx={getSpreadLayerSx(4)}>
-          <Box data-flip-page="true" data-turn-page="9" sx={{ ...pageSx, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+          <Box className="afterimage-journal-notes-page" data-flip-page="true" data-turn-page="9" sx={{ ...pageSx }}>
             <Box>
               <SectionLabel number="04">Marginal Notes</SectionLabel>
               <Typography
