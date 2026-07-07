@@ -304,7 +304,7 @@ function MetadataGrid({ items, columns = 2, sx }) {
       {items.map(([label, value]) => (
         <Box key={`${label}-${value}`} sx={{ minWidth: 0, bgcolor: 'rgba(247,246,241,0.86)', p: 1.1 }}>
           <Typography sx={{ ...metaSx, color: '#77756e', fontSize: '0.56rem' }}>{label}</Typography>
-          <Typography sx={{ mt: 0.55, fontFamily: 'var(--font-mono, monospace)', fontSize: '0.66rem', lineHeight: 1.35, color: '#171713' }}>
+          <Typography data-proof-metadata-value="true" sx={{ mt: 0.55, fontFamily: 'var(--font-mono, monospace)', fontSize: '0.66rem', lineHeight: 1.35, color: '#171713' }}>
             {value}
           </Typography>
         </Box>
@@ -458,7 +458,16 @@ function AfterimagePressPage() {
           pagesElement.style.setProperty('--afterimage-issue-title-size', `${Math.round(clamp(height * 0.082, 46, 82))}px`);
           pagesElement.style.setProperty('--afterimage-issue-note-size', `${Math.round(clamp(height * 0.052, 30, 54))}px`);
           pagesElement.style.setProperty('--afterimage-index-title-size', `${Math.round(clamp(height * 0.073, 42, 76))}px`);
-          pagesElement.style.setProperty('--afterimage-proof-title-size', `${Math.round(clamp(height * 0.078, 42, 78))}px`);
+          pagesElement.style.setProperty('--afterimage-proof-title-size', `${Math.round(clamp(height * 0.071, 40, 72))}px`);
+          pagesElement.style.setProperty('--afterimage-proof-card-title-size', `${Math.round(clamp(height * 0.017, 15, 18))}px`);
+          pagesElement.style.setProperty('--afterimage-proof-media-gap', `${Math.round(clamp(height * 0.018, 14, 22))}px`);
+          pagesElement.style.setProperty('--afterimage-proof-metadata-gap', `${Math.round(clamp(height * 0.02, 16, 24))}px`);
+          pagesElement.style.setProperty('--afterimage-journal-title-size', `${Math.round(clamp(height * 0.068, 40, 70))}px`);
+          pagesElement.style.setProperty('--afterimage-journal-copy-gap', `${Math.round(clamp(height * 0.034, 20, 36))}px`);
+          pagesElement.style.setProperty('--afterimage-journal-metadata-gap', `${Math.round(clamp(height * 0.032, 18, 34))}px`);
+          pagesElement.style.setProperty('--afterimage-journal-footer-gap', `${Math.round(clamp(height * 0.04, 22, 42))}px`);
+          pagesElement.style.setProperty('--afterimage-journal-method-title-size', `${Math.round(clamp(height * 0.021, 16, 20))}px`);
+          pagesElement.style.setProperty('--afterimage-journal-row-padding', `${Math.round(clamp(height * 0.009, 5, 9))}px`);
           pagesElement.style.setProperty('--afterimage-corner-size', `${Math.round(clamp(Math.min(width, height) * 0.13, 76, 128))}px`);
         }
 
@@ -478,10 +487,10 @@ function AfterimagePressPage() {
           contentShell.style.transform = 'none';
           contentShell.style.transformOrigin = 'top left';
           contentShell.style.overflowX = 'hidden';
-          contentShell.style.overflowY = 'auto';
+          contentShell.style.overflowY = 'hidden';
           contentShell.style.webkitOverflowScrolling = 'touch';
           contentShell.style.overscrollBehavior = 'contain';
-          contentShell.style.scrollbarGutter = 'stable';
+          contentShell.style.scrollbarGutter = 'auto';
         });
 
         if ($(bookElement).data('turn')) {
@@ -932,21 +941,12 @@ function AfterimagePressPage() {
               },
               '& .afterimage-page-content': {
                 minHeight: 0,
-                overflowY: 'auto',
+                overflowY: 'hidden',
                 overflowX: 'hidden',
-                scrollbarWidth: 'thin',
-                scrollbarColor: 'rgba(5,5,5,0.28) transparent',
+                scrollbarWidth: 'none',
               },
               '& .afterimage-page-content::-webkit-scrollbar': {
-                width: 6,
-                height: 6,
-              },
-              '& .afterimage-page-content::-webkit-scrollbar-thumb': {
-                backgroundColor: 'rgba(5,5,5,0.22)',
-                borderRadius: 999,
-              },
-              '& .afterimage-page-content::-webkit-scrollbar-track': {
-                backgroundColor: 'transparent',
+                display: 'none',
               },
               '& .afterimage-page-content > *:last-child': {
                 mb: 0,
@@ -1255,29 +1255,37 @@ function AfterimagePressPage() {
         </Box>
 
         <Box id="proofs" data-book-spread="true" data-active={activeChapterIndex === 3 ? 'true' : undefined} component="section" aria-labelledby="proofs-title" sx={getSpreadLayerSx(3)}>
-          <Box data-flip-page="true" data-turn-page="7" sx={{ ...pageSx }}>
+          <Box data-flip-page="true" data-turn-page="7" sx={{ ...pageSx, display: 'flex', flexDirection: 'column' }}>
             <SectionLabel number="03">Proof Plates</SectionLabel>
             <Typography
               id="proofs-title"
               component="h2"
               className="afterimage-reveal"
               {...koTitle('Proof plates before binding.')}
-              sx={{ maxWidth: '9ch', fontFamily: 'var(--font-display)', fontSize: 'var(--afterimage-proof-title-size, 5.2rem)', lineHeight: 0.86, letterSpacing: '-0.045em' }}
+              sx={{ maxWidth: '9ch', fontFamily: 'var(--font-display)', fontSize: 'var(--afterimage-proof-title-size, 5.2rem)', lineHeight: 0.84, letterSpacing: '-0.045em' }}
             >
               Proof plates before binding.
             </Typography>
-            <Box sx={{ mt: 'var(--afterimage-section-gap, 34px)', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1.25 }}>
+            <Box
+              sx={{
+                mt: 'var(--afterimage-proof-media-gap, 22px)',
+                display: 'grid',
+                gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+                gap: 1.25,
+                minHeight: 0,
+              }}
+            >
               {proofs.map((fragment) => (
-                <Box key={fragment.id} component="figure">
-                  <Box sx={{ aspectRatio: '1 / 1.2', overflow: 'hidden', border: '1px solid rgba(5,5,5,0.16)' }}>
+                <Box key={fragment.id} component="figure" sx={{ minWidth: 0 }}>
+                  <Box sx={{ aspectRatio: '1 / 1.13', overflow: 'hidden', border: '1px solid rgba(5,5,5,0.16)' }}>
                     <ArchiveImage src={fragment.image} alt={fragment.alt} />
                   </Box>
-                  <Box sx={{ mt: 1 }}>
+                  <Box sx={{ mt: 0.75 }}>
                     <Typography sx={metaSx}>{fragment.id}</Typography>
-                    <Typography sx={{ mt: 0.5, fontFamily: 'var(--font-display)', fontSize: '1.15rem', lineHeight: 1.1 }} data-ko={fragment.koTitle}>
+                    <Typography sx={{ mt: 0.35, fontFamily: 'var(--font-display)', fontSize: 'var(--afterimage-proof-card-title-size, 1.08rem)', lineHeight: 1.05 }} data-ko={fragment.koTitle}>
                       {fragment.title}
                     </Typography>
-                    <Typography sx={{ ...metaSx, mt: 0.75, color: '#77756e', fontSize: '0.54rem' }}>
+                    <Typography sx={{ ...metaSx, mt: 0.55, color: '#77756e', fontSize: '0.52rem', lineHeight: 1.22 }}>
                       {fragment.archiveId} / {fragment.condition}
                     </Typography>
                   </Box>
@@ -1294,7 +1302,16 @@ function AfterimagePressPage() {
                 ['Recovery Date', 'Unknown'],
                 ['Status', 'Digitized'],
               ]}
-              sx={{ mt: 4 }}
+              sx={{
+                mt: 'var(--afterimage-proof-metadata-gap, 24px)',
+                '& > .MuiBox-root': {
+                  p: 0.9,
+                },
+                '& [data-proof-metadata-value="true"]': {
+                  fontSize: '0.62rem',
+                  lineHeight: 1.24,
+                },
+              }}
             />
           </Box>
 
@@ -1359,36 +1376,46 @@ function AfterimagePressPage() {
         </Box>
 
         <Box id="journal" data-book-spread="true" data-active={activeChapterIndex === 4 ? 'true' : undefined} component="section" aria-labelledby="journal-title" sx={getSpreadLayerSx(4)}>
-          <Box data-flip-page="true" data-turn-page="9" sx={{ ...pageSx }}>
+          <Box data-flip-page="true" data-turn-page="9" sx={{ ...pageSx, display: 'flex', flexDirection: 'column' }}>
             <SectionLabel number="04">Marginal Notes</SectionLabel>
             <Typography
               id="journal-title"
               component="h2"
               aria-label="How We Read the Remains"
               {...koTitle('How We Read the Remains')}
-              sx={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2.5rem, 5.2vw, 5.8rem)', lineHeight: 0.9, letterSpacing: '-0.045em' }}
+              sx={{ fontFamily: 'var(--font-display)', fontSize: 'var(--afterimage-journal-title-size, 4.4rem)', lineHeight: 0.88, letterSpacing: '-0.045em' }}
             >
               How We Read
               <Box component="span" sx={{ display: 'block', ml: { xs: 4, md: 8 }, fontStyle: 'italic' }}>the Remains</Box>
             </Typography>
-            <Typography sx={{ mt: 5, maxWidth: '34ch', color: '#3c3a35', fontSize: '0.86rem', lineHeight: 1.75 }} {...koTitle('Notes from the editorial desk are kept with their doubts intact. Sources are checked, questions are left open, and captions are set before press.')}>
+            <Typography sx={{ mt: 'var(--afterimage-journal-copy-gap, 36px)', maxWidth: '34ch', color: '#3c3a35', fontSize: '0.84rem', lineHeight: 1.68 }} {...koTitle('Notes from the editorial desk are kept with their doubts intact. Sources are checked, questions are left open, and captions are set before press.')}>
               Notes from the editorial desk are kept with their doubts intact. Sources are checked, questions are left open, and captions are set before press.
             </Typography>
             <MetadataGrid
               columns={2}
               items={institutionalRecords.slice(0, 4)}
-              sx={{ mt: 5, maxWidth: 520 }}
+              sx={{
+                mt: 'var(--afterimage-journal-metadata-gap, 34px)',
+                maxWidth: 520,
+                '& > .MuiBox-root': {
+                  p: 0.9,
+                },
+                '& [data-proof-metadata-value="true"]': {
+                  fontSize: '0.62rem',
+                  lineHeight: 1.24,
+                },
+              }}
             />
-            <Box sx={{ mt: 8, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1, maxWidth: 360 }}>
+            <Box sx={{ mt: 'auto', pt: 'var(--afterimage-journal-footer-gap, 42px)', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1, maxWidth: 360 }}>
               {['Source Record', 'Interpretive Question', 'Editorial Decision'].map((label) => (
-                <Typography key={label} sx={{ ...metaSx, borderTop: '1px solid rgba(5,5,5,0.35)', pt: 1 }} {...koTitle(label)}>
+                <Typography key={label} sx={{ ...metaSx, borderTop: '1px solid rgba(5,5,5,0.35)', pt: 0.8, lineHeight: 1.22 }} {...koTitle(label)}>
                   {label}
                 </Typography>
               ))}
             </Box>
           </Box>
 
-          <Box data-flip-page="true" data-turn-page="10" sx={{ ...pageSx }}>
+          <Box data-flip-page="true" data-turn-page="10" sx={{ ...pageSx, display: 'flex', flexDirection: 'column' }}>
             <Box sx={{ display: 'grid', gap: 0, borderTop: '1px solid rgba(5,5,5,0.36)' }}>
               {editorialMethods.map((entry) => (
                 <Box
@@ -1397,28 +1424,28 @@ function AfterimagePressPage() {
                   sx={{
                     display: 'grid',
                     gridTemplateColumns: { xs: '1fr', sm: '4rem 1.4fr 1.2fr' },
-                    gap: 1.35,
-                    py: { xs: 1.2, md: 1.45 },
+                    gap: 1,
+                    py: 'var(--afterimage-journal-row-padding, 9px)',
                     borderBottom: '1px solid rgba(5,5,5,0.18)',
                   }}
                 >
                   <Typography sx={{ ...metaSx, color: '#5e5c56' }}>{entry.number}</Typography>
                   <Box>
-                    <Typography component="h3" sx={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.05rem, 1.7vw, 1.38rem)', lineHeight: 1.02 }} data-ko={entry.koMethod}>
+                    <Typography component="h3" sx={{ fontFamily: 'var(--font-display)', fontSize: 'var(--afterimage-journal-method-title-size, 1.25rem)', lineHeight: 1 }} data-ko={entry.koMethod}>
                       {entry.method}
                     </Typography>
-                    <Typography sx={{ ...metaSx, mt: 0.75, color: '#6b6a64' }} data-ko={entry.koSource}>{entry.source}</Typography>
+                    <Typography sx={{ ...metaSx, mt: 0.45, color: '#6b6a64', lineHeight: 1.2 }} data-ko={entry.koSource}>{entry.source}</Typography>
                   </Box>
                   <Box>
-                    <Typography sx={{ fontSize: '0.68rem', lineHeight: 1.5 }} data-ko={entry.koQuestion}>
+                    <Typography sx={{ fontSize: '0.64rem', lineHeight: 1.38 }} data-ko={entry.koQuestion}>
                       {entry.question}
                     </Typography>
-                    <Typography sx={{ ...metaSx, mt: 1.1 }} data-ko={entry.koDecision}>{entry.decision}</Typography>
+                    <Typography sx={{ ...metaSx, mt: 0.7, lineHeight: 1.2 }} data-ko={entry.koDecision}>{entry.decision}</Typography>
                   </Box>
                 </Box>
               ))}
             </Box>
-            <Box sx={{ mt: 'var(--afterimage-section-gap, 28px)', borderTop: '1px solid rgba(5,5,5,0.34)' }}>
+            <Box sx={{ mt: 'var(--afterimage-journal-metadata-gap, 28px)', borderTop: '1px solid rgba(5,5,5,0.34)' }}>
               {collectionSequence.map((collection) => (
                 <Box
                   key={collection.archiveId}
@@ -1426,16 +1453,16 @@ function AfterimagePressPage() {
                     display: 'grid',
                     gridTemplateColumns: { xs: '1fr', sm: '8.5rem 1fr 8rem 6rem' },
                     gap: 1,
-                    py: 0.8,
+                    py: 0.55,
                     borderBottom: '1px solid rgba(5,5,5,0.16)',
                   }}
                 >
-                  <Typography sx={{ ...metaSx, color: '#66645e' }}>{collection.number}</Typography>
-                  <Typography sx={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem', lineHeight: 1.04 }}>
+                  <Typography sx={{ ...metaSx, color: '#66645e', lineHeight: 1.2 }}>{collection.number}</Typography>
+                  <Typography sx={{ fontFamily: 'var(--font-display)', fontSize: '0.88rem', lineHeight: 1 }}>
                     {collection.title}
                   </Typography>
-                  <Typography sx={{ ...metaSx, color: '#66645e' }}>{collection.status}</Typography>
-                  <Typography sx={{ ...metaSx, justifySelf: { sm: 'end' } }}>{collection.archiveId}</Typography>
+                  <Typography sx={{ ...metaSx, color: '#66645e', lineHeight: 1.2 }}>{collection.status}</Typography>
+                  <Typography sx={{ ...metaSx, justifySelf: { sm: 'end' }, lineHeight: 1.2 }}>{collection.archiveId}</Typography>
                 </Box>
               ))}
             </Box>
