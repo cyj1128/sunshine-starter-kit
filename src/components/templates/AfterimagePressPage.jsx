@@ -462,9 +462,7 @@ function AfterimagePressPage() {
           pagesElement.style.setProperty('--afterimage-proof-media-gap', `${Math.round(clamp(height * 0.032, 26, 38))}px`);
           pagesElement.style.setProperty('--afterimage-proof-metadata-gap', `${Math.round(clamp(height * 0.036, 28, 40))}px`);
           pagesElement.style.setProperty('--afterimage-journal-title-size', `${Math.round(clamp(height * 0.068, 40, 70))}px`);
-          pagesElement.style.setProperty('--afterimage-journal-copy-gap', `${Math.round(clamp(height * 0.034, 20, 36))}px`);
           pagesElement.style.setProperty('--afterimage-journal-metadata-gap', `${Math.round(clamp(height * 0.032, 18, 34))}px`);
-          pagesElement.style.setProperty('--afterimage-journal-footer-gap', `${Math.round(clamp(height * 0.04, 22, 42))}px`);
           pagesElement.style.setProperty('--afterimage-journal-method-title-size', `${Math.round(clamp(height * 0.021, 16, 20))}px`);
           pagesElement.style.setProperty('--afterimage-journal-row-padding', `${Math.round(clamp(height * 0.009, 5, 9))}px`);
           pagesElement.style.setProperty('--afterimage-corner-size', `${Math.round(clamp(Math.min(width, height) * 0.13, 76, 128))}px`);
@@ -1361,26 +1359,27 @@ function AfterimagePressPage() {
         </Box>
 
         <Box id="journal" data-book-spread="true" data-active={activeChapterIndex === 4 ? 'true' : undefined} component="section" aria-labelledby="journal-title" sx={getSpreadLayerSx(4)}>
-          <Box data-flip-page="true" data-turn-page="9" sx={{ ...pageSx, display: 'flex', flexDirection: 'column' }}>
-            <SectionLabel number="04">Marginal Notes</SectionLabel>
-            <Typography
-              id="journal-title"
-              component="h2"
-              aria-label="How We Read the Remains"
-              {...koTitle('How We Read the Remains')}
-              sx={{ fontFamily: 'var(--font-display)', fontSize: 'var(--afterimage-journal-title-size, 4.4rem)', lineHeight: 0.88, letterSpacing: '-0.045em' }}
-            >
-              How We Read
-              <Box component="span" sx={{ display: 'block', ml: { xs: 4, md: 8 }, fontStyle: 'italic' }}>the Remains</Box>
-            </Typography>
-            <Typography sx={{ mt: 'var(--afterimage-journal-copy-gap, 36px)', maxWidth: '34ch', color: '#3c3a35', fontSize: '0.84rem', lineHeight: 1.68 }} {...koTitle('Notes from the editorial desk are kept with their doubts intact. Sources are checked, questions are left open, and captions are set before press.')}>
+          <Box data-flip-page="true" data-turn-page="9" sx={{ ...pageSx, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+            <Box>
+              <SectionLabel number="04">Marginal Notes</SectionLabel>
+              <Typography
+                id="journal-title"
+                component="h2"
+                aria-label="How We Read the Remains"
+                {...koTitle('How We Read the Remains')}
+                sx={{ fontFamily: 'var(--font-display)', fontSize: 'var(--afterimage-journal-title-size, 4.4rem)', lineHeight: 0.88, letterSpacing: '-0.045em' }}
+              >
+                How We Read
+                <Box component="span" sx={{ display: 'block', ml: { xs: 4, md: 8 }, fontStyle: 'italic' }}>the Remains</Box>
+              </Typography>
+            </Box>
+            <Typography sx={{ maxWidth: '58ch', color: '#3c3a35', fontSize: '0.84rem', lineHeight: 1.68 }} {...koTitle('Notes from the editorial desk are kept with their doubts intact. Sources are checked, questions are left open, and captions are set before press.')}>
               Notes from the editorial desk are kept with their doubts intact. Sources are checked, questions are left open, and captions are set before press.
             </Typography>
             <MetadataGrid
               columns={2}
               items={institutionalRecords.slice(0, 4)}
               sx={{
-                mt: 'var(--afterimage-journal-metadata-gap, 34px)',
                 maxWidth: 520,
                 '& > .MuiBox-root': {
                   p: 0.9,
@@ -1391,7 +1390,7 @@ function AfterimagePressPage() {
                 },
               }}
             />
-            <Box sx={{ mt: 'auto', pt: 'var(--afterimage-journal-footer-gap, 42px)', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1, maxWidth: 360 }}>
+            <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1, maxWidth: 360 }}>
               {['Source Record', 'Interpretive Question', 'Editorial Decision'].map((label) => (
                 <Typography key={label} sx={{ ...metaSx, borderTop: '1px solid rgba(5,5,5,0.35)', pt: 0.8, lineHeight: 1.22 }} {...koTitle(label)}>
                   {label}
