@@ -1466,7 +1466,7 @@ function AfterimagePressPage() {
               component="h2"
               className="afterimage-reveal"
               {...koTitle('Filed after the issue goes to press.')}
-              sx={{ maxWidth: '11ch', fontFamily: 'var(--font-display)', fontSize: 'clamp(2.4rem, 5vw, 5.6rem)', lineHeight: 0.9, letterSpacing: '-0.045em' }}
+              sx={{ maxWidth: '11ch', fontFamily: 'var(--font-display)', fontSize: 'var(--afterimage-index-title-size, 5rem)', lineHeight: 0.9, letterSpacing: '-0.04em' }}
             >
               Filed after the issue goes to press.
             </Typography>
