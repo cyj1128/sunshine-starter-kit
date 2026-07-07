@@ -9,6 +9,12 @@
       "autoPort": true
     },
     {
+      "name": "dev-5174",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "--host", "0.0.0.0", "--port", "5174"],
+      "port": 5174
+    },
+    {
       "name": "dev-turnjs-restore",
       "runtimeExecutable": "bash",
       "runtimeArgs": ["-c", "cd /Users/seomahyeog/Desktop/vibecoding/sunshine-starter-kit-turnjs-restore && npx vite --port 5182"],

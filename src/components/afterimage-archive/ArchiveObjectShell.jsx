@@ -1,10 +1,13 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 
+import { AnimatePresence } from 'framer-motion';
+
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
+import ArchivePaperReader from './ArchivePaperReader';
 import BlueprintCaseObject from './BlueprintCaseObject';
 import BookObject from './BookObject';
 import EnvelopeObject from './EnvelopeObject';
@@ -16,6 +19,9 @@ import RecordModal from './RecordModal';
 import { decorateFilmRecords } from './filmRecordFrames';
 import useArchiveObjectState from './useArchiveObjectState';
 import { colors, durations, easing, layout, metaTextSx, openingDurations, shadows } from './archiveTokens';
+
+/** film 은 다른 컬렉션(Empty Rooms/Departure)과 통일된 전면 종이 리더를 사용한다 */
+const paperReaderTypes = new Set(['film']);
 
 /** objectType → 오브젝트 컴포넌트 (08_IMPLEMENTATION_NOTES.md objectMap) */
 const objectMap = {
@@ -30,7 +36,6 @@ const objectMap = {
 /** objectType → 모달 본문 우선순위 (08_IMPLEMENTATION_NOTES.md Modal Reader) */
 const modalLayoutMap = {
   'book': 'mixed',
-  'film': 'mixed',
   'blueprint-case': 'image-first',
   'envelope': 'text-first',
   'map-tube': 'image-first',
@@ -202,21 +207,33 @@ function ArchiveObjectShell({ collection, objectType, initialState = 'idle' }) {
         </Box>
       )}
 
-      {/* 공유 Modal Reader — 닫으면 opened 상태로 복귀 */}
-      <RecordModal
-        record={selectedRecord}
-        collection={collection}
-        isOpen={archive.state === 'record_view' && Boolean(selectedRecord)}
-        onClose={archive.closeRecord}
-        onPrev={selectedIndex > 0 ? () => archive.selectRecord(records[selectedIndex - 1].id) : undefined}
-        onNext={
-          selectedIndex >= 0 && selectedIndex < records.length - 1
-            ? () => archive.selectRecord(records[selectedIndex + 1].id)
-            : undefined
-        }
-        variant={modalVariantMap[resolvedType] ?? 'dark'}
-        contentLayout={modalLayoutMap[resolvedType] ?? 'mixed'}
-      />
+      {/* 공유 리더 — 닫으면 opened 상태로 복귀 */}
+      {paperReaderTypes.has(resolvedType) ? (
+        <AnimatePresence>
+          {archive.state === 'record_view' && selectedRecord && (
+            <ArchivePaperReader
+              document={selectedRecord}
+              collectionLabel={collection.title}
+              onClose={archive.closeRecord}
+            />
+          )}
+        </AnimatePresence>
+      ) : (
+        <RecordModal
+          record={selectedRecord}
+          collection={collection}
+          isOpen={archive.state === 'record_view' && Boolean(selectedRecord)}
+          onClose={archive.closeRecord}
+          onPrev={selectedIndex > 0 ? () => archive.selectRecord(records[selectedIndex - 1].id) : undefined}
+          onNext={
+            selectedIndex >= 0 && selectedIndex < records.length - 1
+              ? () => archive.selectRecord(records[selectedIndex + 1].id)
+              : undefined
+          }
+          variant={modalVariantMap[resolvedType] ?? 'dark'}
+          contentLayout={modalLayoutMap[resolvedType] ?? 'mixed'}
+        />
+      )}
     </Box>
   );
 }

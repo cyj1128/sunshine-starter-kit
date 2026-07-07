@@ -13,46 +13,90 @@
   "records": [
     {
       "id": "signal-lost-record-01",
-      "title": "Record 01",
+      "title": "The tide logged before the signal cut",
+      "label": "Record 01",
       "type": "mixed",
-      "body": "Placeholder archival text for Signal Lost. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
       "image": "/assets/afterimage/signal-lost/record-01.jpg",
       "meta": {
         "collection": "Signal Lost",
         "index": 1
+      },
+      "record": {
+        "reference": "AIP-SL-01 / roll 135, frame 1",
+        "recovered": "Breakwater, listening post shoreline",
+        "dated": "Logged the night reception failed",
+        "body": [
+          "Every shift at the listening post began the same way: the operator walked the breakwater at dusk, framed the tideline, and wound the film forward by exactly one frame before climbing back to the receiver. Thirty-one nights of that habit are unaccounted for. This is the only frame recovered from all of them.",
+          { "type": "quote", "text": "“22:04 — signal weak, tide past the third stone. 22:11 — signal gone. Will note the water level regardless.”" },
+          "The print shows the water at the third stone, exactly as the log describes it. Whether the entry was written before the shutter or after, the file does not say."
+        ],
+        "closing": "Archivist’s note — the third stone has since been removed in a harbor repair; no photograph exists to confirm which one it was."
       }
     },
     {
       "id": "signal-lost-record-02",
-      "title": "Record 02",
+      "title": "The room the receiver kept warm",
+      "label": "Record 02",
       "type": "mixed",
-      "body": "Placeholder archival text for Signal Lost. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
       "image": "/assets/afterimage/signal-lost/record-02.jpg",
       "meta": {
         "collection": "Signal Lost",
         "index": 2
+      },
+      "record": {
+        "reference": "AIP-SL-02 / roll 135, frame 2",
+        "recovered": "Listening post, upper room, window facing the water",
+        "dated": "Same week as the final log entry",
+        "body": [
+          "The receiver ran on a valve that never fully cooled, and the operator left the window cracked through every season rather than switch it off. The curtain in this frame was never still for long.",
+          { "type": "quote", "text": "“Left the set warm in case it comes back. If it does not, someone should still water the plant on the sill.”" },
+          "The bottle on the sill held ink, not water, and the plant named in the note has never been located in any inventory of the room."
+        ],
+        "closing": "Archivist’s note — the receiver was found switched on, dial unmoved, three months after this frame was exposed."
       }
     },
     {
       "id": "signal-lost-record-03",
-      "title": "Record 03",
+      "title": "The alley that carried the aerial wire",
+      "label": "Record 03",
       "type": "mixed",
-      "body": "Placeholder archival text for Signal Lost. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
       "image": "/assets/afterimage/signal-lost/record-03.jpg",
       "meta": {
         "collection": "Signal Lost",
         "index": 3
+      },
+      "record": {
+        "reference": "AIP-SL-03 / roll 135, frame 3",
+        "recovered": "Rear lane behind the listening post, aerial mast anchor",
+        "dated": "Undated, roll 135",
+        "body": [
+          "The aerial wire ran from the mast on the roof down through this alley to a junction box bricked into the wall, spliced there sometime before anyone currently on staff arrived. The bicycle belonged to whoever carried the written logs to the relay station twice a day — the wire carried the signal, but the paper still had to walk.",
+          { "type": "quote", "text": "“Relay boy late again, twenty minutes. Says the ivy is pulling the box off the wall. Nobody has authorized its removal.”" },
+          "The ivy named in the memo is visible over the junction box in this frame, already thick enough to hide the splice."
+        ],
+        "closing": "Archivist’s note — no name for the relay boy appears anywhere in the post’s surviving paperwork."
       }
     },
     {
       "id": "signal-lost-record-04",
-      "title": "Record 04",
+      "title": "The frame exposed after the signal cut",
+      "label": "Record 04",
       "type": "mixed",
-      "body": "Placeholder archival text for Signal Lost. Replace this with final copy. This record should feel like a recovered fragment, not a generic description.",
       "image": "/assets/afterimage/signal-lost/record-04.jpg",
       "meta": {
         "collection": "Signal Lost",
         "index": 4
+      },
+      "record": {
+        "reference": "AIP-SL-04 / roll 135, frame 4 — final",
+        "recovered": "Final frame, roll 135, canister sealed unevenly",
+        "dated": "Developed six years after recovery",
+        "body": [
+          "This is the last frame on the roll, and the only one the lab could not fully rescue. The canister had been sealed in a hurry — light had gotten in along one edge before it was closed again — and the image beneath the leak shows only branches, or perhaps a screen, and a brightness with no clear source.",
+          { "type": "quote", "text": "“—the same frequency, nothing behind it now. Rewound the roll before I could think better of it.”" },
+          "Whether this frame was exposed before the light leak or because of it is a question the lab notes decline to answer."
+        ],
+        "closing": "Archivist’s note — this is the last item recovered from the post. No frame 05 exists."
       }
     }
   ]

@@ -136,17 +136,17 @@ Vibe Dictionary 텍소노미 v0.4 기반 분류. 번호는 텍소노미 카테�
 ### 공유 인프라
 
 - DetailPageHeader: 모든 컬렉션 상세/체험 페이지 공유 헤더. "AFTERIMAGE PRESS" 홈 링크 + "INDEX" + 닫기(X) 버튼, static/fixed 포지셔닝 지원 (`components/afterimage-archive/DetailPageHeader.jsx`)
-- ArchiveObjectShell: Archive Pattern 공유 래퍼. objectType → 오브젝트/모달 레이아웃 매핑, ESC 처리, 모바일 폴백 (`components/afterimage-archive/ArchiveObjectShell.jsx`)
+- ArchiveObjectShell: Archive Pattern 공유 래퍼. objectType → 오브젝트/리더 매핑(film 은 ArchivePaperReader, 나머지는 RecordModal), ESC 처리, 모바일 폴백 (`components/afterimage-archive/ArchiveObjectShell.jsx`)
 - useArchiveObjectState: 7-state 상태 머신 훅, opening 완료 전 클릭 잠금 (`components/afterimage-archive/useArchiveObjectState.js`)
-- RecordModal: 공유 모달 리더. dark/paper variant, mixed/text-first/image-first 레이아웃, ESC+backdrop+close 3종 닫기 (`components/afterimage-archive/RecordModal.jsx`)
-- ArchivePaperReader: 공유 종이 기록물 리더. 좌측 정렬 아카이브 조판(메타 헤더→표제→회수 정보→본문 문단/인용→아키비스트 노트→푸터), 내부 스크롤, ESC+backdrop+close 3종 닫기. 가방(/briefcase)·봉투(departure) 체험 페이지가 사용 (`components/afterimage-archive/ArchivePaperReader.jsx`)
+- RecordModal: 공유 모달 리더. dark/paper variant, mixed/text-first/image-first 레이아웃, ESC+backdrop+close 3종 닫기. film 을 제외한 objectType 이 사용 (`components/afterimage-archive/RecordModal.jsx`)
+- ArchivePaperReader: 공유 종이 기록물 리더. 좌측 정렬 아카이브 조판(메타 헤더→표제→회수 정보→본문 문단/인용→아키비스트 노트→푸터), 내부 스크롤, ESC+backdrop+close 3종 닫기. 가방(/briefcase)·봉투(departure) 체험 페이지 + ArchiveObjectShell 의 film objectType(signal-lost)이 사용 (`components/afterimage-archive/ArchivePaperReader.jsx`)
 - archiveTokens: 디자인/모션 토큰 모듈 (JSON 원천) (`components/afterimage-archive/archiveTokens.js`)
 - ObjectHitLayer / ArchiveRecordImage / RecordListFallback / ObjectGlyph: 클릭 레이어, placeholder 이미지, 모바일 세로 리스트, 카드 미니어처
 
 ### 오브젝트 + 브라우저 (objectType 별)
 
 - BookObject + BookPageBrowser: 책 표지 회전 → 목차 (last-summer)
-- FilmCanisterObject + FilmStripBrowser: 뚜껑 회전 → 수평 필름 슬라이더 (signal-lost)
+- FilmCanisterObject + FilmStripBrowser: 뚜껑 회전 → 수평 필름 슬라이더, 프레임 hotspot hover 는 은은한 밝기/테두리 피드백만 (signal-lost)
 - BlueprintCaseObject + BlueprintHotspotBrowser: 도면 펼침 → 핫스팟 (empty-rooms)
 - EnvelopeObject + LetterStackBrowser: 플랩 회전 → 편지 스택, paper 모달 (departure)
 - MapTubeObject + MapMarkerBrowser: 지도 풀림 → 위치 마커 (unknown-coast)

@@ -4,7 +4,7 @@ import Typography from '@mui/material/Typography';
 
 import filmCanisterImage from '../../../img/2/2-canister.png';
 import filmStripImage from '../../../img/2/2.png';
-import { filmRecordHotspots, getFilmFrameBackgroundSx } from './filmRecordFrames';
+import { filmRecordHotspots } from './filmRecordFrames';
 import ObjectHitLayer from './ObjectHitLayer';
 import { colors, durations, easing, metaTextSx, shadows } from './archiveTokens';
 
@@ -146,50 +146,13 @@ function FilmCanisterObject({
                   height: toPercent(hotspot.height),
                   overflow: 'hidden',
                   bgcolor: 'transparent',
-                  transition: `transform ${durations.hover}ms ${easing.metal}, filter ${durations.hover}ms ${easing.metal}`,
+                  transition: `filter ${durations.hover}ms ${easing.metal}, border-color ${durations.hover}ms ${easing.metal}`,
                   filter: 'brightness(1)',
-                  transformOrigin: 'center',
                   border: '1px solid transparent',
-                  isolation: 'isolate',
-                  '&::after': {
-                    content: '""',
-                    position: 'absolute',
-                    inset: 0,
-                    ...getFilmFrameBackgroundSx(index),
-                    filter: 'grayscale(100%) contrast(1.06) brightness(1.04)',
-                    opacity: 0,
-                    transform: 'scale(1.01)',
-                    transformOrigin: 'center',
-                    transition: `opacity ${durations.hover}ms ${easing.metal}, transform ${durations.hover}ms ${easing.metal}, filter ${durations.hover}ms ${easing.metal}, box-shadow ${durations.hover}ms ${easing.metal}`,
-                    boxShadow: 'inset 0 0 0 0 rgba(232,223,207,0)',
-                    pointerEvents: 'none',
-                  },
-                  '&::before': {
-                    content: '""',
-                    position: 'absolute',
-                    inset: 0,
-                    background:
-                      'linear-gradient(180deg, rgba(232,223,207,0.05), transparent 28%, transparent 74%, rgba(8,7,6,0.2))',
-                    opacity: 0,
-                    transition: `opacity ${durations.hover}ms ${easing.metal}`,
-                    pointerEvents: 'none',
-                    zIndex: 1,
-                  },
                   '&:hover, &:focus-visible': {
-                    transform: 'scale(1.01)',
-                    filter: 'brightness(1.03)',
+                    filter: 'brightness(1.05)',
                     outline: 'none',
-                    zIndex: 2,
                     borderColor: 'rgba(232,223,207,0.26)',
-                  },
-                  '&:hover::before, &:focus-visible::before, &:active::before': {
-                    opacity: 1,
-                  },
-                  '&:hover::after, &:focus-visible::after, &:active::after': {
-                    opacity: 1,
-                    transform: 'scale(1.12)',
-                    filter: 'grayscale(100%) contrast(1.16) brightness(1.13)',
-                    boxShadow: 'inset 0 0 0 1px rgba(232,223,207,0.18)',
                   },
                 }}
               />
