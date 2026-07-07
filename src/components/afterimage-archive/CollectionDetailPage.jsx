@@ -1,8 +1,7 @@
 import { useEffect } from 'react';
-import { Link as RouterLink, Navigate, useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
 
 import Box from '@mui/material/Box';
-import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
@@ -38,8 +37,7 @@ const collectionExperienceCopy = {
  * CollectionDetailPage 컴포넌트 — /collections/:slug
  *
  * 컬렉션 상세 페이지 (02_ROUTE_MAP.json CollectionDetailPage).
- * slug 로 컬렉션 데이터를 찾아 ArchiveObjectShell 에 연결하고,
- * 이전/다음 컬렉션 내비게이션을 제공한다.
+ * slug 로 컬렉션 데이터를 찾아 ArchiveObjectShell 에 연결한다.
  *
  * Props: 없음 (라우트 파라미터 :slug 사용)
  *
@@ -61,8 +59,6 @@ function CollectionDetailPage({ collectionSlug, initialArchiveState = 'idle' }) 
   }
 
   const orderIndex = collectionOrder.findIndex((item) => item.slug === slug);
-  const prevCollection = orderIndex > 0 ? collectionOrder[orderIndex - 1] : null;
-  const nextCollection = orderIndex < collectionOrder.length - 1 ? collectionOrder[orderIndex + 1] : null;
   const eyebrow = `COLLECTION ${String(orderIndex + 1).padStart(2, '0')}`;
   const experienceCopy = collectionExperienceCopy[slug] ?? {
     cardLabel: `OBJECT ${String(orderIndex + 1).padStart(2, '0')}`,
@@ -136,44 +132,6 @@ function CollectionDetailPage({ collectionSlug, initialArchiveState = 'idle' }) 
             <Box sx={{ display: 'grid', alignContent: 'center', gap: 2, minHeight: { lg: 420 } }}>{introPanel}</Box>
           </>
         )}
-      </Box>
-
-      <Box sx={{ maxWidth: layout.maxWidth, mx: 'auto', px: { xs: 2, md: 4 }, pb: { xs: 3, md: 5 } }}>
-        <Box
-          component="footer"
-          sx={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            gap: 2,
-            pt: 2,
-            borderTop: `1px solid ${colors.line}`,
-          }}
-        >
-          {prevCollection ? (
-            <Link
-              component={RouterLink}
-              to={`/collections/${prevCollection.slug}`}
-              underline="none"
-              sx={{ ...metaTextSx, color: colors.muted, '&:hover': { color: colors.paper } }}
-            >
-              ← {prevCollection.title}
-            </Link>
-          ) : (
-            <Box />
-          )}
-          {nextCollection ? (
-            <Link
-              component={RouterLink}
-              to={`/collections/${nextCollection.slug}`}
-              underline="none"
-              sx={{ ...metaTextSx, color: colors.muted, '&:hover': { color: colors.paper } }}
-            >
-              {nextCollection.title} →
-            </Link>
-          ) : (
-            <Box />
-          )}
-        </Box>
       </Box>
     </Box>
   );

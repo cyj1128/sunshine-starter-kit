@@ -140,13 +140,11 @@ function FilmCanisterObject({
                   height: toPercent(hotspot.height),
                   overflow: 'hidden',
                   bgcolor: 'transparent',
-                  transition: `filter ${durations.hover}ms ${easing.metal}, border-color ${durations.hover}ms ${easing.metal}`,
+                  transition: `filter ${durations.hover}ms ${easing.metal}`,
                   filter: 'brightness(1)',
-                  border: '1px solid transparent',
                   '&:hover, &:focus-visible': {
                     filter: 'brightness(1.05)',
                     outline: 'none',
-                    borderColor: 'rgba(232,223,207,0.26)',
                   },
                 }}
               />
