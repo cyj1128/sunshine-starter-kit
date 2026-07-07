@@ -100,6 +100,22 @@ All spacing derives from a 4px base.
 - **Accessibility**: each document is a button with aria-label and visible focus.
 - **Motion**: paper highlight uses opacity, transform, and box-shadow.
 
+### Map Record Hotspot
+
+- **Structure**: tight invisible button targets over printed map record markers.
+- **Variants**: numbered coast records.
+- **States**: default and hover remain visually unboxed; activation is indicated by the pointer cursor and the record detail panel. Keyboard focus uses a small hairline outline.
+- **Accessibility**: each record marker is a button with aria-label and aria-pressed state.
+- **Motion**: no layout motion on the map itself; record detail changes carry the interaction feedback.
+
+### Record Detail Panel
+
+- **Structure**: square archival panel opened from a record marker or record tile, with a square image bay, title, one-line body, index metadata, and previous/next/close controls.
+- **Variants**: Unknown Coast records 01-04.
+- **States**: open, adjacent navigation, close, keyboard escape.
+- **Accessibility**: dialog role with labelled heading; close and navigation are keyboard reachable.
+- **Motion**: panel appears without layout motion; the map remains visually stable underneath.
+
 ## 6. Motion & Interaction
 
 ### Timing

@@ -7,6 +7,7 @@ import BriefcaseLandingPage from './components/afterimage-archive/BriefcaseLandi
 import CollectionDetailPage from './components/afterimage-archive/CollectionDetailPage';
 import EnvelopeExperiencePage from './components/afterimage-archive/EnvelopeExperiencePage';
 import SignalLostExperiencePage from './components/afterimage-archive/SignalLostExperiencePage';
+import UnknownCoastExperiencePage from './components/afterimage-archive/UnknownCoastExperiencePage';
 import AfterimagePressPage from './components/templates/AfterimagePressPage';
 import { afterimageTheme as theme } from './styles/themes';
 
@@ -21,6 +22,7 @@ function App() {
           <Route path="/collections/last-summer" element={<AfterimagePressPage />} />
           <Route path="/collections/signal-lost" element={<SignalLostExperiencePage />} />
           <Route path="/collections/departure" element={<EnvelopeExperiencePage />} />
+          <Route path="/collections/unknown-coast" element={<UnknownCoastExperiencePage />} />
           <Route path="/press" element={<AfterimagePressPage />} />
           <Route path="/collections" element={<Navigate to="/" replace />} />
           <Route path="/collections/:slug" element={<CollectionDetailPage />} />
