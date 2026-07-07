@@ -13,25 +13,25 @@ import DetailPageHeader from './DetailPageHeader';
 
 const collectionExperienceCopy = {
   'signal-lost': {
-    eyebrow: 'CANISTER READY · REVEAL RECORDS',
+    eyebrow: 'CANISTER READY',
     cardLabel: 'CANISTER 02',
     cardTitle: 'Light returns frame by frame.',
     cardDetail: 'Click the film canister to pull the strip forward and inspect each recovered record.',
   },
   'empty-rooms': {
-    eyebrow: 'CASE READY · REVEAL PLANS',
+    eyebrow: 'CASE READY',
     cardLabel: 'CASE 03',
     cardTitle: 'Plans surface where the rooms gave out.',
     cardDetail: 'Open the blueprint case to reveal the floor record and follow each marked fragment.',
   },
   'unknown-coast': {
-    eyebrow: 'MAP TUBE READY · READ MARKERS',
+    eyebrow: 'MAP TUBE READY',
     cardLabel: 'CHART 05',
     cardTitle: 'The shoreline opens by marker.',
     cardDetail: 'Uncap the map tube, unroll the sheet, and read each location through its remaining notes.',
   },
   'echoes': {
-    eyebrow: 'FRAME READY · OPEN ANNOTATIONS',
+    eyebrow: 'FRAME READY',
     cardLabel: 'FRAME 06',
     cardTitle: 'The image sharpens under attention.',
     cardDetail: 'Approach the framed afterimage to reveal annotation points and open each surviving note.',
@@ -68,7 +68,7 @@ function CollectionDetailPage({ collectionSlug, initialArchiveState = 'idle' }) 
   const prevCollection = orderIndex > 0 ? collectionOrder[orderIndex - 1] : null;
   const nextCollection = orderIndex < collectionOrder.length - 1 ? collectionOrder[orderIndex + 1] : null;
   const experienceCopy = collectionExperienceCopy[slug] ?? {
-    eyebrow: 'ARCHIVE OBJECT · REVEAL RECORDS',
+    eyebrow: 'ARCHIVE OBJECT',
     cardLabel: `OBJECT ${String(orderIndex + 1).padStart(2, '0')}`,
     cardTitle: `${collection.title} opens into its record set.`,
     cardDetail: collection.description,
