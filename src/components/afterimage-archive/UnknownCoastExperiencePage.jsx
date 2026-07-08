@@ -17,7 +17,18 @@ const unknownCoastRecords = [
     label: '01 RECORD 01',
     title: 'Pressure latitude',
     detail: 'The first mark keeps a coast the paper remembers after the witness forgets it.',
-    body: 'A blind coordinate is preserved because pressure outlasted sight.',
+    imageCaption: 'Plate: chart 5, mark 01 — survey reticle only, no exposure recovered.',
+    record: {
+      reference: 'AIP-C04 / chart 5, mark 01',
+      recovered: 'Barometer log, survey launch (name effaced)',
+      dated: 'First anchorage, season unrecorded',
+      body: [
+        'The survey never saw the coast it charted here. Fog held for the length of the anchorage, and the only instrument that kept working was the barometer. The surveyor plotted the shoreline from pressure alone — every fall in the glass read as land rising somewhere ahead, unseen.',
+        { type: 'quote', text: '“No sight since the fourth day. Charting by the weight of air. If the coast is where the needle says, we will strike it before we ever see it.”' },
+        'The latitude was inked; the longitude was left in pencil. Pencil is what the archive loses first, so the coordinate survives on one axis only. The coast is remembered as a pressure, not a place.',
+      ],
+      closing: 'Archivist’s note — the pressure log outlasted the launch’s own name, which appears nowhere in the recovered pages.',
+    },
     left: 29.15,
     top: 29.25,
     width: 8.9,
@@ -28,7 +39,18 @@ const unknownCoastRecords = [
     label: '02 RECORD 02',
     title: 'Blank water index',
     detail: 'The second mark names the drift where the map admits its scale has failed.',
-    body: 'The archive keeps this blank because absence is the only remaining shoreline.',
+    imageCaption: 'Plate: chart 5, mark 02 — index rectangle left deliberately blank.',
+    record: {
+      reference: 'AIP-C04 / chart 5, mark 02',
+      recovered: 'Index margin, chart 5',
+      dated: 'Second anchorage',
+      body: [
+        'Where a second landmark should be indexed, the surveyor drew a rectangle and left it empty. The margin note says only that the water here refused a scale: soundings came back different at every cast, as though the bottom were moving faster than the line could fall.',
+        { type: 'quote', text: '“Sounded the same drift nine times. Nine depths. I will not average them into a single lie. Let the index stay blank.”' },
+        'The blank was preserved exactly — blank — when the chart was filed. It is catalogued not as missing data but as the one honest mark on the sheet.',
+      ],
+      closing: 'Archivist’s note — the press has declined every later request to “complete” the index.',
+    },
     left: 46.9,
     top: 44.9,
     width: 9.3,
@@ -39,7 +61,18 @@ const unknownCoastRecords = [
     label: '03 RECORD 03',
     title: 'Broken witness line',
     detail: 'The third mark preserves a testimony that stops before it can become a harbor.',
-    body: 'Its line is filed as evidence of a place that refused to finish being named.',
+    imageCaption: 'Plate: chart 5, mark 03 — inked coastline breaks mid-curve.',
+    record: {
+      reference: 'AIP-C04 / chart 5, mark 03',
+      recovered: 'Witness deposition, folded inside the tube',
+      dated: 'Filed after the survey returned short-handed',
+      body: [
+        'The third mark follows a coastline drawn from a single deposition. A crewman described a harbor he swore he had rowed into — a stone mole, a bell, a lit window — and the cartographer inked it as fast as he spoke. The line stops mid-curve, exactly where the witness stopped talking.',
+        { type: 'quote', text: '“There was a bell. There was a window with a light still in it. I was going to say whose — ”  [deposition ends]' },
+        'No harbor answering the description has been found on any later chart. The line is kept as evidence of a place that refused to finish being named.',
+      ],
+      closing: 'Archivist’s note — the crewman appears in the manifest at departure and not at return.',
+    },
     left: 59.6,
     top: 33.2,
     width: 9.4,
@@ -50,7 +83,18 @@ const unknownCoastRecords = [
     label: '04 RECORD 04',
     title: 'Current after page',
     detail: 'The fourth mark follows the lower contour where land turns into editorial absence.',
-    body: 'The last coordinate is accepted as a current, not a border.',
+    imageCaption: 'Plate: chart 5, mark 04 — arrows run off the trimmed lower edge.',
+    record: {
+      reference: 'AIP-C04 / chart 5, mark 04 — final',
+      recovered: 'Lower margin, where the sheet was trimmed to the tube',
+      dated: 'Last entry before the tube was sealed',
+      body: [
+        'The fourth mark sits on the lower contour, where the surveyor stopped drawing land and began drawing water leaving. The final strokes are not a coastline but a current — arrows running off the trimmed edge of the sheet, past where the paper was cut to fit the tube.',
+        { type: 'quote', text: '“Land ends here, or the paper does. Following the set of the current instead. It goes somewhere the page cannot.”' },
+        'The archive accepts the last coordinate as a current, not a border. What lay beyond the trimmed edge was never charted, and the tube was sealed the same day.',
+      ],
+      closing: 'Archivist’s note — this is the last mark on chart 5. The coast was never resurveyed.',
+    },
     left: 69.05,
     top: 50.95,
     width: 9.35,
@@ -110,38 +154,89 @@ function UnknownCoastRecordPanel({ record, recordNumber, onClose, onPrevious, on
           </Typography>
         </Box>
 
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'minmax(260px, 0.8fr) 1fr' }, gap: { xs: 2, md: 3 }, p: { xs: 2, md: 3 } }}>
-          <Box
-            sx={{
-              position: 'relative',
-              aspectRatio: '1 / 1',
-              bgcolor: 'rgba(232,223,207,0.9)',
-              border: `1px solid ${colors.line}`,
-              overflow: 'hidden',
-              color: 'rgba(39,35,27,0.55)',
-              '&::before, &::after': {
-                content: '""',
-                position: 'absolute',
-                bgcolor: 'rgba(39,35,27,0.18)',
-              },
-              '&::before': { left: '50%', top: 0, width: '1px', height: '100%' },
-              '&::after': { left: 0, top: '50%', width: '100%', height: '1px' },
-            }}
-          >
-            <Box sx={{ position: 'absolute', inset: '23%', border: '1px solid rgba(39,35,27,0.35)', borderRadius: '50%' }} />
-            <Typography sx={{ ...metaTextSx, position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)', color: 'rgba(39,35,27,0.62)', fontSize: '0.78rem', whiteSpace: 'nowrap' }}>
-              RECORD IMAGE
-            </Typography>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'minmax(240px, 0.72fr) 1fr' }, gap: { xs: 2, md: 3 }, p: { xs: 2, md: 3 } }}>
+          <Box sx={{ alignSelf: 'start' }}>
+            <Box
+              sx={{
+                position: 'relative',
+                aspectRatio: '1 / 1',
+                bgcolor: 'rgba(232,223,207,0.9)',
+                border: `1px solid ${colors.line}`,
+                overflow: 'hidden',
+                color: 'rgba(39,35,27,0.55)',
+                '&::before, &::after': {
+                  content: '""',
+                  position: 'absolute',
+                  bgcolor: 'rgba(39,35,27,0.18)',
+                },
+                '&::before': { left: '50%', top: 0, width: '1px', height: '100%' },
+                '&::after': { left: 0, top: '50%', width: '100%', height: '1px' },
+              }}
+            >
+              <Box sx={{ position: 'absolute', inset: '23%', border: '1px solid rgba(39,35,27,0.35)', borderRadius: '50%' }} />
+              <Typography sx={{ ...metaTextSx, position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)', color: 'rgba(39,35,27,0.62)', fontSize: '0.78rem', whiteSpace: 'nowrap' }}>
+                RECORD IMAGE
+              </Typography>
+            </Box>
+            {record.imageCaption ? (
+              <Typography sx={{ ...metaTextSx, mt: 1.2, color: colors.muted, fontSize: '0.58rem', lineHeight: 1.5, textTransform: 'none', letterSpacing: '0.02em' }}>
+                {record.imageCaption}
+              </Typography>
+            ) : null}
           </Box>
 
-          <Box sx={{ alignSelf: 'center', minWidth: 0 }}>
+          <Box sx={{ minWidth: 0 }}>
             <Typography sx={{ ...metaTextSx, color: colors.muted }}>{record.label}</Typography>
-            <Typography sx={{ mt: 1.4, fontFamily: fonts.display, fontSize: 'clamp(2.1rem, 5vw, 4.4rem)', fontWeight: 400, lineHeight: 0.95 }}>
+            <Typography sx={{ mt: 1.1, fontFamily: fonts.display, fontSize: 'clamp(1.9rem, 4vw, 3.4rem)', fontWeight: 400, lineHeight: 0.98 }}>
               {record.title}
             </Typography>
-            <Typography sx={{ mt: 2, color: colors.paper, fontSize: { xs: '0.95rem', md: '1.05rem' }, lineHeight: 1.5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-              {record.body}
-            </Typography>
+
+            <Box sx={{ mt: 2, pt: 1.4, borderTop: `1px solid ${colors.line}`, display: 'flex', flexWrap: 'wrap', columnGap: 3, rowGap: 0.5 }}>
+              {record.record?.reference ? (
+                <Typography sx={{ ...metaTextSx, color: colors.muted }}>Reference : {record.record.reference}</Typography>
+              ) : null}
+              {record.record?.recovered ? (
+                <Typography sx={{ ...metaTextSx, color: colors.muted }}>Recovered : {record.record.recovered}</Typography>
+              ) : null}
+              {record.record?.dated ? (
+                <Typography sx={{ ...metaTextSx, color: colors.muted }}>Dated : {record.record.dated}</Typography>
+              ) : null}
+            </Box>
+
+            <Box sx={{ mt: 2, display: 'grid', gap: 1.5 }}>
+              {(record.record?.body ?? []).map((paragraph, index) => {
+                const isQuote = typeof paragraph === 'object' && paragraph.type === 'quote';
+                const text = isQuote ? paragraph.text : paragraph;
+
+                return isQuote ? (
+                  <Typography
+                    key={index}
+                    sx={{
+                      pl: 2,
+                      borderLeft: `1px solid ${colors.line}`,
+                      fontFamily: fonts.display,
+                      fontStyle: 'italic',
+                      fontSize: { xs: '1.05rem', md: '1.18rem' },
+                      lineHeight: 1.6,
+                      color: colors.paper,
+                      maxWidth: '54ch',
+                    }}
+                  >
+                    {text}
+                  </Typography>
+                ) : (
+                  <Typography key={index} sx={{ color: colors.paper, fontSize: { xs: '0.9rem', md: '0.95rem' }, lineHeight: 1.72, maxWidth: '60ch' }}>
+                    {text}
+                  </Typography>
+                );
+              })}
+            </Box>
+
+            {record.record?.closing ? (
+              <Typography sx={{ mt: 2.25, pt: 1.4, borderTop: `1px solid ${colors.line}`, fontFamily: fonts.mono, fontStyle: 'italic', fontSize: '0.74rem', lineHeight: 1.6, color: colors.muted, maxWidth: '64ch' }}>
+                {record.record.closing}
+              </Typography>
+            ) : null}
           </Box>
         </Box>
 
