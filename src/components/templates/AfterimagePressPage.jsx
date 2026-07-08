@@ -1019,8 +1019,8 @@ function AfterimagePressPage() {
               sx={{
                 mt: { xs: 4, md: 'var(--afterimage-top-support-gap, 40px)' },
                 display: 'grid',
-                gridTemplateColumns: { xs: '1fr', sm: '1fr 1.7fr' },
-                gap: 3,
+                gridTemplateColumns: '1fr',
+                gap: { xs: 3, md: 1.25 },
                 borderTop: '1px solid rgba(5,5,5,0.32)',
                 pt: 2,
               }}
@@ -1029,12 +1029,12 @@ function AfterimagePressPage() {
                 <Typography sx={{ ...metaSx, color: '#6b6a64', mb: 1 }} {...koTitle('Imprint Position')}>
                   Imprint Position
                 </Typography>
-                <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: '0.82rem', lineHeight: 1.6 }} {...koTitle('For records that resist binding.')}>
+                <Typography sx={{ fontFamily: 'var(--font-mono, monospace)', fontSize: { xs: '0.82rem', md: '0.74rem' }, lineHeight: 1.45, whiteSpace: { md: 'nowrap' } }} {...koTitle('For records that resist binding.')}>
                   For records that resist binding.
                 </Typography>
               </Box>
               <Box>
-                <Typography sx={{ color: '#2b2b28', fontSize: '0.86rem', lineHeight: 1.7 }} {...koTitle('The press begins where a book can no longer hold its subject. Each issue keeps the trace close to its uncertainty.')}>
+                <Typography sx={{ color: '#2b2b28', fontSize: { xs: '0.86rem', md: '0.58rem' }, lineHeight: { xs: 1.7, md: 1.35 }, whiteSpace: { md: 'nowrap' } }} {...koTitle('The press begins where a book can no longer hold its subject. Each issue keeps the trace close to its uncertainty.')}>
                   The press begins where a book can no longer hold its subject. Each issue keeps the trace close to its uncertainty.
                 </Typography>
                 <Typography sx={{ mt: 1.5, color: '#55534d', fontFamily: 'var(--font-mono, monospace)', fontSize: '0.68rem', lineHeight: 1.5 }}>

@@ -81,7 +81,13 @@ const filmStateLabels = {
  * Example usage:
  * <ArchiveObjectShell collection={collection} />
  */
-function ArchiveObjectShell({ collection, objectType, initialState = 'idle' }) {
+function ArchiveObjectShell({
+  collection,
+  objectType,
+  initialState = 'idle',
+  showStatusBar = true,
+  stageHeightDesktop,
+}) {
   const resolvedType = objectType ?? collection.objectType;
   const isMobile = useMediaQuery('(max-width: 899px)');
   const isReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
@@ -130,49 +136,50 @@ function ArchiveObjectShell({ collection, objectType, initialState = 'idle' }) {
 
   return (
     <Box data-archive-shell={resolvedType} data-archive-state={archive.state} sx={{ width: '100%', minWidth: 0 }}>
-      {/* 상태 표시 + 오브젝트 닫기 */}
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 1.25, minHeight: 34 }}>
-        <Typography sx={{ ...metaTextSx, color: colors.muted }} aria-live="polite">
-          State : {resolvedStateLabels[archive.state]}
-        </Typography>
-        <Box sx={{ flex: 1 }} />
-        <Typography
-          sx={{
-            ...metaTextSx,
-            color: colors.muted,
-            opacity: archive.state === 'idle' || archive.state === 'hover' ? 1 : 0,
-            transition: `opacity ${durations.hover}ms ${easing.soft}`,
-          }}
-        >
-          {openHint}
-        </Typography>
-        <ButtonBase
-          onClick={archive.closeObject}
-          aria-label="오브젝트 닫기"
-          sx={{
-            ...metaTextSx,
-            px: 1.5,
-            py: 0.8,
-            color: colors.paper,
-            border: `1px solid ${colors.line}`,
-            borderRadius: '2px',
-            opacity: archive.state === 'opened' ? 1 : 0,
-            pointerEvents: archive.state === 'opened' ? 'auto' : 'none',
-            transition: `opacity ${durations.hover}ms ${easing.soft}`,
-            '&:hover': { bgcolor: 'rgba(232,223,207,0.1)' },
-            '&:focus-visible': { outline: `1px solid ${colors.paper}`, outlineOffset: '2px' },
-          }}
-        >
-          Close object ✕
-        </ButtonBase>
-      </Box>
+      {showStatusBar ? (
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 1.25, minHeight: 34 }}>
+          <Typography sx={{ ...metaTextSx, color: colors.muted }} aria-live="polite">
+            State : {resolvedStateLabels[archive.state]}
+          </Typography>
+          <Box sx={{ flex: 1 }} />
+          <Typography
+            sx={{
+              ...metaTextSx,
+              color: colors.muted,
+              opacity: archive.state === 'idle' || archive.state === 'hover' ? 1 : 0,
+              transition: `opacity ${durations.hover}ms ${easing.soft}`,
+            }}
+          >
+            {openHint}
+          </Typography>
+          <ButtonBase
+            onClick={archive.closeObject}
+            aria-label="Close archive object"
+            sx={{
+              ...metaTextSx,
+              px: 1.5,
+              py: 0.8,
+              color: colors.paper,
+              border: `1px solid ${colors.line}`,
+              borderRadius: '2px',
+              opacity: archive.state === 'opened' ? 1 : 0,
+              pointerEvents: archive.state === 'opened' ? 'auto' : 'none',
+              transition: `opacity ${durations.hover}ms ${easing.soft}`,
+              '&:hover': { bgcolor: 'rgba(232,223,207,0.1)' },
+              '&:focus-visible': { outline: `1px solid ${colors.paper}`, outlineOffset: '2px' },
+            }}
+          >
+            Close object ✕
+          </ButtonBase>
+        </Box>
+      ) : null}
 
       {/* 오브젝트 스테이지 */}
       <Box
         sx={{
           position: 'relative',
           width: '100%',
-          height: { xs: 'min(430px, 62vh)', md: layout.stageHeightDesktop },
+          height: { xs: 'min(430px, 62vh)', md: stageHeightDesktop ?? layout.stageHeightDesktop },
           bgcolor: colors.surface,
           borderRadius: '2px',
           border: `1px solid ${colors.line}`,

@@ -3,8 +3,8 @@
   "title": "Signal Lost",
   "objectType": "film",
   "pattern": "film-strip-slider",
-  "objectLabel": "필름통",
-  "description": "필름통이 열리고 필름 스트립이 흘러가며 프레임별 사진/기록을 읽는다.",
+  "objectLabel": "film canister",
+  "description": "A canister opens, a strip advances, and each recovered frame reads like a signal returning too late.",
   "assets": {
     "objectClosed": "/assets/afterimage/signal-lost/object-closed.png",
     "objectOpen": "/assets/afterimage/signal-lost/object-open.png",

@@ -132,7 +132,7 @@ function EnvelopeTab({ record, isActive, onPreview, onOpen }) {
         ...metaTextSx,
         justifyContent: 'flex-start',
         px: 1.25,
-        py: 1,
+        py: 0.85,
         color: isActive ? colors.paper : colors.muted,
         border: `1px solid ${isActive ? colors.paper : colors.line}`,
         bgcolor: isActive ? 'rgba(232,223,207,0.09)' : 'transparent',
@@ -181,13 +181,13 @@ function EnvelopeArchivePage() {
   const infoPanel = (
     <>
       <Typography sx={{ ...metaTextSx, color: colors.muted }}>COLLECTION 04</Typography>
-      <Typography component="h1" sx={{ fontFamily: fonts.display, fontSize: 'clamp(2.2rem, 4.2vw, 4rem)', fontWeight: 400, lineHeight: 0.94, letterSpacing: '-0.035em' }}>
+      <Typography component="h1" sx={{ fontFamily: fonts.display, fontSize: 'clamp(2.2rem, 3.35vw, 3.35rem)', fontWeight: 400, lineHeight: 0.94, letterSpacing: '-0.035em' }}>
         A letter that outlived its sender.
       </Typography>
-      <Box sx={{ mt: 1, p: 2, border: `1px solid ${colors.line}`, bgcolor: 'rgba(232,223,207,0.045)' }}>
+      <Box sx={{ mt: 0.75, p: 1.55, border: `1px solid ${colors.line}`, bgcolor: 'rgba(232,223,207,0.045)' }}>
         <Typography sx={{ ...metaTextSx, color: colors.paper }}>{activeRecord?.label ?? 'Record 04-A'}</Typography>
-        <Typography sx={{ mt: 1, fontFamily: fonts.display, fontSize: '1.6rem', lineHeight: 1 }}>{activeRecord?.title ?? 'The departure envelope'}</Typography>
-        <Typography sx={{ mt: 1.25, color: colors.muted, fontSize: '0.9rem', lineHeight: 1.7 }}>
+        <Typography sx={{ mt: 0.85, fontFamily: fonts.display, fontSize: '1.42rem', lineHeight: 1 }}>{activeRecord?.title ?? 'The departure envelope'}</Typography>
+        <Typography sx={{ mt: 1, color: colors.muted, fontSize: '0.84rem', lineHeight: 1.56 }}>
           {activeRecord?.detail ?? 'Sealed on the morning of a departure and returned to no one. It rests under the archive lamp, waiting for its traces to be read.'}
         </Typography>
       </Box>
@@ -236,7 +236,7 @@ function EnvelopeArchivePage() {
           minHeight: '100dvh',
           display: 'grid',
           gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 1fr) 320px' },
-          gap: { xs: 2.5, lg: 3 },
+          gap: { xs: 2.5, lg: 2.5 },
           alignItems: 'center',
           maxWidth: layout.maxWidth,
           mx: 'auto',
@@ -258,7 +258,7 @@ function EnvelopeArchivePage() {
         ) : (
           <>
             {stage}
-            <Box sx={{ display: 'grid', alignContent: 'center', gap: 2, minHeight: { lg: 420 } }}>
+            <Box sx={{ display: 'grid', alignContent: 'center', gap: 1.55, minHeight: { lg: 420 } }}>
               {infoPanel}
               {traceTabs}
             </Box>

@@ -44,7 +44,14 @@ const collectionExperienceCopy = {
  * Example usage:
  * <Route path="/collections/:slug" element={<CollectionDetailPage />} />
  */
-function CollectionDetailPage({ collectionSlug, initialArchiveState = 'idle' }) {
+function CollectionDetailPage({
+  collectionSlug,
+  initialArchiveState = 'idle',
+  showObjectStatusBar = true,
+  showIntroDescription = true,
+  objectStageHeightDesktop,
+  introPanelSx,
+}) {
   const { slug: routeSlug } = useParams();
   const slug = collectionSlug ?? routeSlug;
   const collection = collectionsBySlug[slug];
@@ -67,11 +74,13 @@ function CollectionDetailPage({ collectionSlug, initialArchiveState = 'idle' }) 
   };
 
   const stage = (
-    <ArchiveObjectShell
-      collection={collection}
-      objectType={collection.objectType}
-      initialState={initialArchiveState}
-    />
+      <ArchiveObjectShell
+        collection={collection}
+        objectType={collection.objectType}
+        initialState={initialArchiveState}
+        showStatusBar={showObjectStatusBar}
+        stageHeightDesktop={objectStageHeightDesktop}
+      />
   );
 
   const introPanel = (
@@ -88,9 +97,11 @@ function CollectionDetailPage({ collectionSlug, initialArchiveState = 'idle' }) 
       >
         {collection.title}
       </Typography>
-      <Typography sx={{ color: colors.muted, fontSize: '0.94rem', lineHeight: 1.7, maxWidth: '36ch' }}>
-        {collection.description}
-      </Typography>
+      {showIntroDescription ? (
+        <Typography sx={{ color: colors.muted, fontSize: '0.94rem', lineHeight: 1.7, maxWidth: '36ch' }}>
+          {collection.description}
+        </Typography>
+      ) : null}
       <Box sx={{ mt: 1, p: 2, border: `1px solid ${colors.line}`, bgcolor: 'rgba(232,223,207,0.045)' }}>
         <Typography sx={{ ...metaTextSx, color: colors.paper }}>{experienceCopy.cardLabel}</Typography>
         <Typography sx={{ mt: 1, fontFamily: fonts.display, fontSize: '1.6rem', lineHeight: 1 }}>
@@ -129,7 +140,7 @@ function CollectionDetailPage({ collectionSlug, initialArchiveState = 'idle' }) 
         ) : (
           <>
             {stage}
-            <Box sx={{ display: 'grid', alignContent: 'center', gap: 2, minHeight: { lg: 420 } }}>{introPanel}</Box>
+            <Box sx={{ display: 'grid', alignContent: 'center', gap: 2, minHeight: { lg: 420 }, ...introPanelSx }}>{introPanel}</Box>
           </>
         )}
       </Box>

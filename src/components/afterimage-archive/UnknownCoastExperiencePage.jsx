@@ -536,13 +536,13 @@ function UnknownCoastArchivePage() {
             })}
           </Box>
 
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 380px) minmax(0, 1fr)' }, gap: { xs: 1.5, lg: 2 }, alignItems: { xs: 'stretch', lg: 'start' } }}>
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 380px) minmax(0, 1fr)' }, gap: { xs: 1.5, lg: 2 }, alignItems: 'start' }}>
             <Box sx={{ p: 2, border: `1px solid ${colors.line}`, bgcolor: 'rgba(232,223,207,0.045)', minWidth: 0, maxWidth: { lg: 380 } }}>
               <Typography sx={{ ...metaTextSx, color: colors.paper }}>{activeRecord.label}</Typography>
               <Typography sx={{ mt: 0.9, fontFamily: fonts.display, fontSize: '1.65rem', lineHeight: 1 }}>{activeRecord.title}</Typography>
               <Typography sx={{ mt: 1.1, color: colors.muted, fontSize: '0.9rem', lineHeight: 1.65, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{activeRecord.detail}</Typography>
             </Box>
-            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(4, 1fr)' }, gap: 1 }}>
+            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(4, 1fr)' }, alignContent: 'start', gap: 1 }}>
               {unknownCoastRecords.map((record) => {
                 const isActive = record.id === activeRecord.id;
 
@@ -559,10 +559,9 @@ function UnknownCoastArchivePage() {
                       alignItems: 'center',
                       textAlign: 'center',
                       minWidth: 0,
-                      aspectRatio: { xs: 'auto', sm: '1 / 1' },
-                      minHeight: { xs: 46, sm: 'auto' },
+                      minHeight: 46,
                       px: 1.2,
-                      py: { xs: 1.1, sm: 1 },
+                      py: 1.1,
                       color: isActive ? colors.paper : colors.muted,
                       border: `1px solid ${isActive ? colors.paper : colors.line}`,
                       bgcolor: isActive ? 'rgba(232,223,207,0.09)' : 'transparent',

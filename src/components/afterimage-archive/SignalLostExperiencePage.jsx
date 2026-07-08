@@ -11,7 +11,14 @@ function SignalLostExperiencePage() {
   const shouldShowArchive = prefersReducedMotion || phase === 'archive';
 
   return shouldShowArchive ? (
-    <CollectionDetailPage collectionSlug="signal-lost" initialArchiveState="idle" />
+    <CollectionDetailPage
+      collectionSlug="signal-lost"
+      initialArchiveState="idle"
+      showObjectStatusBar={false}
+      showIntroDescription={false}
+      objectStageHeightDesktop="min(500px, 58vh)"
+      introPanelSx={{ transform: { lg: 'translateY(-72px)' } }}
+    />
   ) : (
     <FilmVideoGate onComplete={() => setPhase('archive')} />
   );
