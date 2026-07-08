@@ -17,7 +17,7 @@ const unknownCoastRecords = [
     label: '01 RECORD 01',
     title: 'Pressure latitude',
     detail: 'The first mark keeps a coast the paper remembers after the witness forgets it.',
-    imageCaption: 'Plate: chart 5, mark 01 — survey reticle only, no exposure recovered.',
+    imageCaption: 'Plate: chart 5, mark 01 — isobars and inked latitude; no coast ever exposed.',
     record: {
       reference: 'AIP-C04 / chart 5, mark 01',
       recovered: 'Barometer log, survey launch (name effaced)',
@@ -102,6 +102,140 @@ const unknownCoastRecords = [
   },
 ];
 
+const PLATE_PAPER = '#e6ddcb';
+const plateFont = 'var(--font-mono, "IBM Plex Mono", ui-monospace, monospace)';
+
+/** 각 레코드 주제를 담은 측량 도판 모티프 (index 0-3) */
+function PlateMotif({ index }) {
+  if (index === 1) {
+    /* 02 Blank water index — 흩어진 수심과 비워둔 색인 사각형 */
+    return (
+      <g>
+        <path
+          d="M60 112 Q160 62 250 118 T336 168"
+          fill="none"
+          stroke="rgba(42,38,32,0.34)"
+          strokeWidth="1.4"
+          strokeDasharray="1 6"
+          strokeLinecap="round"
+        />
+        <g fill="rgba(42,38,32,0.62)" fontFamily={plateFont} fontSize="13">
+          <text x="70" y="96">6</text>
+          <text x="150" y="72">9</text>
+          <text x="258" y="104">11</text>
+          <text x="322" y="150">7</text>
+          <text x="62" y="214">14</text>
+          <text x="96" y="308">9</text>
+          <text x="300" y="316">8</text>
+        </g>
+        <rect x="126" y="168" width="150" height="88" fill="none" stroke="rgba(42,38,32,0.78)" strokeWidth="1.6" />
+        <text x="201" y="300" textAnchor="middle" fontFamily={plateFont} fontSize="9" letterSpacing="1.6" fill="rgba(42,38,32,0.55)">
+          INDEX — NO SCALE HELD
+        </text>
+        <path d="M30 348 q22 -9 44 0 t44 0 t44 0 t44 0 t44 0 t44 0" fill="none" stroke="rgba(42,38,32,0.22)" strokeWidth="1.2" />
+      </g>
+    );
+  }
+
+  if (index === 2) {
+    /* 03 Broken witness line — 중간에 끊긴 해안선과 항구 표식 */
+    return (
+      <g>
+        <path d="M36 262 C104 220 150 156 214 176" fill="none" stroke="rgba(42,38,32,0.78)" strokeWidth="1.9" strokeLinecap="round" />
+        <path d="M214 176 C238 182 250 198 256 216" fill="none" stroke="rgba(42,38,32,0.5)" strokeWidth="1.4" strokeDasharray="3 5" strokeLinecap="round" />
+        <circle cx="257" cy="219" r="3.4" fill="none" stroke="rgba(42,38,32,0.6)" strokeWidth="1.2" />
+        {/* mole */}
+        <line x1="150" y1="150" x2="178" y2="139" stroke="rgba(42,38,32,0.72)" strokeWidth="2.6" strokeLinecap="round" />
+        {/* bell */}
+        <path d="M112 118 q10 -14 20 0 z" fill="none" stroke="rgba(42,38,32,0.62)" strokeWidth="1.3" />
+        <circle cx="122" cy="122" r="1.6" fill="rgba(42,38,32,0.7)" />
+        {/* lit window */}
+        <rect x="86" y="176" width="15" height="17" fill="none" stroke="rgba(42,38,32,0.6)" strokeWidth="1.2" />
+        <circle cx="93.5" cy="184.5" r="2.4" fill="rgba(42,38,32,0.72)" />
+        <text x="70" y="212" fontFamily={plateFont} fontSize="8.5" letterSpacing="1.4" fill="rgba(42,38,32,0.5)">HARBOR (UNCONFIRMED)</text>
+        <text x="268" y="238" fontFamily={plateFont} fontSize="8.5" letterSpacing="1.4" fill="rgba(42,38,32,0.5)">LINE ENDS —</text>
+      </g>
+    );
+  }
+
+  if (index === 3) {
+    /* 04 Current after page — 잘린 가장자리 밖으로 흐르는 조류 화살표 */
+    return (
+      <g fill="none">
+        <path d="M28 92 C90 72 140 92 182 82" stroke="rgba(42,38,32,0.34)" strokeWidth="1.3" />
+        <path d="M28 122 C90 106 150 122 190 112" stroke="rgba(42,38,32,0.26)" strokeWidth="1.3" />
+        <g stroke="rgba(42,38,32,0.56)" strokeWidth="1.5" strokeLinecap="round">
+          <path d="M118 168 C188 190 250 232 316 300" />
+          <path d="M92 210 C170 240 238 282 300 344" />
+          <path d="M160 150 C232 176 292 218 346 272" />
+        </g>
+        <g stroke="rgba(42,38,32,0.56)" strokeWidth="1.5" strokeLinecap="round">
+          <path d="M316 300 l-13 -3 M316 300 l-2 -13" />
+          <path d="M300 344 l-13 -3 M300 344 l-2 -13" />
+          <path d="M346 272 l-13 -3 M346 272 l-2 -13" />
+        </g>
+        <line x1="336" y1="44" x2="336" y2="360" stroke="rgba(42,38,32,0.4)" strokeWidth="1.1" strokeDasharray="4 6" />
+        <text x="348" y="210" fontFamily={plateFont} fontSize="8.5" letterSpacing="1.6" fill="rgba(42,38,32,0.48)" transform="rotate(90 348 210)">
+          TRIMMED EDGE
+        </text>
+        <text x="40" y="360" fontFamily={plateFont} fontSize="8.5" letterSpacing="1.4" fill="rgba(42,38,32,0.5)">CURRENT — SET SE</text>
+      </g>
+    );
+  }
+
+  /* 01 Pressure latitude — 기압 등압선과 위도선 */
+  return (
+    <g>
+      <g fill="none" strokeWidth="1.3">
+        <ellipse cx="206" cy="182" rx="26" ry="20" transform="rotate(-14 206 182)" stroke="rgba(42,38,32,0.55)" />
+        <ellipse cx="206" cy="182" rx="52" ry="41" transform="rotate(-12 206 182)" stroke="rgba(42,38,32,0.5)" />
+        <ellipse cx="206" cy="182" rx="84" ry="66" transform="rotate(-10 206 182)" stroke="rgba(42,38,32,0.38)" />
+        <ellipse cx="206" cy="182" rx="120" ry="96" transform="rotate(-8 206 182)" stroke="rgba(42,38,32,0.26)" />
+      </g>
+      <circle cx="206" cy="182" r="2.6" fill="rgba(42,38,32,0.82)" />
+      <text x="214" y="180" fontFamily={plateFont} fontSize="11" fill="rgba(42,38,32,0.72)">L 986</text>
+      <text x="150" y="106" fontFamily={plateFont} fontSize="9" fill="rgba(42,38,32,0.5)">1008</text>
+      <line x1="42" y1="302" x2="358" y2="302" stroke="rgba(42,38,32,0.4)" strokeWidth="1" strokeDasharray="2 5" />
+      <g stroke="rgba(42,38,32,0.4)" strokeWidth="1">
+        <line x1="90" y1="297" x2="90" y2="307" />
+        <line x1="160" y1="297" x2="160" y2="307" />
+        <line x1="230" y1="297" x2="230" y2="307" />
+        <line x1="300" y1="297" x2="300" y2="307" />
+      </g>
+      <text x="42" y="322" fontFamily={plateFont} fontSize="8.5" letterSpacing="1.4" fill="rgba(42,38,32,0.5)">LAT 58° N — INKED</text>
+    </g>
+  );
+}
+
+/**
+ * UnknownCoastPlate — 레코드 모달용 측량 도판 (실제 에셋 대신 브랜드 벡터 도판)
+ *
+ * @param {number} index - 레코드 인덱스 0-3 [Required]
+ * @param {string} label - 접근성 라벨 [Optional]
+ */
+function UnknownCoastPlate({ index, label }) {
+  return (
+    <Box
+      component="svg"
+      viewBox="0 0 400 400"
+      preserveAspectRatio="xMidYMid meet"
+      role="img"
+      aria-label={label}
+      sx={{ position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block' }}
+    >
+      <rect x="0" y="0" width="400" height="400" fill={PLATE_PAPER} />
+      <rect x="14" y="14" width="372" height="372" fill="none" stroke="rgba(42,38,32,0.3)" strokeWidth="1" />
+      <line x1="200" y1="14" x2="200" y2="386" stroke="rgba(42,38,32,0.1)" strokeWidth="1" />
+      <line x1="14" y1="200" x2="386" y2="200" stroke="rgba(42,38,32,0.1)" strokeWidth="1" />
+      <text x="24" y="32" fontFamily={plateFont} fontSize="9" letterSpacing="1.6" fill="rgba(42,38,32,0.5)">AIP-C04 · CHART 5</text>
+      <text x="376" y="378" textAnchor="end" fontFamily={plateFont} fontSize="9" letterSpacing="1.6" fill="rgba(42,38,32,0.5)">
+        MARK {String(index + 1).padStart(2, '0')}
+      </text>
+      <PlateMotif index={index} />
+    </Box>
+  );
+}
+
 function UnknownCoastRecordPanel({ record, recordNumber, onClose, onPrevious, onNext }) {
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -160,23 +294,12 @@ function UnknownCoastRecordPanel({ record, recordNumber, onClose, onPrevious, on
               sx={{
                 position: 'relative',
                 aspectRatio: '1 / 1',
-                bgcolor: 'rgba(232,223,207,0.9)',
+                bgcolor: PLATE_PAPER,
                 border: `1px solid ${colors.line}`,
                 overflow: 'hidden',
-                color: 'rgba(39,35,27,0.55)',
-                '&::before, &::after': {
-                  content: '""',
-                  position: 'absolute',
-                  bgcolor: 'rgba(39,35,27,0.18)',
-                },
-                '&::before': { left: '50%', top: 0, width: '1px', height: '100%' },
-                '&::after': { left: 0, top: '50%', width: '100%', height: '1px' },
               }}
             >
-              <Box sx={{ position: 'absolute', inset: '23%', border: '1px solid rgba(39,35,27,0.35)', borderRadius: '50%' }} />
-              <Typography sx={{ ...metaTextSx, position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)', color: 'rgba(39,35,27,0.62)', fontSize: '0.78rem', whiteSpace: 'nowrap' }}>
-                RECORD IMAGE
-              </Typography>
+              <UnknownCoastPlate index={recordNumber - 1} label={`${record.title} survey plate`} />
             </Box>
             {record.imageCaption ? (
               <Typography sx={{ ...metaTextSx, mt: 1.2, color: colors.muted, fontSize: '0.58rem', lineHeight: 1.5, textTransform: 'none', letterSpacing: '0.02em' }}>
