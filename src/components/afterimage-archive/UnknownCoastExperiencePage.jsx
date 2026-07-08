@@ -536,8 +536,8 @@ function UnknownCoastArchivePage() {
             })}
           </Box>
 
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 380px) minmax(0, 1fr)' }, gap: { xs: 1.5, lg: 2 }, alignItems: 'start' }}>
-            <Box sx={{ p: 2, border: `1px solid ${colors.line}`, bgcolor: 'rgba(232,223,207,0.045)', minWidth: 0, maxWidth: { lg: 380 } }}>
+          <Box sx={{ display: 'grid', gap: 1.5, minWidth: 0 }}>
+            <Box sx={{ p: 2, border: `1px solid ${colors.line}`, bgcolor: 'rgba(232,223,207,0.045)', minWidth: 0 }}>
               <Typography sx={{ ...metaTextSx, color: colors.paper }}>{activeRecord.label}</Typography>
               <Typography sx={{ mt: 0.9, fontFamily: fonts.display, fontSize: '1.65rem', lineHeight: 1 }}>{activeRecord.title}</Typography>
               <Typography sx={{ mt: 1.1, color: colors.muted, fontSize: '0.9rem', lineHeight: 1.65, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{activeRecord.detail}</Typography>
