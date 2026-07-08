@@ -953,6 +953,10 @@ function AfterimagePressPage() {
                 flexDirection: 'column',
                 justifyContent: 'space-between',
               },
+              '& .afterimage-journal-collection-page > .afterimage-page-content': {
+                display: 'flex',
+                flexDirection: 'column',
+              },
               '& [data-flip-page].--left': {
                 boxShadow: 'inset -34px 0 48px rgba(0,0,0,0.08), inset 0 0 0 1px rgba(0,0,0,0.08)',
                 '&::after': {
@@ -1167,6 +1171,9 @@ function AfterimagePressPage() {
             <Typography sx={{ mt: 3, maxWidth: '35ch', color: '#4d4b46', fontSize: '0.86rem', lineHeight: 1.7 }} {...koTitle('Filed by trace: memory, conversation, place, feeling, dream, and photograph.')}>
               Filed by trace: memory, conversation, place, feeling, dream, and photograph.
             </Typography>
+            <Typography sx={{ mt: 'var(--afterimage-section-gap, 34px)', maxWidth: 'none', whiteSpace: 'nowrap', fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 'clamp(1.45rem, 2vw, 1.8rem)', lineHeight: 1 }} {...koTitle('Six subjects, filed without conclusion.')}>
+              Six subjects, filed without conclusion.
+            </Typography>
             <MetadataGrid
               columns={2}
               items={[
@@ -1175,11 +1182,8 @@ function AfterimagePressPage() {
                 ['Archive Status', 'Active'],
                 ['Condition', 'Some records cannot be recovered'],
               ]}
-              sx={{ mt: 'var(--afterimage-section-gap, 34px)', maxWidth: 460 }}
+              sx={{ mt: 2.5, maxWidth: 460 }}
             />
-            <Typography sx={{ position: 'absolute', right: 42, bottom: 78, maxWidth: 220, fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 'clamp(1.45rem, 2vw, 1.8rem)', lineHeight: 1 }} {...koTitle('Six subjects, filed without conclusion.')}>
-              Six subjects, filed without conclusion.
-            </Typography>
           </Box>
 
           <Box data-flip-page="true" data-turn-page="6" sx={{ ...pageSx }}>
@@ -1404,7 +1408,7 @@ function AfterimagePressPage() {
             </Box>
           </Box>
 
-          <Box data-flip-page="true" data-turn-page="10" sx={{ ...pageSx, display: 'flex', flexDirection: 'column' }}>
+          <Box className="afterimage-journal-collection-page" data-flip-page="true" data-turn-page="10" sx={{ ...pageSx }}>
             <Box sx={{ display: 'grid', gap: 0, borderTop: '1px solid rgba(5,5,5,0.36)' }}>
               {editorialMethods.map((entry) => (
                 <Box
@@ -1434,15 +1438,27 @@ function AfterimagePressPage() {
                 </Box>
               ))}
             </Box>
-            <Box sx={{ mt: 'var(--afterimage-journal-metadata-gap, 28px)', borderTop: '1px solid rgba(5,5,5,0.34)' }}>
+            {/* flex:1 로 6개 컬렉션 행이 남은 페이지 높이를 정확히 등분 — Index of Records 2페이지와 동일한 기법 */}
+            <Box
+              sx={{
+                mt: 'var(--afterimage-journal-metadata-gap, 28px)',
+                flex: 1,
+                minHeight: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                borderTop: '1px solid rgba(5,5,5,0.34)',
+              }}
+            >
               {collectionSequence.map((collection) => (
                 <Box
                   key={collection.archiveId}
                   sx={{
+                    flex: '1 1 0',
                     display: 'grid',
+                    alignContent: 'center',
                     gridTemplateColumns: { xs: '1fr', sm: '8.5rem 1fr 8rem 6rem' },
                     gap: 1,
-                    py: 0.55,
+                    py: { xs: 0.4, sm: 0 },
                     borderBottom: '1px solid rgba(5,5,5,0.16)',
                   }}
                 >
