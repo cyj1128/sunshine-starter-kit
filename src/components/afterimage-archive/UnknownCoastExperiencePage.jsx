@@ -470,8 +470,8 @@ function UnknownCoastArchivePage() {
           pb: { xs: 3, md: 5 },
         }}
       >
-        <Box sx={{ display: 'grid', gap: { xs: 2, md: 2.5 } }}>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 2, alignItems: 'end' }}>
+        <Box sx={{ display: 'grid', gap: { xs: 2, md: 2.5 }, minWidth: 0 }}>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 2, alignItems: 'end', minWidth: 0 }}>
             <Box>
               <Typography sx={{ ...metaTextSx, color: colors.muted }}>COLLECTION 05</Typography>
               <Typography component="h1" sx={{ mt: 0.75, fontFamily: fonts.display, fontSize: 'clamp(2.1rem, 4.2vw, 4rem)', fontWeight: 400, lineHeight: 0.94, letterSpacing: '-0.035em' }}>
@@ -536,8 +536,8 @@ function UnknownCoastArchivePage() {
             })}
           </Box>
 
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: '1.1fr 1fr' }, gap: { xs: 1.5, lg: 2 } }}>
-            <Box sx={{ p: 2, border: `1px solid ${colors.line}`, bgcolor: 'rgba(232,223,207,0.045)' }}>
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 380px) minmax(0, 1fr)' }, gap: { xs: 1.5, lg: 2 }, alignItems: { xs: 'stretch', lg: 'start' } }}>
+            <Box sx={{ p: 2, border: `1px solid ${colors.line}`, bgcolor: 'rgba(232,223,207,0.045)', minWidth: 0, maxWidth: { lg: 380 } }}>
               <Typography sx={{ ...metaTextSx, color: colors.paper }}>{activeRecord.label}</Typography>
               <Typography sx={{ mt: 0.9, fontFamily: fonts.display, fontSize: '1.65rem', lineHeight: 1 }}>{activeRecord.title}</Typography>
               <Typography sx={{ mt: 1.1, color: colors.muted, fontSize: '0.9rem', lineHeight: 1.65, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{activeRecord.detail}</Typography>
@@ -555,8 +555,9 @@ function UnknownCoastArchivePage() {
                     aria-pressed={isActive}
                     sx={{
                       ...metaTextSx,
-                      justifyContent: 'flex-start',
-                      alignItems: { xs: 'center', sm: 'flex-start' },
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                      textAlign: 'center',
                       minWidth: 0,
                       aspectRatio: { xs: 'auto', sm: '1 / 1' },
                       minHeight: { xs: 46, sm: 'auto' },
