@@ -132,6 +132,7 @@ Vibe Dictionary 텍소노미 v0.4 기반 분류. 번호는 텍소노미 카테�
 - CollectionIndex: `/collections` 6개 오브젝트 진입 그리드 (`components/afterimage-archive/CollectionIndex.jsx`)
 - CollectionDetailPage: `/collections/:slug` 상세 페이지, slug → 컬렉션 데이터 연결 (`components/afterimage-archive/CollectionDetailPage.jsx`)
 - CollectionObjectCard: 인덱스 진입 카드, hover lift (`components/afterimage-archive/CollectionObjectCard.jsx`)
+- EchoesExperiencePage: `/collections/echoes` 전용 체험 페이지. Unknown Coast/Departure와 동일 급의 커스텀 페이지 — 액자(프레임+매트) 안에 4개 주석 지점(마커)을 배치하고 클릭 시 레퍼런스/회수처/날짜/본문/인용/아키비스트 노트 리더 모달을 연다. 실사진 미준비 상태라 사진 영역은 CSS gradient placeholder(`placeholderArtwork()`)로 대체 — 실제 사진 준비 시 해당 호출부를 `<Box component="img" />`로 교체 (`components/afterimage-archive/EchoesExperiencePage.jsx`)
 
 ### 공유 인프라
 
